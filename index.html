@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>রাইগাঁ সরকারি প্রাথমিক বিদ্যালয় | Raigaon Government Primary School</title>
+
+  <!-- Google Fonts: Anek Bangla & Saira -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@300;400;500;600;700;800&family=Saira:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Material Symbols & Font Awesome for crisp iconography -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       1. MATERIAL UI DESIGN TOKENS & 4 COLOR THEMES
+       ========================================================================== */
+    :root {
+      --font-bn: 'Anek Bangla', sans-serif;
+      --font-en: 'Saira', sans-serif;
+      --active-font: var(--font-bn);
+
+      /* Default Theme: Deep Midnight Dark */
+      --bg-base: #0b0f19;
+      --bg-surface: #131a2a;
+      --bg-surface-2: #1c253b;
+      --bg-glass: rgba(19, 26, 42, 0.85);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-primary: #38bdf8;
+      --accent-secondary: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.55), 0 4px 12px -2px rgba(0, 0, 0, 0.35);
+      --zebra-stripe: #38bdf8;
+      --zebra-bg: #1e293b;
+      --skeleton-base: #1e293b;
+      --skeleton-highlight: #334155;
+    }
+
+    /* Theme 2: Daylight Crisp Light */
+    [data-theme="light"] {
+      --bg-base: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #e9eef6;
+      --bg-glass: rgba(255, 255, 255, 0.88);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent-primary: #2563eb;
+      --accent-secondary: #0284c7;
+      --accent-glow: rgba(37, 99, 235, 0.18);
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --card-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --zebra-stripe: #2563eb;
+      --zebra-bg: #cbd5e1;
+      --skeleton-base: #e2e8f0;
+      --skeleton-highlight: #f8fafc;
+    }
+
+    /* Theme 3: Emerald Heritage Forest */
+    [data-theme="emerald"] {
+      --bg-base: #071915;
+      --bg-surface: #0d2822;
+      --bg-surface-2: #143a31;
+      --bg-glass: rgba(13, 40, 34, 0.86);
+      --text-primary: #ecfdf5;
+      --text-secondary: #a7f3d0;
+      --text-muted: #6ee7b7;
+      --accent-primary: #10b981;
+      --accent-secondary: #f59e0b;
+      --accent-glow: rgba(16, 185, 129, 0.25);
+      --border-subtle: rgba(167, 243, 208, 0.16);
+      --card-shadow: 0 12px 32px -6px rgba(2, 12, 10, 0.65);
+      --zebra-stripe: #10b981;
+      --zebra-bg: #134e4a;
+      --skeleton-base: #113830;
+      --skeleton-highlight: #1b5246;
+    }
+
+    /* Theme 4: Royal Sunset Amber-Indigo */
+    [data-theme="sunset"] {
+      --bg-base: #160d1f;
+      --bg-surface: #221430;
+      --bg-surface-2: #311d45;
+      --bg-glass: rgba(34, 20, 48, 0.86);
+      --text-primary: #fdf4ff;
+      --text-secondary: #e9d5ff;
+      --text-muted: #c084fc;
+      --accent-primary: #f59e0b;
+      --accent-secondary: #ec4899;
+      --accent-glow: rgba(245, 158, 11, 0.25);
+      --border-subtle: rgba(233, 213, 255, 0.16);
+      --card-shadow: 0 12px 32px -6px rgba(10, 4, 18, 0.68);
+      --zebra-stripe: #f59e0b;
+      --zebra-bg: #3b1d54;
+      --skeleton-base: #2a183b;
+      --skeleton-highlight: #402559;
+    }
+
+    /* ==========================================================================
+       2. GLOBAL BASE & TYPOGRAPHY
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--active-font);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--active-font);
+      line-height: 1.65;
+    }
+
+    body.lang-en {
+      --active-font: var(--font-en);
+    }
+
+    body.lang-bn {
+      --active-font: var(--font-bn);
+    }
+
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+
+    /* ==========================================================================
+       3. TOP PROGRESSIVE BAR & ZEBRA-CROSSING PROGRESSIVE DESIGN
+       ========================================================================== */
+    #top-progress-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      z-index: 9999;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    #top-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-primary));
+      background-size: 200% 100%;
+      animation: gradientFlow 3s linear infinite;
+      transition: width 0.12s ease-out;
+      box-shadow: 0 0 12px var(--accent-primary);
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* Zebra-Crossing Progressive Section Divider */
+    .zebra-crossing-divider {
+      position: relative;
+      width: 100%;
+      height: 22px;
+      margin: 3.5rem 0;
+      border-radius: 999px;
+      background: var(--zebra-bg);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .zebra-crossing-track {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -55deg,
+        transparent,
+        transparent 16px,
+        rgba(255, 255, 255, 0.14) 16px,
+        rgba(255, 255, 255, 0.14) 32px
+      );
+      animation: zebraMarch 14s linear infinite;
+    }
+
+    .zebra-crossing-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      background-image: repeating-linear-gradient(
+        -55deg,
+        var(--zebra-stripe),
+        var(--zebra-stripe) 16px,
+        var(--accent-secondary) 16px,
+        var(--accent-secondary) 32px
+      );
+      background-size: 45px 45px;
+      animation: zebraMarch 6s linear infinite;
+      transition: width 0.25s ease-out;
+      border-radius: 999px;
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+
+    @keyframes zebraMarch {
+      0% { background-position: 0 0; }
+      100% { background-position: 90px 0; }
+    }
+
+    /* ==========================================================================
+       4. DEEPSEEK-INSPIRED COMPACT & EXPANDABLE FLOATING HEADER
+       ========================================================================== */
+    .deepseek-header-wrapper {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      width: min(95%, 640px);
+      transition: all 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .deepseek-header-wrapper.expanded {
+      width: min(96%, 1180px);
+    }
+
+    .deepseek-header {
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 28px;
+      box-shadow: var(--card-shadow), 0 0 0 1px rgba(255, 255, 255, 0.04);
+      padding: 8px 16px;
+      transition: all 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .deepseek-header-wrapper.expanded .deepseek-header {
+      border-radius: 24px;
+      padding: 14px 22px;
+    }
+
+    .header-drawer {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, margin-top 0.3s ease;
+    }
+
+    .deepseek-header-wrapper.expanded .header-drawer {
+      max-height: 360px;
+      opacity: 1;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* ==========================================================================
+       5. MATERIAL UI CARDS, RIPPLE & SKELETON SHIMMER
+       ========================================================================== */
+    .mui-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mui-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-primary);
+    }
+
+    .mui-btn {
+      position: relative;
+      overflow: hidden;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: all 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .mui-btn:active {
+      transform: scale(0.96);
+    }
+
+    .mui-btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #ffffff;
+      box-shadow: 0 4px 15px var(--accent-glow);
+    }
+
+    .mui-btn-tonal {
+      background-color: var(--bg-surface-2);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .mui-btn-tonal:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    /* Skeleton Shimmer Animation */
+    .skeleton-box {
+      background: linear-gradient(
+        110deg,
+        var(--skeleton-base) 25%,
+        var(--skeleton-highlight) 37%,
+        var(--skeleton-base) 63%
+      );
+      background-size: 200% 100%;
+      animation: skeletonShimmer 1.45s ease-in-out infinite;
+      border-radius: 14px;
+    }
+
+    /* Per-Image Skeleton Wrapper for Google Drive Lazy/Async Image Fetching */
+    .img-skeleton-wrap {
+      position: relative;
+      background: linear-gradient(
+        110deg,
+        var(--skeleton-base) 25%,
+        var(--skeleton-highlight) 37%,
+        var(--skeleton-base) 63%
+      );
+      background-size: 200% 100%;
+      animation: skeletonShimmer 1.45s ease-in-out infinite;
+      overflow: hidden;
+    }
+
+    .img-skeleton-wrap.loaded {
+      animation: none;
+      background: var(--bg-surface-2);
+    }
+
+    .img-skeleton-wrap img {
+      opacity: 0;
+      transition: opacity 0.45s ease, transform 0.5s ease;
+    }
+
+    .img-skeleton-wrap.loaded img {
+      opacity: 1;
+    }
+
+    @keyframes skeletonShimmer {
+      0% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ==========================================================================
+       6. BELOVED FRIEND SUWAIB 3-SECOND FADE IN-OUT ANIMATION
+       ========================================================================== */
+    @keyframes suwaibFadeInOut {
+      0%, 100% {
+        opacity: 0.22;
+        transform: scale(0.985);
+        text-shadow: 0 0 4px transparent;
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.015);
+        text-shadow: 0 0 18px var(--accent-primary);
+      }
+    }
+
+    .suwaib-tribute-pulse {
+      animation: suwaibFadeInOut 3s infinite ease-in-out;
+    }
+
+    /* ==========================================================================
+       7. SLIDER RESIZABLE CONTAINER & MODAL BACKDROPS
+       ========================================================================== */
+    #hero-slider-stage {
+      height: 390px;
+      transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (max-width: 640px) {
+      #hero-slider-stage {
+        height: 270px;
+      }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 26px;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.75);
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: translateY(16px) scale(0.97);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-base);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--bg-surface-2);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-primary);
+    }
+  </style>
+</head>
+<body class="lang-bn">
+
+  <!-- Top Progressive Reading Bar -->
+  <div id="top-progress-container">
+    <div id="top-progress-bar"></div>
+  </div>
+
+  <!-- DeepSeek-Inspired Compact & Expandable Header -->
+  <header id="deepseek-header-wrap" class="deepseek-header-wrapper">
+    <div class="deepseek-header">
+      <!-- Compact Always-Visible Top Pill Bar -->
+      <div class="flex items-center justify-between gap-2">
+        <!-- Brand / Logo -->
+        <a href="#top" class="flex items-center gap-2.5 min-w-0 group">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-white font-bold shadow-md"
+               style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));">
+            <span class="material-symbols-rounded text-[20px]">school</span>
+          </div>
+          <div class="truncate">
+            <h1 class="text-sm sm:text-base font-bold leading-tight truncate" data-bn="রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়" data-en="Raigaon Govt. Primary School">
+              রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়
+            </h1>
+            <p class="text-[11px] opacity-75 truncate" data-bn="স্মৃতি, ঐতিহ্য ও শেকড়ের আর্কাইভ" data-en="Archive of Memories, Heritage & Roots">
+              স্মৃতি, ঐতিহ্য ও শেকড়ের আর্কাইভ
+            </p>
+          </div>
+        </a>
+
+        <!-- Quick Actions (Language, Theme Cycle, Expand Toggle) -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Language Toggle Button -->
+          <button id="lang-toggle-btn" onclick="toggleLanguage()" class="mui-btn mui-btn-tonal px-3 py-1.5 text-xs sm:text-sm" title="Switch Language">
+            <span class="material-symbols-rounded text-[16px]">translate</span>
+            <span id="lang-badge">EN</span>
+          </button>
+
+          <!-- Theme Quick Switcher -->
+          <button onclick="cycleTheme()" class="mui-btn mui-btn-tonal p-2" title="Change Color Theme">
+            <span class="material-symbols-rounded text-[18px]" style="color: var(--accent-primary);">palette</span>
+          </button>
+
+          <!-- DeepSeek-style Expand/Collapse Trigger -->
+          <button id="header-expand-btn" onclick="toggleHeaderExpand()" class="mui-btn mui-btn-primary px-3 py-1.5 text-xs sm:text-sm">
+            <span id="header-expand-label" data-bn="মেনু" data-en="Menu">মেনু</span>
+            <span id="header-expand-icon" class="material-symbols-rounded text-[18px] transition-transform duration-300">expand_more</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expanded Drawer Content (DeepSeek AI Style) -->
+      <div class="header-drawer">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <!-- Navigation Links -->
+          <nav class="md:col-span-7 flex flex-wrap gap-2">
+            <a href="#slider-section" onclick="collapseHeader()" class="mui-btn mui-btn-tonal px-3.5 py-2 text-xs sm:text-sm">
+              <span class="material-symbols-rounded text-[16px]">photo_library</span>
+              <span data-bn="গ্যালারি স্লাইডার" data-en="Hero Slider">গ্যালারি স্লাইডার</span>
+            </a>
+            <a href="#suwaib-memorial" onclick="collapseHeader()" class="mui-btn mui-btn-tonal px-3.5 py-2 text-xs sm:text-sm">
+              <span class="material-symbols-rounded text-[16px]">volunteer_activism</span>
+              <span data-bn="বন্ধু সুয়াইব স্মরণে" data-en="Beloved Suwaib">বন্ধু সুয়াইব স্মরণে</span>
+            </a>
+            <a href="#teachers-section" onclick="collapseHeader()" class="mui-btn mui-btn-tonal px-3.5 py-2 text-xs sm:text-sm">
+              <span class="material-symbols-rounded text-[16px]">groups</span>
+              <span data-bn="শ্রদ্ধেয় শিক্ষকমণ্ডলী" data-en="Respected Teachers">শ্রদ্ধেয় শিক্ষকমণ্ডলী</span>
+            </a>
+            <a href="#articles-section" onclick="collapseHeader()" class="mui-btn mui-btn-tonal px-3.5 py-2 text-xs sm:text-sm">
+              <span class="material-symbols-rounded text-[16px]">auto_stories</span>
+              <span data-bn="স্মৃতিকথা ও প্রবন্ধ" data-en="Memorial Articles">স্মৃতিকথা ও প্রবন্ধ</span>
+            </a>
+            <a href="#archive-section" onclick="collapseHeader()" class="mui-btn mui-btn-tonal px-3.5 py-2 text-xs sm:text-sm">
+              <span class="material-symbols-rounded text-[16px]">collections</span>
+              <span data-bn="ছবির ভাণ্ডার" data-en="Photo Archive">ছবির ভাণ্ডার</span>
+            </a>
+            <a href="#memory-wall-section" onclick="collapseHeader()" class="mui-btn mui-btn-tonal px-3.5 py-2 text-xs sm:text-sm">
+              <span class="material-symbols-rounded text-[16px]">edit_note</span>
+              <span data-bn="স্মৃতি লিখুন" data-en="Share Memory">স্মৃতি লিখুন</span>
+            </a>
+          </nav>
+
+          <!-- 4 Theme Selector Pills + Welcome Modal Reopen -->
+          <div class="md:col-span-5 flex flex-col sm:flex-row md:flex-col items-start sm:items-center md:items-end justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs opacity-75 mr-1" data-bn="থিম:" data-en="Theme:">থিম:</span>
+              <button onclick="setTheme('dark')" class="px-2.5 py-1 rounded-full text-xs font-medium border border-slate-600 bg-slate-900 text-sky-400">Midnight</button>
+              <button onclick="setTheme('light')" class="px-2.5 py-1 rounded-full text-xs font-medium border border-slate-300 bg-white text-blue-600">Daylight</button>
+              <button onclick="setTheme('emerald')" class="px-2.5 py-1 rounded-full text-xs font-medium border border-emerald-700 bg-emerald-950 text-emerald-300">Heritage</button>
+              <button onclick="setTheme('sunset')" class="px-2.5 py-1 rounded-full text-xs font-medium border border-purple-700 bg-purple-950 text-amber-300">Sunset</button>
+            </div>
+            <button onclick="openWelcomeModal(true); collapseHeader();" class="text-xs underline opacity-80 hover:opacity-100 flex items-center gap-1" style="color: var(--accent-primary);">
+              <span class="material-symbols-rounded text-[15px]">waving_hand</span>
+              <span data-bn="স্বাগতম বার্তা দেখুন" data-en="Show Welcome Card">স্বাগতম বার্তা দেখুন</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16">
+
+    <!-- ========================================================================
+         HERO BANNER & INTERACTIVE RESIZABLE IMAGE SLIDER
+         ======================================================================== -->
+    <section id="slider-section" class="mb-10">
+      <div class="text-center max-w-3xl mx-auto mb-7">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold mb-3 border"
+             style="background: var(--bg-surface-2); border-color: var(--border-subtle); color: var(--accent-primary);">
+          <span class="material-symbols-rounded text-[16px]">history_edu</span>
+          <span data-bn="রাইগাঁ, মহাদেবপুর, নওগাঁ • শৈশবের সোনালী দিনগুলো" data-en="Raigaon, Mohadevpur, Naogaon • Golden Childhood Days">
+            রাইগাঁ, মহাদেবপুর, নওগাঁ • শৈশবের সোনালী দিনগুলো
+          </span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-3 bg-clip-text text-transparent"
+            style="background-image: linear-gradient(135deg, var(--text-primary), var(--accent-primary));"
+            data-bn="রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়"
+            data-en="Raigaon Government Primary School">
+          রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়
+        </h2>
+        <p class="text-sm sm:text-base opacity-80 leading-relaxed"
+           data-bn="আমাদের শৈশব, প্রথম বর্ণমালা শেখা, শিক্ষকদের স্নেহ আর প্রিয় বন্ধুদের হাসি-কান্নার চিরন্তন ডিজিটাল স্মৃতিস্তম্ভ।"
+           data-en="An eternal digital monument of our childhood, first alphabet lessons, teachers' affection, and the laughter of beloved friends.">
+          আমাদের শৈশব, প্রথম বর্ণমালা শেখা, শিক্ষকদের স্নেহ আর প্রিয় বন্ধুদের হাসি-কান্নার চিরন্তন ডিজিটাল স্মৃতিস্তম্ভ।
+        </p>
+      </div>
+
+      <!-- Slider Controls Bar (Bigger / Smaller / Prev / Next / Auto) -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3 px-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider opacity-70" data-bn="স্লাইডার আকার:" data-en="Slider Size:">স্লাইডার আকার:</span>
+          <button onclick="resizeSlider(-70)" class="mui-btn mui-btn-tonal px-3 py-1.5 text-xs" title="Make Slider Smaller">
+            <span class="material-symbols-rounded text-[16px]">zoom_out</span>
+            <span data-bn="ছোট করুন" data-en="Smaller">ছোট করুন</span>
+          </button>
+          <button onclick="resizeSlider(70)" class="mui-btn mui-btn-tonal px-3 py-1.5 text-xs" title="Make Slider Bigger">
+            <span class="material-symbols-rounded text-[16px]">zoom_in</span>
+            <span data-bn="বড় করুন" data-en="Bigger">বড় করুন</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="prevSlide()" class="mui-btn mui-btn-tonal p-2" aria-label="Previous Slide">
+            <span class="material-symbols-rounded text-[18px]">chevron_left</span>
+          </button>
+          <span id="slide-counter" class="text-xs font-mono px-2 opacity-80">1 / 6</span>
+          <button onclick="nextSlide()" class="mui-btn mui-btn-tonal p-2" aria-label="Next Slide">
+            <span class="material-symbols-rounded text-[18px]">chevron_right</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Slider Stage with Skeleton Loader -->
+      <div id="hero-slider-stage" class="mui-card img-skeleton-wrap relative w-full mx-auto select-none group">
+        <img id="slider-img" src="" alt="School Slide" onload="this.parentElement.classList.add('loaded')" class="w-full h-full object-cover transition-all duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+
+        <!-- Caption Overlay -->
+        <div class="absolute bottom-0 inset-x-0 p-5 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <span id="slider-tag" class="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-2 text-white"
+                  style="background: var(--accent-primary);">
+              ক্যাম্পাস ও ঐতিহ্য
+            </span>
+            <h3 id="slider-title" class="text-xl sm:text-3xl font-bold text-white mb-1">
+              রাইগাঁ সরকারি প্রাথমিক বিদ্যালয় প্রাঙ্গন
+            </h3>
+            <p id="slider-desc" class="text-xs sm:text-sm text-slate-200 line-clamp-2">
+              আমাদের প্রাণের বিদ্যাপীঠ, যেখানে প্রতিটি ইট আর বৃক্ষছায়ায় জড়িয়ে আছে শৈশবের মধুর স্মৃতি।
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="openCurrentSlideModal()" class="mui-btn mui-btn-primary px-4 py-2 text-xs sm:text-sm">
+              <span class="material-symbols-rounded text-[17px]">visibility</span>
+              <span data-bn="বিস্তারিত ও ডাউনলোড" data-en="View & Download">বিস্তারিত ও ডাউনলোড</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Slide Dots -->
+        <div id="slider-dots" class="absolute top-4 right-4 flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-full"></div>
+      </div>
+    </section>
+
+    <!-- Zebra-Crossing Progressive Divider 1 -->
+    <div class="zebra-crossing-divider" aria-hidden="true">
+      <div class="zebra-crossing-track"></div>
+      <div class="zebra-crossing-fill"></div>
+    </div>
+
+    <!-- ========================================================================
+         BELOVED FRIEND SUWAIB (IN LOVING MEMORY) SECTION
+         ======================================================================== -->
+    <section id="suwaib-memorial" class="my-12">
+      <div class="mui-card p-6 sm:p-10 border-2" style="border-color: var(--accent-secondary);">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Memorial Photo -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="img-skeleton-wrap relative w-full max-w-sm aspect-[4/4] rounded-2xl overflow-hidden shadow-2xl border-2"
+                 style="border-color: var(--accent-primary);">
+              <img id="suwaib-photo"
+                   src=""
+                   alt="Beloved Friend Suwaib"
+                   onload="this.parentElement.classList.add('loaded')"
+                   class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 inset-x-3 text-center">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-black/70 text-amber-300 border border-amber-400/40">
+                  ইন্না লিল্লাহি ওয়া ইন্না ইলাইহি রাজিউন
+                </span>
+              </div>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button onclick="openPhotoLightboxById('1WGk3qHUZ3ZFpr6S0rmO7cP2kygecoSbf')" class="mui-btn mui-btn-tonal px-4 py-2 text-xs">
+                <span class="material-symbols-rounded text-[16px]">fullscreen</span>
+                <span data-bn="ছবি বড় করে দেখুন" data-en="Inspect Photo">ছবি বড় করে দেখুন</span>
+              </button>
+              <a id="suwaib-dl-btn" href="#" target="_blank" rel="noopener noreferrer" download="Beloved_Friend_Suwaib.jpg" class="mui-btn mui-btn-primary px-4 py-2 text-xs">
+                <span class="material-symbols-rounded text-[16px]">download</span>
+                <span data-bn="ডাউনলোড" data-en="Download">ডাউনলোড</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Memorial Tribute Content with 3s Fade In-Out Animation -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase"
+                 style="background: var(--bg-surface-2); color: var(--accent-secondary);">
+              <span class="material-symbols-rounded text-[16px]">favorite</span>
+              <span data-bn="চিরন্তন শ্রদ্ধাঞ্জলি" data-en="Eternal Tribute">চিরন্তন শ্রদ্ধাঞ্জলি</span>
+            </div>
+
+            <!-- 3-Second Fade In-Out Animated Title -->
+            <h2 class="suwaib-tribute-pulse text-2xl sm:text-4xl font-extrabold leading-snug"
+                style="color: var(--accent-primary);"
+                data-bn="প্রিয় বন্ধু সুয়াইব (চিরস্মরণীয় ভালোবাসায়)"
+                data-en="Beloved Friend Suwaib (In Loving Memory)">
+              Beloved Friend Suwaib (In Loving Memory)
+            </h2>
+
+            <p class="text-sm sm:text-base opacity-90 leading-relaxed"
+               data-bn="আমাদের শৈশবের ক্লাসরুম, টিফিনের ভাগাভাগি আর খেলার মাঠের প্রতিটি কোণে আজও মিশে আছে আমাদের প্রিয় বন্ধু সুয়াইবের অমলিন হাসি। সময়ের নিষ্ঠুর নিয়মে সে আজ আমাদের মাঝে নেই, কিন্তু রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের প্রতিটি ধূলিকণা আর আমাদের হৃদয়ের গহীনে সে চিরজীবী হয়ে থাকবে।"
+               data-en="In every corner of our childhood classroom, shared tiffin breaks, and playground, the pure smile of our beloved friend Suwaib still lingers. Though fate took him from us too soon, he lives eternally in the soil of Raigaon Government Primary School and deep within our hearts.">
+              আমাদের শৈশবের ক্লাসরুম, টিফিনের ভাগাভাগি আর খেলার মাঠের প্রতিটি কোণে আজও মিশে আছে আমাদের প্রিয় বন্ধু সুয়াইবের অমলিন হাসি। সময়ের নিষ্ঠুর নিয়মে সে আজ আমাদের মাঝে নেই, কিন্তু রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের প্রতিটি ধূলিকণা আর আমাদের হৃদয়ের গহীনে সে চিরজীবী হয়ে থাকবে।
+            </p>
+
+            <blockquote class="p-4 rounded-2xl border-l-4 italic text-sm opacity-85"
+                        style="background: var(--bg-surface-2); border-color: var(--accent-primary);"
+                        data-bn="“বন্ধু, তুমি না থাকলেও আমাদের প্রতিটি আড্ডায়, প্রতিটি প্রার্থনায় তোমার নাম সবার আগে আসে। আল্লাহ তোমাকে জান্নাতুল ফেরদৌস দান করুন।”"
+                        data-en="“Dear friend, even in your absence, your name comes first in every gathering and every prayer. May Allah grant you Jannatul Ferdous.”">
+              “বন্ধু, তুমি না থাকলেও আমাদের প্রতিটি আড্ডায়, প্রতিটি প্রার্থনায় তোমার নাম সবার আগে আসে। আল্লাহ তোমাকে জান্নাতুল ফেরদৌস দান করুন।”
+            </blockquote>
+
+            <div class="pt-2">
+              <button onclick="openArticleById('art-suwaib')" class="mui-btn mui-btn-primary px-5 py-2.5 text-sm">
+                <span class="material-symbols-rounded text-[18px]">menu_book</span>
+                <span data-bn="সুয়াইবকে নিয়ে পূর্ণ স্মৃতিকথা পড়ুন" data-en="Read Full Memorial Article">সুয়াইবকে নিয়ে পূর্ণ স্মৃতিকথা পড়ুন</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zebra-Crossing Progressive Divider 2 -->
+    <div class="zebra-crossing-divider" aria-hidden="true">
+      <div class="zebra-crossing-track"></div>
+      <div class="zebra-crossing-fill"></div>
+    </div>
+
+    <!-- ========================================================================
+         RESPECTED TEACHERS & MADAMS
+         ======================================================================== -->
+    <section id="teachers-section" class="my-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent-primary);"
+                data-bn="শেকড়ের কারিগর • Roots Of R.G.P School"
+                data-en="Architects of Our Roots • Roots Of R.G.P School">
+            শেকড়ের কারিগর • Roots Of R.G.P School
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold mt-1"
+              data-bn="শ্রদ্ধেয় শিক্ষকমণ্ডলী ও শিক্ষিকাগণ"
+              data-en="Respected Teachers & Madams">
+            শ্রদ্ধেয় শিক্ষকমণ্ডলী ও শিক্ষিকাগণ
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm opacity-75 max-w-md"
+           data-bn="যাঁদের আদর্শ, শাসন ও ভালোবাসায় গড়ে উঠেছে আমাদের জীবনের প্রথম ভিত্তি। যেকোনো শিক্ষকের কার্ডে ক্লিক করে বিস্তারিত জীবনী জানুন।"
+           data-en="Whose ideals, discipline, and affection built the very foundation of our lives. Click any teacher's card to view their detailed biography.">
+          যাঁদের আদর্শ, শাসন ও ভালোবাসায় গড়ে উঠেছে আমাদের জীবনের প্রথম ভিত্তি। যেকোনো শিক্ষকের কার্ডে ক্লিক করে বিস্তারিত জীবনী জানুন।
+        </p>
+      </div>
+
+      <!-- Skeleton Container for Teachers -->
+      <div id="teachers-skeleton" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="mui-card p-5 space-y-4"><div class="skeleton-box h-56 w-full"></div><div class="skeleton-box h-6 w-2/3"></div><div class="skeleton-box h-16 w-full"></div></div>
+        <div class="mui-card p-5 space-y-4"><div class="skeleton-box h-56 w-full"></div><div class="skeleton-box h-6 w-2/3"></div><div class="skeleton-box h-16 w-full"></div></div>
+        <div class="mui-card p-5 space-y-4"><div class="skeleton-box h-56 w-full"></div><div class="skeleton-box h-6 w-2/3"></div><div class="skeleton-box h-16 w-full"></div></div>
+      </div>
+
+      <!-- Rendered Teachers Grid -->
+      <div id="teachers-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Zebra-Crossing Progressive Divider 3 -->
+    <div class="zebra-crossing-divider" aria-hidden="true">
+      <div class="zebra-crossing-track"></div>
+      <div class="zebra-crossing-fill"></div>
+    </div>
+
+    <!-- ========================================================================
+         MASSIVE MEMORIAL ARTICLES SECTION (POP-UP READER)
+         ======================================================================== -->
+    <section id="articles-section" class="my-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent-secondary);"
+                data-bn="হৃদয়ের পাতায় লেখা ইতিহাস"
+                data-en="History Written on Hearts">
+            হৃদয়ের পাতায় লেখা ইতিহাস
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold mt-1"
+              data-bn="স্মৃতিকথা, গল্প ও বিশেষ প্রবন্ধসমূহ"
+              data-en="Memorial Articles, Stories & Chronicles">
+            স্মৃতিকথা, গল্প ও বিশেষ প্রবন্ধসমূহ
+          </h2>
+        </div>
+        <span class="text-xs px-3 py-1.5 rounded-full border opacity-80"
+              style="background: var(--bg-surface-2); border-color: var(--border-subtle);"
+              data-bn="পপ-আপে সম্পূর্ণ প্রবন্ধ পড়তে কার্ডে ক্লিক করুন"
+              data-en="Click any card to read the full article in pop-up">
+          পপ-আপে সম্পূর্ণ প্রবন্ধ পড়তে কার্ডে ক্লিক করুন
+        </span>
+      </div>
+
+      <!-- Skeleton Container for Articles -->
+      <div id="articles-skeleton" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="mui-card p-5 space-y-3"><div class="skeleton-box h-44 w-full"></div><div class="skeleton-box h-6 w-3/4"></div><div class="skeleton-box h-20 w-full"></div></div>
+        <div class="mui-card p-5 space-y-3"><div class="skeleton-box h-44 w-full"></div><div class="skeleton-box h-6 w-3/4"></div><div class="skeleton-box h-20 w-full"></div></div>
+        <div class="mui-card p-5 space-y-3"><div class="skeleton-box h-44 w-full"></div><div class="skeleton-box h-6 w-3/4"></div><div class="skeleton-box h-20 w-full"></div></div>
+      </div>
+
+      <!-- Rendered Articles Grid -->
+      <div id="articles-grid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Zebra-Crossing Progressive Divider 4 -->
+    <div class="zebra-crossing-divider" aria-hidden="true">
+      <div class="zebra-crossing-track"></div>
+      <div class="zebra-crossing-fill"></div>
+    </div>
+
+    <!-- ========================================================================
+         COMPLETE PHOTO ARCHIVE GALLERY (ALL GOOGLE DRIVE PHOTOS ORGANIZED)
+         ======================================================================== -->
+    <section id="archive-section" class="my-12">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent-primary);"
+                data-bn="দৃশ্যমান স্মৃতির অ্যালবাম • Google Drive Cloud"
+                data-en="Visual Memory Album • Google Drive Cloud">
+            দৃশ্যমান স্মৃতির অ্যালবাম • Google Drive Cloud
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold mt-1"
+              data-bn="সম্পূর্ণ ছবির আর্কাইভ ও গল্প"
+              data-en="Complete Photo Archive & Stories">
+            সম্পূর্ণ ছবির আর্কাইভ ও গল্প
+          </h2>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full lg:w-80">
+          <span class="material-symbols-rounded absolute left-3.5 top-1/2 -translate-y-1/2 text-[19px] opacity-60">search</span>
+          <input id="gallery-search"
+                 type="text"
+                 oninput="filterGallery()"
+                 placeholder="ছবি বা নাম খুঁজুন... / Search photos..."
+                 class="w-full pl-10 pr-4 py-2.5 rounded-full text-sm border outline-none transition"
+                 style="background: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);" />
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="gallery-filters" class="flex flex-wrap gap-2 mb-7">
+        <button onclick="setGalleryCategory('all')" data-cat="all" class="gallery-tab mui-btn mui-btn-primary px-4 py-2 text-xs sm:text-sm">
+          <span data-bn="সকল ছবি" data-en="All Photos">সকল ছবি</span>
+        </button>
+        <button onclick="setGalleryCategory('campus')" data-cat="campus" class="gallery-tab mui-btn mui-btn-tonal px-4 py-2 text-xs sm:text-sm">
+          <span data-bn="বিদ্যালয় প্রাঙ্গন ও ঐতিহ্য" data-en="Campus & Heritage">বিদ্যালয় প্রাঙ্গন ও ঐতিহ্য</span>
+        </button>
+        <button onclick="setGalleryCategory('teachers')" data-cat="teachers" class="gallery-tab mui-btn mui-btn-tonal px-4 py-2 text-xs sm:text-sm">
+          <span data-bn="শ্রদ্ধেয় শিক্ষকবৃন্দ" data-en="Teachers">শ্রদ্ধেয় শিক্ষকবৃন্দ</span>
+        </button>
+        <button onclick="setGalleryCategory('batch2017')" data-cat="batch2017" class="gallery-tab mui-btn mui-btn-tonal px-4 py-2 text-xs sm:text-sm">
+          <span data-bn="PSC ব্যাচ ২০১৭ ও বন্ধুরা" data-en="PSC Batch 2017 & Friends">PSC ব্যাচ ২০১৭ ও বন্ধুরা</span>
+        </button>
+        <button onclick="setGalleryCategory('sports')" data-cat="sports" class="gallery-tab mui-btn mui-btn-tonal px-4 py-2 text-xs sm:text-sm">
+          <span data-bn="ফুটবল ও খেলাধুলা" data-en="Football & Sports">ফুটবল ও খেলাধুলা</span>
+        </button>
+        <button onclick="setGalleryCategory('moments')" data-cat="moments" class="gallery-tab mui-btn mui-btn-tonal px-4 py-2 text-xs sm:text-sm">
+          <span data-bn="আনন্দঘন মুহূর্ত" data-en="Joyful Moments">আনন্দঘন মুহূর্ত</span>
+        </button>
+      </div>
+
+      <!-- Gallery Skeleton -->
+      <div id="gallery-skeleton" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div class="skeleton-box h-52 w-full"></div>
+        <div class="skeleton-box h-52 w-full"></div>
+        <div class="skeleton-box h-52 w-full"></div>
+        <div class="skeleton-box h-52 w-full"></div>
+        <div class="skeleton-box h-52 w-full"></div>
+        <div class="skeleton-box h-52 w-full"></div>
+        <div class="skeleton-box h-52 w-full"></div>
+        <div class="skeleton-box h-52 w-full"></div>
+      </div>
+
+      <!-- Rendered Photo Grid -->
+      <div id="gallery-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
+
+      <!-- Load More Button for Smooth Performance -->
+      <div class="mt-8 text-center">
+        <button id="load-more-gallery-btn" onclick="loadMoreGallery()" class="mui-btn mui-btn-tonal px-6 py-3 text-sm">
+          <span class="material-symbols-rounded text-[18px]">expand_more</span>
+          <span data-bn="আরও ছবি দেখুন" data-en="Load More Photos">আরও ছবি দেখুন</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Zebra-Crossing Progressive Divider 5 -->
+    <div class="zebra-crossing-divider" aria-hidden="true">
+      <div class="zebra-crossing-track"></div>
+      <div class="zebra-crossing-fill"></div>
+    </div>
+
+    <!-- ========================================================================
+         PERSONAL MEMORY SHARE SECTION (LOCALSTORAGE)
+         ======================================================================== -->
+    <section id="memory-wall-section" class="my-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Memory Submission Form -->
+        <div class="lg:col-span-5">
+          <div class="mui-card p-6 sm:p-8 sticky top-24">
+            <div class="flex items-center gap-2.5 mb-4">
+              <div class="w-10 h-10 rounded-full flex items-center justify-center text-white"
+                   style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));">
+                <span class="material-symbols-rounded">edit_square</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold" data-bn="আপনার ব্যক্তিগত স্মৃতি শেয়ার করুন" data-en="Share Your Personal Memory">
+                  আপনার ব্যক্তিগত স্মৃতি শেয়ার করুন
+                </h3>
+                <p class="text-xs opacity-75" data-bn="আপনার ব্রাউজারে স্থায়ীভাবে সংরক্ষিত থাকবে" data-en="Saved permanently in your local browser storage">
+                  আপনার ব্রাউজারে স্থায়ীভাবে সংরক্ষিত থাকবে
+                </p>
+              </div>
+            </div>
+
+            <form id="personal-memory-form" onsubmit="savePersonalMemory(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold mb-1.5 opacity-85" data-bn="আপনার নাম *" data-en="Your Name *">আপনার নাম *</label>
+                <input id="mem-name" type="text" required placeholder="যেমন: আবিদ আল জামী / Abid Al Jamee"
+                       class="w-full px-4 py-2.5 rounded-xl text-sm border outline-none"
+                       style="background: var(--bg-surface-2); border-color: var(--border-subtle); color: var(--text-primary);" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold mb-1.5 opacity-85" data-bn="ব্যাচ / সাল" data-en="Batch / Year">ব্যাচ / সাল</label>
+                  <input id="mem-batch" type="text" placeholder="PSC 2017"
+                         class="w-full px-4 py-2.5 rounded-xl text-sm border outline-none"
+                         style="background: var(--bg-surface-2); border-color: var(--border-subtle); color: var(--text-primary);" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1.5 opacity-85" data-bn="অনুভূতি" data-en="Mood">অনুভূতি</label>
+                  <select id="mem-mood" class="w-full px-3 py-2.5 rounded-xl text-sm border outline-none"
+                          style="background: var(--bg-surface-2); border-color: var(--border-subtle); color: var(--text-primary);">
+                    <option value="❤️ শৈশবের ভালোবাসা">❤️ শৈশবের ভালোবাসা</option>
+                    <option value="⚽ খেলার মাঠের স্মৃতি">⚽ খেলার মাঠের স্মৃতি</option>
+                    <option value="🎓 শ্রদ্ধেয় শিক্ষকদের কথা">🎓 শ্রদ্ধেয় শিক্ষকদের কথা</option>
+                    <option value="🕊️ বন্ধু সুয়াইব স্মরণে">🕊️ বন্ধু সুয়াইব স্মরণে</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold mb-1.5 opacity-85" data-bn="স্মৃতির শিরোনাম *" data-en="Memory Title *">স্মৃতির শিরোনাম *</label>
+                <input id="mem-title" type="text" required placeholder="বর্ষার দিনে স্কুলের মাঠে ফুটবল..."
+                       class="w-full px-4 py-2.5 rounded-xl text-sm border outline-none"
+                       style="background: var(--bg-surface-2); border-color: var(--border-subtle); color: var(--text-primary);" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold mb-1.5 opacity-85" data-bn="আপনার স্মৃতিকথা লিখুন *" data-en="Write Your Story *">আপনার স্মৃতিকথা লিখুন *</label>
+                <textarea id="mem-story" rows="4" required placeholder="রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের সেই দিনগুলোর কথা লিখুন..."
+                          class="w-full px-4 py-2.5 rounded-xl text-sm border outline-none"
+                          style="background: var(--bg-surface-2); border-color: var(--border-subtle); color: var(--text-primary);"></textarea>
+              </div>
+
+              <button type="submit" class="mui-btn mui-btn-primary w-full py-3 text-sm">
+                <span class="material-symbols-rounded text-[18px]">send</span>
+                <span data-bn="স্মৃতি সংরক্ষণ ও প্রকাশ করুন" data-en="Save & Publish Memory">স্মৃতি সংরক্ষণ ও প্রকাশ করুন</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Saved Personal Memories Wall -->
+        <div class="lg:col-span-7">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl sm:text-2xl font-bold" data-bn="প্রাক্তন শিক্ষার্থীদের স্মৃতি দেয়াল" data-en="Alumni & Personal Memory Wall">
+              প্রাক্তন শিক্ষার্থীদের স্মৃতি দেয়াল
+            </h3>
+            <span id="memory-count-badge" class="px-3 py-1 rounded-full text-xs font-bold"
+                  style="background: var(--bg-surface-2); color: var(--accent-primary);">
+              0
+            </span>
+          </div>
+
+          <div id="personal-memories-list" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER & CREATOR CREDITS (ABID AL JAMEE)
+       ========================================================================== -->
+  <footer class="border-t py-12 px-4 sm:px-6" style="background: var(--bg-surface); border-color: var(--border-subtle);">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+      <!-- School Info -->
+      <div>
+        <div class="flex items-center gap-2.5 mb-2">
+          <span class="material-symbols-rounded text-2xl" style="color: var(--accent-primary);">school</span>
+          <h4 class="text-lg font-bold" data-bn="রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়" data-en="Raigaon Government Primary School">
+            রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়
+          </h4>
+        </div>
+        <p class="text-xs sm:text-sm opacity-75 leading-relaxed"
+           data-bn="রাইগাঁ, মহাদেবপুর, নওগাঁ। প্রাক্তন শিক্ষার্থী ও শ্রদ্ধেয় শিক্ষকদের স্মৃতি সংরক্ষণের একটি ডিজিটাল উদ্যোগ।"
+           data-en="Raigaon, Mohadevpur, Naogaon. A digital initiative preserving the cherished memories of alumni and respected teachers.">
+          রাইগাঁ, মহাদেবপুর, নওগাঁ। প্রাক্তন শিক্ষার্থী ও শ্রদ্ধেয় শিক্ষকদের স্মৃতি সংরক্ষণের একটি ডিজিটাল উদ্যোগ।
+        </p>
+      </div>
+
+      <!-- Developer & Social Links -->
+      <div class="md:text-center space-y-2.5">
+        <p class="text-xs uppercase tracking-wider opacity-70" data-bn="পরিকল্পনা ও নির্মাণে" data-en="Designed & Developed By">
+          পরিকল্পনা ও নির্মাণে
+        </p>
+        <h5 class="text-lg font-extrabold" style="color: var(--accent-primary);"
+            data-bn="আবিদ আল জামী (Abid Al Jamee)"
+            data-en="Abid Al Jamee (আবিদ আল জামী)">
+          আবিদ আল জামী (Abid Al Jamee)
+        </h5>
+        <div class="flex flex-wrap items-center md:justify-center gap-2.5 pt-1">
+          <a href="https://fb.com/abidaljamee" target="_blank" rel="noopener noreferrer"
+             class="mui-btn mui-btn-tonal px-4 py-2 text-xs">
+            <i class="fa-brands fa-facebook text-blue-500 text-sm"></i>
+            <span>fb.com/abidaljamee (আবিদ আল জামী)</span>
+          </a>
+          <a href="https://wa.me/8801925556787" target="_blank" rel="noopener noreferrer"
+             class="mui-btn mui-btn-tonal px-4 py-2 text-xs">
+            <i class="fa-brands fa-whatsapp text-emerald-500 text-sm"></i>
+            <span>+8801925556787</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="md:text-right space-y-1.5">
+        <p class="text-sm font-semibold">
+          © <span id="current-year">2026</span> Abid creative Commons Ltd.
+        </p>
+        <p class="text-xs opacity-70"
+           data-bn="সর্বস্বত্ব সংরক্ষিত • ভালোবাসায় গড়া রাইগাঁ স্কুল আর্কাইভ"
+           data-en="All Rights Reserved • Crafted with Love for Raigaon School">
+          সর্বস্বত্ব সংরক্ষিত • ভালোবাসায় গড়া রাইগাঁ স্কুল আর্কাইভ
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       MODAL 1: ONE-TIME WELCOME POP-UP CARD
+       ========================================================================== -->
+  <div id="welcome-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel w-full max-w-lg p-6 sm:p-8 text-center relative">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center text-white shadow-lg"
+           style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));">
+        <span class="material-symbols-rounded text-3xl">celebration</span>
+      </div>
+      <span class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-2"
+            style="background: var(--bg-surface-2); color: var(--accent-primary);"
+            data-bn="স্বাগতম • Welcome" data-en="Welcome • স্বাগতম">
+        স্বাগতম • Welcome
+      </span>
+      <h3 class="text-2xl sm:text-3xl font-extrabold mb-3"
+          data-bn="রাইগাঁ সরকারি প্রাথমিক বিদ্যালয় স্মৃতি আর্কাইভে স্বাগতম!"
+          data-en="Welcome to Raigaon Govt. Primary School Archive!">
+        রাইগাঁ সরকারি প্রাথমিক বিদ্যালয় স্মৃতি আর্কাইভে স্বাগতম!
+      </h3>
+      <p class="text-sm opacity-85 leading-relaxed mb-5"
+         data-bn="এই ওয়েবসাইটটি আমাদের প্রাণের বিদ্যাপীঠের শ্রদ্ধেয় শিক্ষক-শিক্ষিকা, প্রিয় বন্ধু সুয়াইব এবং ২০১৭ ব্যাচসহ সকল শিক্ষার্থীর সোনালী শৈশবকে অমর করে রাখার একটি ক্ষুদ্র প্রয়াস। আপনি বাংলা ও ইংরেজি উভয় ভাষায় এবং ৪টি আকর্ষণীয় থিমে এটি উপভোগ করতে পারবেন।"
+         data-en="This website is a heartfelt effort to immortalize the golden childhood of our beloved teachers, dear friend Suwaib, and all students including the 2017 batch. Enjoy it in both Bangla & English across 4 distinct Material UI themes.">
+        এই ওয়েবসাইটটি আমাদের প্রাণের বিদ্যাপীঠের শ্রদ্ধেয় শিক্ষক-শিক্ষিকা, প্রিয় বন্ধু সুয়াইব এবং ২০১৭ ব্যাচসহ সকল শিক্ষার্থীর সোনালী শৈশবকে অমর করে রাখার একটি ক্ষুদ্র প্রয়াস। আপনি বাংলা ও ইংরেজি উভয় ভাষায় এবং ৪টি আকর্ষণীয় থিমে এটি উপভোগ করতে পারবেন।
+      </p>
+      <div class="p-3.5 rounded-2xl text-xs mb-6 border"
+           style="background: var(--bg-surface-2); border-color: var(--border-subtle);">
+        <span data-bn="নির্মাতা:" data-en="Created by:">নির্মাতা:</span>
+        <strong style="color: var(--accent-primary);">আবিদ আল জামী (Abid Al Jamee)</strong> • Abid creative Commons Ltd
+      </div>
+      <button onclick="closeWelcomeModal()" class="mui-btn mui-btn-primary w-full py-3 text-sm">
+        <span class="material-symbols-rounded text-[18px]">explore</span>
+        <span data-bn="স্মৃতির ভুবনে প্রবেশ করুন" data-en="Enter the Memory Archive">স্মৃতির ভুবনে প্রবেশ করুন</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 2: TEACHER PROFILE & MEMORIAL ARTICLE READER POP-UP
+       ========================================================================== -->
+  <div id="reader-modal" class="modal-backdrop" onclick="if(event.target===this) closeReaderModal()" role="dialog" aria-modal="true">
+    <div class="modal-panel w-full max-w-3xl p-6 sm:p-8 relative">
+      <button onclick="closeReaderModal()" class="mui-btn mui-btn-tonal p-2 absolute top-4 right-4" aria-label="Close">
+        <span class="material-symbols-rounded">close</span>
+      </button>
+
+      <div id="reader-modal-body" class="space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 3: LIGHTBOX PHOTO VIEWER WITH SIZE CONTROLS & DOWNLOAD
+       ========================================================================== -->
+  <div id="lightbox-modal" class="modal-backdrop" onclick="if(event.target===this) closeLightbox()" role="dialog" aria-modal="true">
+    <div class="modal-panel w-full max-w-4xl p-4 sm:p-6 relative">
+      <!-- Top Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b" style="border-color: var(--border-subtle);">
+        <h4 id="lb-title" class="text-base sm:text-lg font-bold truncate max-w-md">ছবির শিরোনাম</h4>
+        <div class="flex items-center gap-1.5">
+          <button onclick="zoomLightbox(-0.15)" class="mui-btn mui-btn-tonal p-2" title="Zoom Out">
+            <span class="material-symbols-rounded text-[18px]">zoom_out</span>
+          </button>
+          <button onclick="zoomLightbox(0.15)" class="mui-btn mui-btn-tonal p-2" title="Zoom In">
+            <span class="material-symbols-rounded text-[18px]">zoom_in</span>
+          </button>
+          <a id="lb-download-btn" href="#" target="_blank" rel="noopener noreferrer" download="Raigaon_School_Memory.jpg" class="mui-btn mui-btn-primary px-3.5 py-2 text-xs">
+            <span class="material-symbols-rounded text-[17px]">download</span>
+            <span data-bn="ডাউনলোড" data-en="Download">ডাউনলোড</span>
+          </a>
+          <button onclick="closeLightbox()" class="mui-btn mui-btn-tonal p-2" aria-label="Close">
+            <span class="material-symbols-rounded text-[18px]">close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Image Stage -->
+      <div class="img-skeleton-wrap w-full max-h-[55vh] overflow-auto rounded-2xl flex items-center justify-center bg-black/40 p-2">
+        <img id="lb-img" src="" alt="Preview" onload="this.parentElement.classList.add('loaded')" class="max-h-[52vh] w-auto object-contain rounded-xl transition-transform duration-200" />
+      </div>
+
+      <!-- Associated Story / Article -->
+      <div class="mt-4 p-4 rounded-2xl" style="background: var(--bg-surface-2);">
+        <div class="flex items-center gap-2 text-xs font-bold mb-1" style="color: var(--accent-primary);">
+          <span class="material-symbols-rounded text-[16px]">auto_stories</span>
+          <span data-bn="ছবির পেছনের গল্প ও স্মৃতিকথা" data-en="Story & Memory Behind This Photo">ছবির পেছনের গল্প ও স্মৃতিকথা</span>
+        </div>
+        <p id="lb-story" class="text-xs sm:text-sm opacity-90 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-msg" class="fixed bottom-6 right-6 z-[3000] px-5 py-3 rounded-full text-xs sm:text-sm font-semibold text-white shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300"
+       style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));">
+    Notification
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. GOOGLE DRIVE PUBLIC IMAGE HELPER & REPOSITORY
+       ========================================================================== */
+    let currentLang = localStorage.getItem('rgps_lang') || 'bn';
+    let currentTheme = localStorage.getItem('rgps_theme') || 'dark';
+    const themes = ['dark', 'light', 'emerald', 'sunset'];
+
+    // Fast, reliable Google Drive image URL builder (high-res thumbnail + fallback)
+    function driveImg(fileId, width = 1200) {
+      return `https://drive.google.com/thumbnail?id=${fileId}&sz=w${width}`;
+    }
+
+    function driveDownloadUrl(fileId) {
+      return `https://drive.google.com/uc?export=download&id=${fileId}`;
+    }
+
+    function handleImgError(imgEl, fileId, titleBn, subtitle) {
+      // First retry with standard uc?export=view if thumbnail endpoint fails
+      if (!imgEl.dataset.retriedUc && fileId) {
+        imgEl.dataset.retriedUc = 'true';
+        imgEl.src = `https://drive.google.com/uc?export=view&id=${fileId}`;
+        return;
+      }
+      if (imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = 'true';
+      if (imgEl.parentElement) imgEl.parentElement.classList.add('loaded');
+
+      const safeTitle = (titleBn || 'রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়').slice(0, 34);
+      const safeSub = (subtitle || 'Raigaon Govt. Primary School').slice(0, 38);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560">
+        <defs>
+          <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1e293b"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="560" fill="url(#g)"/>
+        <circle cx="400" cy="215" r="56" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="2"/>
+        <text x="400" y="226" font-family="sans-serif" font-size="36" fill="#38bdf8" text-anchor="middle">🏫</text>
+        <text x="400" y="315" font-family="sans-serif" font-size="24" font-weight="bold" fill="#f8fafc" text-anchor="middle">${safeTitle}</text>
+        <text x="400" y="352" font-family="sans-serif" font-size="16" fill="#94a3b8" text-anchor="middle">${safeSub}</text>
+      </svg>`;
+      imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // Hero Slider Data (All linked to Google Drive folder 'image_for_rgps_web')
+    const heroSlides = [
+      {
+        fileId: '1rNEkFgMnMeADQqcHj9Dzt1qZxMNPyK41', // general.jpg
+        tagBn: 'ঐতিহ্যবাহী ক্যাম্পাস',
+        tagEn: 'Historic Campus',
+        titleBn: '৪৯নং রাইগাঁ সরকারি প্রাথমিক বিদ্যালয় প্রাঙ্গন',
+        titleEn: '49 No. Raigaon Government Primary School Campus',
+        descBn: 'স্থাপিত ১৯৩১ সাল • আমাদের শৈশবের প্রথম পাঠশালা, যেখানে প্রতিটি সকাল শুরু হতো জাতীয় সংগীত আর প্রাণের উচ্ছ্বাসে।',
+        descEn: 'Est. 1931 • Our first temple of learning, where every morning began with the national anthem and youthful joy.'
+      },
+      {
+        fileId: '15UhICsJQUP_3uYR6xmw2W-9X_f6oOT9p', // নতুন প্রাঙ্গন ১.jpg
+        tagBn: 'নতুন ভবন ও প্রাঙ্গন',
+        tagEn: 'New Campus',
+        titleBn: 'নতুন প্রাঙ্গন ও আধুনিক শিক্ষার পরিবেশ',
+        titleEn: 'New Campus & Modern Learning Environment',
+        descBn: 'সময়ের সাথে বদলে যাওয়া আমাদের প্রিয় বিদ্যালয়ের নতুন প্রাঙ্গন, তবুও স্মৃতিগুলো রয়ে গেছে চিরসবুজ।',
+        descEn: 'The evolving new grounds of our beloved school, while our memories remain forever evergreen.'
+      },
+      {
+        fileId: '1zthR6rkxGCRX2i2ni3CjRRZhxfSbgFWN', // শ্রদ্ধেয় শিক্ষিকাগণ.jpg
+        tagBn: 'শ্রদ্ধেয় শিক্ষিকাগণ',
+        tagEn: 'Respected Madams',
+        titleBn: 'আমাদের আদর্শ ও অনুপ্রেরণার কারিগরবৃন্দ',
+        titleEn: 'The Architects of Our Ideals & Inspiration',
+        descBn: 'যাঁদের মমতা আর শাসনে আমরা মানুষ হওয়ার প্রথম পাঠ শিখেছি, তাঁদের প্রতি বিনম্র শ্রদ্ধা।',
+        descEn: 'Humble tribute to those whose affection and guidance taught us the very first lessons of life.'
+      },
+      {
+        fileId: '1iizo0h0nbpQLZMmpiAWPMXHnGOGc5RvF', // পুরো ফুটবল টিম.jpg
+        tagBn: 'ক্রীড়া ও গৌরব',
+        tagEn: 'Sports & Pride',
+        titleBn: 'রাইগাঁ স্কুলের অদম্য ফুটবল দল',
+        titleEn: 'The Unstoppable Football Team of Raigaon School',
+        descBn: 'বিকেলের রোদে ধুলো উড়িয়ে গোল করার আনন্দ আর দলগত ঐক্যের অবিস্মরণীয় দিনগুলো।',
+        descEn: 'Unforgettable days of scoring goals under the afternoon sun and celebrating team unity.'
+      },
+      {
+        fileId: '11KpsCBU8WJHBx9A_bXhtr5eHAyk-g4T9', // শেষকাল-২০১৭.jpg
+        tagBn: 'ব্যাচ ২০১৭',
+        tagEn: 'Batch 2017',
+        titleBn: '২০১৭ ব্যাচের সোনালী শেষ দিনগুলো',
+        titleEn: 'Golden Final Days of Batch 2017',
+        descBn: 'একসাথে কাটানো পাঁচটি বছরের মধুর সমাপ্তি ও আজীবন বন্ধুত্বের অঙ্গীকার।',
+        descEn: 'The sweet culmination of five years spent together and a lifelong promise of friendship.'
+      },
+      {
+        fileId: '18nCjnvRak069Cpy4u5Og6wvf8d_vpZ1G', // 1796050503896.jpg (School plaque & celebration)
+        tagBn: 'ঐতিহ্য ও ইতিহাস',
+        tagEn: 'Heritage & History',
+        titleBn: 'স্থাপিত ১৯৩১ • রাইগাঁ, মহাদেবপুর, নওগাঁ',
+        titleEn: 'Established 1931 • Raigaon, Mohadevpur, Naogaon',
+        descBn: 'শতবর্ষের পথে এগিয়ে চলা আমাদের গর্বের বিদ্যাপীঠ ও জাতীয় দিবস উদ্‌যাপনের স্মৃতি।',
+        descEn: 'Our proud institution marching toward a century of excellence and national celebrations.'
+      }
+    ];
+
+    // Respected Teachers Data (All linked to Google Drive folder)
+    const teachersData = [
+      {
+        id: 'madam-1',
+        fileId: '1pW8Mv_bgqZsAxWKp1SUkBjvJ8q7ITxrY', // শ্রদ্ধেয় ম্যাম-১.jpg
+        nameBn: 'মোসাঃ শামীমা নাসরিন',
+        nameEn: 'Mst. Shamima Nasrin',
+        roleBn: 'সহকারী শিক্ষক • রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়',
+        roleEn: 'Assistant Teacher • Raigaon Govt. Primary School',
+        joinedBn: 'যোগদান: ২০০৯ সাল',
+        joinedEn: 'Joined: 2009',
+        bioBn: 'মোসাঃ শামীমা নাসরিন সহকারী শিক্ষক, রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়। তিনি রাজশাহী কলেজ হতে প্রাণীবিজ্ঞানে অনার্স পাস করেন। তাঁর বাবার বাড়ি নওগাঁ জেলার নিয়ামতপুর উপজেলায়। তিনি এই বিদ্যালয়ের সহকারী শিক্ষক আঃ রউফ এর স্ত্রী। তিনি এই বিদ্যালয়ে শিক্ষক হিসেবে যোগদান করেন ২০০৯ সালে।',
+        bioEn: 'Mst. Shamima Nasrin is an Assistant Teacher at Raigaon Government Primary School. She completed her Honours in Zoology from Rajshahi College. Her paternal home is in Niamatpur Upazila, Naogaon. She is the spouse of Assistant Teacher Abdur Rauf of this school. She joined this school as a teacher in 2009.'
+      },
+      {
+        id: 'madam-2',
+        fileId: '1ngtAyEsh3cg--jaP8NQ3LQHaUKvq6-LR', // শ্রদ্ধেয় ম্যাম-২.jpg
+        nameBn: 'মোসাঃ মিনা আক্তার',
+        nameEn: 'Mst. Mina Akter',
+        roleBn: 'সহকারী শিক্ষক • রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়',
+        roleEn: 'Assistant Teacher • Raigaon Govt. Primary School',
+        joinedBn: 'যোগদান: ২০০৬ সাল (প্রাক্তন ছাত্রী)',
+        joinedEn: 'Joined: 2006 (Alumna)',
+        bioBn: 'মোসাঃ মিনা আক্তার সহকারী শিক্ষক, রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়। তাঁর বাবার ও স্বামীর বাড়ী রাইগাঁতেই। তিনি রাইগাঁ উচ্চ বিদ্যালয়ের সহকারী শিক্ষক মোঃ মনিরুল ইসলামের স্ত্রী। তিনি বীর মুক্তিযোদ্ধা ইনছর আলীর কন্যা। তিনি এই বিদ্যালয়েরই একজন ছাত্রী ছিলেন। তিনি এই বিদ্যালয়ে শিক্ষক হিসেবে চাকুরিতে যোগদান করেন ২০০৬ সালে।',
+        bioEn: 'Mst. Mina Akter is an Assistant Teacher at Raigaon Government Primary School. Both her paternal and marital homes are in Raigaon. She is the wife of Md. Monirul Islam, Assistant Teacher at Raigaon High School, and the proud daughter of Bir Muktijoddha (Freedom Fighter) Insor Ali. She was once a student of this very school and joined here as a teacher in 2006.'
+      },
+      {
+        id: 'madam-3',
+        fileId: '1zthR6rkxGCRX2i2ni3CjRRZhxfSbgFWN', // শ্রদ্ধেয় শিক্ষিকাগণ.jpg
+        nameBn: 'তাইনা রাজপুত',
+        nameEn: 'Taina Rajput',
+        roleBn: 'সহকারী শিক্ষক • রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়',
+        roleEn: 'Assistant Teacher • Raigaon Govt. Primary School',
+        joinedBn: 'যোগদান: ২০১৪ সাল',
+        joinedEn: 'Joined: 2014',
+        bioBn: 'তাইনা রাজপুত সহকারী শিক্ষক, রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়। তাঁর বাবার বাড়ি নওগাঁ জেলার মহাদেবপুর উপজেলায়। তিনি এই বিদ্যালয়ে শিক্ষক হিসেবে যোগদান করেন ২০১৪ সালে। তিনি খ্রীষ্টান ধর্মাবলম্বী। তাঁর ছোটকাল হতেই সাপাহারে লেখাপড়া ও বড় হওয়া।',
+        bioEn: 'Taina Rajput is an Assistant Teacher at Raigaon Government Primary School. Her paternal home is in Mohadevpur Upazila, Naogaon District. She joined this school as a teacher in 2014. She belongs to the Christian faith and grew up and studied in Sapahar since childhood.'
+      },
+      {
+        id: 'madam-4',
+        fileId: '1G3np-jloyrphrAk16Zn6-d_NVUNgblck', // শ্রদ্ধেয় ম্যাম-৪.jpg
+        nameBn: 'মোসাঃ নারগিস পারভিন বানু',
+        nameEn: 'Mst. Nargis Parvin Banu',
+        roleBn: 'সহকারী শিক্ষক • রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়',
+        roleEn: 'Assistant Teacher • Raigaon Govt. Primary School',
+        joinedBn: 'যোগদান: ২০০৯ সাল',
+        joinedEn: 'Joined: 2009',
+        bioBn: 'মোসাঃ নারগিস পারভিন বানু সহকারী শিক্ষক, রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়। তিনি রাজশাহী কলেজ হতে সমাজবিজ্ঞানে অনার্স পাস করেন। তাঁর বাবার বাড়ি বগুড়া জেলার দুপচাঁচিয়া উপজেলায়। তিনি এই বিদ্যালয়ে শিক্ষক হিসেবে যোগদান করেন ২০০৯ সালে।',
+        bioEn: 'Mst. Nargis Parvin Banu is an Assistant Teacher at Raigaon Government Primary School. She graduated with Honours in Sociology from Rajshahi College. Her paternal home is in Dupchanchia Upazila, Bogura District. She joined this school as a teacher in 2009.'
+      },
+      {
+        id: 'madam-5',
+        fileId: '1xj03TANe8MsGUAphjhDY17fvBf_zsUkm', // শ্রদ্ধেয় ম্যাম-৫.jpg
+        nameBn: 'মোসাঃ আফরোজা বেগম',
+        nameEn: 'Mst. Afroza Begum',
+        roleBn: 'সহকারী শিক্ষক • রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়',
+        roleEn: 'Assistant Teacher • Raigaon Govt. Primary School',
+        joinedBn: 'যোগদান: ২০০৮ সাল',
+        joinedEn: 'Joined: 2008',
+        bioBn: 'মোসাঃ আফরোজা বেগম সহকারী শিক্ষক, রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়। তিনি সিলেট এম.সি কলেজ হতে M.A পাস করেন। তাঁর বাবার বাড়ি মহাদেবপুর উপজেলায় হলেও তিনি সিলেটে লেখাপড়া করেন ও বড় হন। তাঁর পূর্বের কর্মস্থল সিলেটের ফেঞ্চুগঞ্জে ছিল। তিনি এই বিদ্যালয়ে শিক্ষক হিসেবে যোগদান করেন ২০০৮ সালে।',
+        bioEn: 'Mst. Afroza Begum is an Assistant Teacher at Raigaon Government Primary School. She completed her M.A. from Sylhet M.C. College. Although her paternal home is in Mohadevpur Upazila, she grew up and studied in Sylhet and previously served in Fenchuganj, Sylhet. She joined this school as a teacher in 2008.'
+      },
+      {
+        id: 'madam-6',
+        fileId: '1gQ31p22bHT2yRFUHSuZuZ43pivEYDUeL', // শ্রদ্ধেয় ম্যাম-৬.jpg
+        nameBn: 'মোসাঃ মতিজা খাতুন',
+        nameEn: 'Mst. Motija Khatun',
+        roleBn: 'সহকারী শিক্ষক • রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়',
+        roleEn: 'Assistant Teacher • Raigaon Govt. Primary School',
+        joinedBn: 'যোগদান: ২০১১ সাল',
+        joinedEn: 'Joined: 2011',
+        bioBn: 'মোসাঃ মতিজা খাতুন সহকারী শিক্ষক, রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়। তিনি B.A পাস। তাঁর বাবার বাড়ি মহাদেবপুর উপজেলার কুমিরদহ গ্রামে। তিনি মাতাজী করজবাড়ি গ্রামের মোকসেদুলের স্ত্রী। তিনি এই বিদ্যালয়ে শিক্ষক হিসেবে যোগদান করেন ২০১১ সালে।',
+        bioEn: 'Mst. Motija Khatun is an Assistant Teacher at Raigaon Government Primary School. She holds a B.A. degree. Her paternal home is in Kumirdaha village of Mohadevpur Upazila, and she is the wife of Mokshedul from Mataji Karjabari village. She joined this school as a teacher in 2011.'
+      },
+      {
+        id: 'sir-jahangir',
+        fileId: '1j9JcPdQtMPu0b_ZtVYgm4XYXensbUZnW', // শ্রদ্ধেয় জাহাঙ্গীর স্যার.jpg
+        nameBn: 'শ্রদ্ধেয় জাহাঙ্গীর স্যার',
+        nameEn: 'Respected Jahangir Sir',
+        roleBn: 'শ্রদ্ধেয় শিক্ষক ও অভিভাবকতুল্য ব্যক্তিত্ব',
+        roleEn: 'Respected Teacher & Mentor',
+        joinedBn: 'চিরস্মরণীয় অবদান',
+        joinedEn: 'Unforgettable Contribution',
+        bioBn: 'রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের অন্যতম স্তম্ভ শ্রদ্ধেয় জাহাঙ্গীর স্যার। তাঁর শৃঙ্খলা, আদর্শিক পাঠদান এবং শিক্ষার্থীদের প্রতি অকৃত্রিম স্নেহ প্রজন্মের পর প্রজন্মকে আলোকিত করেছে।',
+        bioEn: 'Respected Jahangir Sir, one of the pillars of Raigaon Government Primary School. His discipline, principled teaching, and genuine affection have enlightened generations of students.'
+      },
+      {
+        id: 'sir-rauf',
+        fileId: '1Ijrq0R8u8ZYbeksUXaZgxChJalIu_wG4', // শ্রদ্ধেয় স্যার আব্দুর রউফ.jpg
+        nameBn: 'শ্রদ্ধেয় আব্দুর রউফ স্যার',
+        nameEn: 'Respected Abdur Rauf Sir',
+        roleBn: 'সহকারী শিক্ষক • রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়',
+        roleEn: 'Assistant Teacher • Raigaon Govt. Primary School',
+        joinedBn: 'শিক্ষা ও সংস্কৃতির অগ্রদূত',
+        joinedEn: 'Pioneer of Education & Culture',
+        bioBn: 'শ্রদ্ধেয় আব্দুর রউফ স্যার রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের একজন নিবেদিতপ্রাণ শিক্ষক। তাঁর প্রাণবন্ত বক্তৃতা, সাংস্কৃতিক কর্মকাণ্ডে উৎসাহ এবং শিক্ষার্থীদের প্রতি গভীর মমতা সবার হৃদয়ে গাঁথা।',
+        bioEn: 'Respected Abdur Rauf Sir is a dedicated teacher at Raigaon Government Primary School. His inspiring speeches, encouragement in cultural events, and deep care for students remain etched in everyone’s heart.'
+      },
+      {
+        id: 'madam-munmun-mousumi',
+        fileId: '1WU9XmDZfxYgG4NIxx_c3kb1qCQYvYT_E', // শ্রদ্ধেয় দুই ম্যাম [মৌসুমি ও মুনমুন ম্যাম].jpg
+        nameBn: 'শ্রদ্ধেয় মুনমুন ও মৌসুমি ম্যাম',
+        nameEn: 'Respected Munmun & Mousumi Madam',
+        roleBn: 'সহকারী শিক্ষিকাবৃন্দ • রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়',
+        roleEn: 'Assistant Teachers • Raigaon Govt. Primary School',
+        joinedBn: 'স্নেহময়ী শিক্ষিকা',
+        joinedEn: 'Affectionate Educators',
+        bioBn: 'শ্রদ্ধেয় মুনমুন ম্যাম ও মৌসুমি ম্যাম—যাঁদের হাসিমুখ আর স্নেহময় পাঠদান ছোট্ট শিক্ষার্থীদের কাছে বিদ্যালয়কে দ্বিতীয় বাড়িতে পরিণত করেছিল।',
+        bioEn: 'Respected Munmun Madam and Mousumi Madam—whose warm smiles and caring teaching turned the school into a second home for young learners.'
+      }
+    ];
+
+    // Memorial Articles Data
+    const memorialArticles = [
+      {
+        id: 'art-suwaib',
+        fileId: '1WGk3qHUZ3ZFpr6S0rmO7cP2kygecoSbf', // সুয়াইব (dead).jpg
+        categoryBn: 'চিরন্তন শ্রদ্ধাঞ্জলি',
+        categoryEn: 'Eternal Tribute',
+        dateBn: 'অমর স্মৃতি',
+        dateEn: 'Immortal Memory',
+        titleBn: 'প্রিয় বন্ধু সুয়াইব: না ফেরার দেশে চলে যাওয়া এক উজ্জ্বল নক্ষত্র',
+        titleEn: 'Beloved Friend Suwaib: A Bright Star Gone Too Soon',
+        excerptBn: 'ক্লাসের বেঞ্চ থেকে খেলার মাঠ—সুয়াইবের সাথে কাটানো প্রতিটি মুহূর্ত আজও আমাদের চোখে জল এনে দেয়...',
+        excerptEn: 'From classroom benches to the playground—every moment spent with Suwaib still brings tears to our eyes...',
+        fullBn: `রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের আঙিনায় যখনই আমাদের পা পড়ে, সবার আগে যে মুখটি চোখের সামনে ভেসে ওঠে সে হলো আমাদের প্রিয় বন্ধু সুয়াইব। ছোট্ট বয়সেই যার হাসিতে ছিল অদ্ভুত এক সরলতা আর বন্ধুত্বের টান।\n\nটিফিনের ঘণ্টা বাজলেই একসাথে দৌড়ে মাঠে যাওয়া, পড়া না পারলে একে অপরকে সাহায্য করা, আর বিকেলের রোদে বাড়ি ফেরার পথের গল্প—সবকিছুতেই সুয়াইব ছিল প্রাণবন্ত। নিয়তির অমোঘ বিধানে সে আজ আমাদের ছেড়ে পরপারে পাড়ি জমিয়েছে। কিন্তু মৃত্যু কেবল দেহকে আলাদা করতে পারে, ভালোবাসা আর স্মৃতিকে নয়। রাইগাঁ স্কুলের প্রতিটি ধূলিকণায় সুয়াইবের পদচিহ্ন মিশে আছে। আমরা দোয়া করি, মহান আল্লাহ তায়ালা আমাদের প্রিয় বন্ধুকে জান্নাতুল ফেরদৌসের সর্বোচ্চ মাকাম দান করুন।`,
+        fullEn: `Whenever we step onto the grounds of Raigaon Government Primary School, the very first face that appears before our eyes is our beloved friend Suwaib. Even at a young age, his smile carried an extraordinary simplicity and warmth of friendship.\n\nRunning out to the field together as soon as the tiffin bell rang, helping each other with lessons, and sharing stories on the walk home under the afternoon sun—Suwaib was the life of it all. By the decree of fate, he has departed to the hereafter. Yet death can only separate bodies, never love or memories. Suwaib's footprints remain blended into every grain of soil at Raigaon School. We pray that Almighty Allah grants our dear friend the highest abode in Jannatul Ferdous.`
+      },
+      {
+        id: 'art-roots',
+        fileId: '18nCjnvRak069Cpy4u5Og6wvf8d_vpZ1G', // 1796050503896.jpg
+        categoryBn: 'বিদ্যালয়ের ইতিহাস',
+        categoryEn: 'School History',
+        dateBn: 'স্থাপিত ১৯৩১',
+        dateEn: 'Est. 1931',
+        titleBn: '৪৯নং রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়: ১৯৩১ থেকে আজকের আলোকবর্তিকা',
+        titleEn: '49 No. Raigaon Govt. Primary School: Beacon Since 1931',
+        excerptBn: '১৯৩১ সালে প্রতিষ্ঠিত মহাদেবপুর উপজেলার রাইগাঁ গ্রামের বুকে দাঁড়িয়ে থাকা আমাদের এই বিদ্যাপীঠ প্রজন্মের পর প্রজন্মকে মানুষ করে গড়ে তুলেছে...',
+        excerptEn: 'Established in 1931 in Raigaon village of Mohadevpur, our alma mater has shaped generations of lives...',
+        fullBn: `নওগাঁ জেলার মহাদেবপুর উপজেলার ঐতিহ্যবাহী রাইগাঁ গ্রামে ১৯৩১ সালে প্রতিষ্ঠিত '৪৯নং রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়' কেবল একটি শিক্ষাপ্রতিষ্ঠান নয়, এটি এই অঞ্চলের মানুষের স্বপ্ন ও জাগরণের সূতিকাগার। গ্রামবাংলার সবুজ প্রকৃতির কোলে অবস্থিত এই বিদ্যালয় থেকে শিক্ষা নিয়ে আজ অনেকেই দেশ-বিদেশের নানা প্রান্তে প্রতিষ্ঠিত।\n\nসকালের অ্যাসেম্বলিতে সারিবদ্ধভাবে দাঁড়িয়ে শপথ বাক্য পাঠ, 'আমার সোনার বাংলা' গাওয়ার সেই শিহরণ, আর শিক্ষকদের স্নেহময় শাসন—সব মিলিয়ে এখানে তৈরি হয়েছে এক অনন্য সংস্কৃতি। পুরনো ভবন থেকে আজকের নতুন প্রাঙ্গনে রূপান্তরিত হলেও বিদ্যালয়ের আত্মা সেই আগের মতোই পবিত্র ও প্রাণবন্ত।`,
+        fullEn: `Established in 1931 in the historic village of Raigaon in Mohadevpur Upazila, Naogaon, '49 No. Raigaon Government Primary School' is not merely an educational institution—it is the cradle of dreams and awakening for the entire community. Nestled in lush rural greenery, countless alumni of this school now shine across the country and abroad.\n\nStanding in neat rows during morning assembly, reciting the oath, the thrill of singing 'Amar Shonar Bangla', and the affectionate guidance of teachers created a timeless culture. Though transformed from its older buildings into a modern campus, the soul of the school remains just as pure and vibrant.`
+      },
+      {
+        id: 'art-psc2017',
+        fileId: '11KpsCBU8WJHBx9A_bXhtr5eHAyk-g4T9', // শেষকাল-২০১৭.jpg
+        categoryBn: 'ব্যাচ ২০১৭ স্মৃতিকথা',
+        categoryEn: 'Batch 2017 Chronicle',
+        dateBn: '২০১৭ ব্যাচ',
+        dateEn: 'Batch 2017',
+        titleBn: '২০১৭ ব্যাচের সোনালী দিন ও বিদায় বেলার অশ্রু',
+        titleEn: 'Golden Days of Batch 2017 & Tears of Farewell',
+        excerptBn: 'পাঁচ বছরের দীর্ঘ পথচলা শেষে ২০১৭ সালের সেই বিদায় বেলা—যেদিন প্রথম বুঝতে পেরেছিলাম বড় হয়ে যাওয়া কতটা কষ্টের...',
+        excerptEn: 'At the end of a five-year journey in 2017—the day we first realized how bittersweet growing up truly is...',
+        fullBn: `২০১৭ সাল—আমাদের জীবনের এক অবিস্মরণীয় মাইলফলক। প্রথম শ্রেণিতে হাত ধরে যে যাত্রা শুরু হয়েছিল, পঞ্চম শ্রেণির সমাপনী পরীক্ষার মাধ্যমে তার সমাপ্তি ঘটে। পার্থ, সালমান, সিহাব, নাইম, শুভ, আবিদ, জেবা, মাহি, রিয়া, সামিহা, হাবিবা, দেবাশিস, জুঁই, অনিক, জাহিনসহ পুরো ব্যাচের প্রতিটি বন্ধুর মুখ আজও উজ্জ্বল।\n\nবিদায় অনুষ্ঠানের দিন শ্রদ্ধেয় শিক্ষকদের দোয়া নেওয়ার সময় কারো চোখই শুকনো ছিল না। সেই দিন তোলা প্রতিটি ছবি আজ আমাদের কাছে অমূল্য সম্পদ। সময়ের স্রোতে আমরা যে যেখানেই থাকি না কেন, ২০১৭ ব্যাচের এই বন্ধন অটুট থাকবে চিরকাল।`,
+        fullEn: `2017—an unforgettable milestone in our lives. The journey that began holding hands in Grade 1 reached its culmination with the Primary School Certificate exams. The faces of Partho, Salman, Shihab, Naim, Shuvo, Abid, Zeba, Mahi, Riya, Samiha, Habiba, Debashis, Jui, Anik, Zahin, and every classmate remain vivid today.\n\nOn farewell day, as we sought blessings from our respected teachers, not a single eye was dry. Every photograph taken that day is now a priceless treasure. No matter where the currents of time take us, the bond of Batch 2017 will endure forever.`
+      },
+      {
+        id: 'art-football',
+        fileId: '1MkUQzJzS4i1vwgAB1fh-LK0DxL_L2GjV', // আমাদের বীরশ্রেষ্ঠ ফুটবলাররা.jpg
+        categoryBn: 'খেলার মাঠের গল্প',
+        categoryEn: 'Playground Tales',
+        dateBn: 'ক্রীড়া স্মৃতি',
+        dateEn: 'Sports Memory',
+        titleBn: 'বিকেলের ধুলোমাখা মাঠ ও আমাদের বীরশ্রেষ্ঠ ফুটবলাররা',
+        titleEn: 'Dusty Afternoon Fields & Our Champion Footballers',
+        excerptBn: 'খালি পায়ে ফুটবল নিয়ে দৌড়ানো, ইন্টার-স্কুল টুর্নামেন্টের উত্তেজনা আর জয়ের উল্লাসের সেই দিনগুলো...',
+        excerptEn: 'Running barefoot after a football, the thrill of inter-school tournaments, and days of victory cheers...',
+        fullBn: `রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের মাঠ মানেই ছিল অফুরন্ত প্রাণশক্তি। টিফিনের বিরতি কিংবা স্কুল ছুটির পর ব্যাগ রেখেই শুরু হতো ফুটবল যুদ্ধ। কখনো বৃষ্টিভেজা কাদামাটিতে, কখনো কাঠফাটা রোদে—ক্লান্তি শব্দটি আমাদের অভিধানে ছিল না।\n\nআন্তঃপ্রাথমিক বিদ্যালয় ফুটবল টুর্নামেন্টে আমাদের দলের লড়াকু মানসিকতা ছিল কিংবদন্তিতুল্য। দীপক, সালমান, আবিদ, সিহাব, শুভদের নিয়ে গড়া সেই দলের প্রতিটি ম্যাচ ছিল একেকটি উৎসব। জার্সি গায়ে মাঠের মাঝে দাঁড়িয়ে তোলা ছবিগুলো আজও আমাদের রক্তে শিহরণ জাগায়।`,
+        fullEn: `The playground of Raigaon Government Primary School was synonymous with boundless energy. Right after the tiffin bell or final class, dropping our bags to start a football match was a daily ritual. Whether in rain-soaked mud or blazing sunshine, fatigue was never in our dictionary.\n\nOur team's fighting spirit in inter-primary school football tournaments was legendary. Every match played by Deepak, Salman, Abid, Shihab, and Shuvo felt like a grand festival. Those team photos in jerseys still send a thrill through our veins.`
+      },
+      {
+        id: 'art-teachers',
+        fileId: '1zthR6rkxGCRX2i2ni3CjRRZhxfSbgFWN', // শ্রদ্ধেয় শিক্ষিকাগণ.jpg
+        categoryBn: 'গুরুজনদের প্রতি শ্রদ্ধা',
+        categoryEn: 'Tribute to Mentors',
+        dateBn: 'শিক্ষক বন্দনা',
+        dateEn: 'Teacher Tribute',
+        titleBn: 'যাঁদের হাত ধরে বর্ণমালা শেখা: আমাদের শ্রদ্ধেয় শিক্ষকবৃন্দ',
+        titleEn: 'Holding Their Hands We Learned the Alphabet: Our Teachers',
+        excerptBn: 'শামীমা ম্যাম, মিনা ম্যাম, তাইনা ম্যাম, নারগিস ম্যাম, আফরোজা ম্যাম, মতিজা ম্যাম ও রউফ-জাহাঙ্গীর স্যারদের অকৃত্রিম অবদান...',
+        excerptEn: 'The selfless contributions of Shamima Madam, Mina Madam, Taina Madam, Nargis Madam, Afroza Madam, Motija Madam, and Rauf & Jahangir Sirs...',
+        fullBn: `একজন মানুষ সারাজীবন যত বড় ডিগ্রিই অর্জন করুক না কেন, প্রাথমিক বিদ্যালয়ের শিক্ষকদের ঋণ কখনো শোধ করা যায় না। কারণ তাঁরাই কাদামাটির মতো কোমল মনকে প্রথম আকার দেন। রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ে আমরা পেয়েছিলাম এক ঝাঁক আদর্শবান ও মমতাময়ী শিক্ষক-শিক্ষিকা।\n\nমোসাঃ মিনা আক্তার ম্যামের নিজ গ্রামের প্রতি মমত্ববোধ, শামীমা নাসরিন ও নারগিস পারভিন বানু ম্যামের নিষ্ঠা, আফরোজা বেগমের স্নেহ, মতিজা খাতুন ও তাইনা রাজপুত ম্যামের যত্ন, এবং আব্দুর রউফ ও জাহাঙ্গীর স্যারের অভিভাবকসুলভ শাসন—সবকিছু মিলেই আমরা আজকের অবস্থানে পৌঁছাতে পেরেছি।`,
+        fullEn: `No matter how many degrees one earns in life, the debt owed to primary school teachers can never be repaid, for they are the first to shape young minds like soft clay. At Raigaon Government Primary School, we were blessed with an extraordinary group of principled and compassionate teachers.\n\nFrom Mst. Mina Akter's deep love for her home village, Shamima Nasrin and Nargis Parvin Banu's dedication, Afroza Begum's warmth, Motija Khatun and Taina Rajput's care, to Abdur Rauf and Jahangir Sir's fatherly guidance—everything shaped who we are today.`
+      },
+      {
+        id: 'art-childhood',
+        fileId: '1NlaBvcBOBH0MR-nBxyUuaWOpc9feQLGH', // পার্থ ও আবিদ.jpg
+        categoryBn: 'বন্ধুত্বের উপাখ্যান',
+        categoryEn: 'Chronicles of Friendship',
+        dateBn: 'অটুট বন্ধন',
+        dateEn: 'Unbreakable Bond',
+        titleBn: 'পার্থ, আবিদ ও শৈশবের সেই নিঃস্বার্থ বন্ধুত্বের দিনগুলো',
+        titleEn: 'Partho, Abid & Those Days of Selfless Childhood Friendship',
+        excerptBn: 'একই বেঞ্চে বসা, আচার ভাগ করে খাওয়া আর ছোট্ট আবিদ থেকে বড় হয়ে পদার্থবিজ্ঞানের পথে যাত্রা...',
+        excerptEn: 'Sitting on the same bench, sharing pickles, and the journey from little Abid to studying Physics...',
+        fullBn: `শৈশবের বন্ধুত্বে কোনো স্বার্থ থাকে না, থাকে কেবল নির্মল আনন্দ। রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের বারান্দায় দাঁড়িয়ে তোলা ছোট্ট আবিদ ও পার্থের ছবিগুলো দেখলে মনে হয়, সময় যেন সেখানেই থমকে আছে।\n\nপুরস্কার বিতরণের মঞ্চে বই হাতে দাঁড়ানো ছোট্ট ছেলেটিই আজ বড় হয়ে পদার্থবিজ্ঞানের জটিল সূত্র নিয়ে কাজ করছে, আর তৈরি করেছে প্রিয় স্কুলের এই ডিজিটাল আর্কাইভ। এটাই তো শিক্ষার সার্থকতা—শেকড়কে কখনো ভুলে না যাওয়া।`,
+        fullEn: `Childhood friendship knows no self-interest—only pure, unfiltered joy. Looking at the photos of young Abid and Partho standing on the veranda of Raigaon Government Primary School, it feels as if time stood still right there.\n\nThe little boy standing on the prize-giving stage with books in hand has grown up to explore the laws of Physics and built this digital archive for his beloved school. That is the true triumph of education—never forgetting one's roots.`
+      }
+    ];
+
+    // ALL Images from Google Drive Folder 'image_for_rgps_web'
+    const galleryPhotos = [
+      // Campus & Heritage
+      { fileId: '1rNEkFgMnMeADQqcHj9Dzt1qZxMNPyK41', cat: 'campus', titleBn: 'বিদ্যালয়ের মূল প্রাঙ্গন', titleEn: 'Main School Campus', storyBn: 'রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের ঐতিহ্যবাহী প্রাঙ্গন, যেখানে হাজারো শিক্ষার্থীর শৈশব কেটেছে।', storyEn: 'The historic courtyard of Raigaon Government Primary School where thousands of students spent their childhood.' },
+      { fileId: '13zFtdOPSlmxPmZKDLrkMaP4s3w89aa2G', cat: 'campus', titleBn: 'সবুজে ঘেরা বিদ্যালয় ভবন', titleEn: 'Greenery Around School Building', storyBn: 'গাছপালা ও খোলা আকাশের নিচে আমাদের শান্ত-স্নিগ্ধ বিদ্যাপীঠ।', storyEn: 'Our serene temple of learning surrounded by trees and open skies.' },
+      { fileId: '1CDhU4TBtrhgh6Y0n12CJjswusjGkOP21', cat: 'campus', titleBn: 'বিদ্যালয়ের আঙিনা ও স্মৃতি', titleEn: 'School Courtyard & Memories', storyBn: 'প্রতিটি সকালের সমাবেশ আর বিকেলের খেলার সাক্ষী এই আঙিনা।', storyEn: 'Witness to every morning assembly and afternoon game.' },
+      { fileId: '18nCjnvRak069Cpy4u5Og6wvf8d_vpZ1G', cat: 'campus', titleBn: '৪৯নং রাইগাঁ সরকারি প্রাথমিক বিদ্যালয় (স্থাপিত ১৯৩১)', titleEn: '49 No. Raigaon Govt. Primary School (Est. 1931)', storyBn: '১৯৩১ সালে প্রতিষ্ঠিত আমাদের বিদ্যালয়ের ঐতিহাসিক নামফলক ও জাতীয় দিবস উদ্‌যাপন।', storyEn: 'Historic plaque of our school established in 1931 and national day observance.' },
+      { fileId: '15UhICsJQUP_3uYR6xmw2W-9X_f6oOT9p', cat: 'campus', titleBn: 'নতুন প্রাঙ্গন - দৃশ্য ১', titleEn: 'New Campus - View 1', storyBn: 'আধুনিক অবকাঠামোয় সাজানো রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের নতুন প্রাঙ্গন।', storyEn: 'The modernized new campus grounds of Raigaon Government Primary School.' },
+      { fileId: '1HRjhq2-v19BxK0OsFhgaE2Hh1Ysm7aU9', cat: 'campus', titleBn: 'নতুন প্রাঙ্গন - দৃশ্য ২', titleEn: 'New Campus - View 2', storyBn: 'নতুন ভবনের সামনে শিক্ষার্থীদের জন্য উন্মুক্ত চত্বর।', storyEn: 'Open plaza in front of the new school building.' },
+      { fileId: '1D-AjMCS0v0DRn9DR3ab75k4xo6aGENMz', cat: 'campus', titleBn: 'নতুন প্রাঙ্গন - দৃশ্য ৩', titleEn: 'New Campus - View 3', storyBn: 'পরিচ্ছন্ন ও মনোরম পরিবেশে গড়ে ওঠা নতুন একাডেমিক প্রাঙ্গন।', storyEn: 'Clean and pleasant academic surroundings of the new campus.' },
+      { fileId: '1boglpLSbgwAUdn3WnTwDRuNIr5Z4jQG_', cat: 'campus', titleBn: 'নতুন প্রাঙ্গন - দৃশ্য ৪', titleEn: 'New Campus - View 4', storyBn: 'বিদ্যালয়ের সম্প্রসারিত ভবন ও খেলার মাঠের একাংশ।', storyEn: 'Expanded school building and part of the playground.' },
+      { fileId: '1WepUgNmt_vVy3cYg_l5GaNmQHiPkRRpG', cat: 'campus', titleBn: 'নতুন প্রাঙ্গন - দৃশ্য ৫', titleEn: 'New Campus - View 5', storyBn: 'রাইগাঁ গ্রামের গর্ব আমাদের এই আলোকিত বিদ্যাপীঠ।', storyEn: 'Our illuminated institution, the pride of Raigaon village.' },
+      { fileId: '1mwOD-IfsS_UNHxGz-3MSUyl9XA74XifV', cat: 'campus', titleBn: 'নতুন প্রাঙ্গন - দৃশ্য ৬', titleEn: 'New Campus - View 6', storyBn: 'ভবিষ্যৎ প্রজন্মের জন্য প্রস্তুত নতুন ক্যাম্পাস।', storyEn: 'The new campus ready for future generations.' },
+      { fileId: '13iTtvPYCyhHCWruj5FLX0xc0upsSnoM6', cat: 'campus', titleBn: 'ঐতিহ্য গ্যালারি ১', titleEn: 'Heritage Gallery 1', storyBn: 'বিদ্যালয়ের স্মৃতিময় মুহূর্তের সংরক্ষিত চিত্র।', storyEn: 'Preserved snapshot of memorable school moments.' },
+      { fileId: '1n5GmaYSOLm5-HGPMkRpaph58xRZCAPex', cat: 'campus', titleBn: 'ঐতিহ্য গ্যালারি ২', titleEn: 'Heritage Gallery 2', storyBn: 'শৈশবের দিনগুলোর এক ঝলক।', storyEn: 'A glimpse into childhood school days.' },
+      { fileId: '1d3dVhr5xTub8_4mtZfOoUxxDxKF7JMu9', cat: 'campus', titleBn: 'ঐতিহ্য গ্যালারি ৩', titleEn: 'Heritage Gallery 3', storyBn: 'একসাথে কাটানো মধুর স্মৃতি।', storyEn: 'Sweet memories spent together.' },
+      { fileId: '1C_26ELG0XFQOe0Q_1sWHwba04hgqMwKN', cat: 'campus', titleBn: 'ঐতিহ্য গ্যালারি ৪', titleEn: 'Heritage Gallery 4', storyBn: 'বিদ্যালয়ের প্রাঙ্গনে কাটানো অনন্য মুহূর্ত।', storyEn: 'Unique moments spent on the school campus.' },
+      { fileId: '1913AqK-NwohK1xSF3cO3pOulLhI5t1ec', cat: 'campus', titleBn: 'ঐতিহ্য গ্যালারি ৬', titleEn: 'Heritage Gallery 6', storyBn: 'স্মৃতির পাতায় সংরক্ষিত ক্যাম্পাস চিত্র।', storyEn: 'Campus snapshot preserved in the memory album.' },
+
+      // Teachers
+      { fileId: '1pW8Mv_bgqZsAxWKp1SUkBjvJ8q7ITxrY', cat: 'teachers', titleBn: 'শ্রদ্ধেয় ম্যাম মোসাঃ শামীমা নাসরিন', titleEn: 'Respected Madam Mst. Shamima Nasrin', storyBn: 'সহকারী শিক্ষক (যোগদান: ২০০৯), রাজশাহী কলেজ হতে প্রাণীবিজ্ঞানে অনার্স।', storyEn: 'Assistant Teacher (Joined 2009), Honours in Zoology from Rajshahi College.' },
+      { fileId: '1ngtAyEsh3cg--jaP8NQ3LQHaUKvq6-LR', cat: 'teachers', titleBn: 'শ্রদ্ধেয় ম্যাম মোসাঃ মিনা আক্তার', titleEn: 'Respected Madam Mst. Mina Akter', storyBn: 'সহকারী শিক্ষক (যোগদান: ২০০৬), এই বিদ্যালয়েরই প্রাক্তন ছাত্রী ও বীর মুক্তিযোদ্ধা ইনছর আলীর কন্যা।', storyEn: 'Assistant Teacher (Joined 2006), alumna of this school and daughter of Freedom Fighter Insor Ali.' },
+      { fileId: '1G3np-jloyrphrAk16Zn6-d_NVUNgblck', cat: 'teachers', titleBn: 'শ্রদ্ধেয় ম্যাম মোসাঃ নারগিস পারভিন বানু', titleEn: 'Respected Madam Mst. Nargis Parvin Banu', storyBn: 'সহকারী শিক্ষক (যোগদান: ২০০৯), রাজশাহী কলেজ হতে সমাজবিজ্ঞানে অনার্স।', storyEn: 'Assistant Teacher (Joined 2009), Honours in Sociology from Rajshahi College.' },
+      { fileId: '1xj03TANe8MsGUAphjhDY17fvBf_zsUkm', cat: 'teachers', titleBn: 'শ্রদ্ধেয় ম্যাম মোসাঃ আফরোজা বেগম', titleEn: 'Respected Madam Mst. Afroza Begum', storyBn: 'সহকারী শিক্ষক (যোগদান: ২০০৮), সিলেট এম.সি কলেজ হতে এম.এ।', storyEn: 'Assistant Teacher (Joined 2008), M.A. from Sylhet M.C. College.' },
+      { fileId: '1gQ31p22bHT2yRFUHSuZuZ43pivEYDUeL', cat: 'teachers', titleBn: 'শ্রদ্ধেয় ম্যাম মোসাঃ মতিজা খাতুন', titleEn: 'Respected Madam Mst. Motija Khatun', storyBn: 'সহকারী শিক্ষক (যোগদান: ২০১১), কুমিরদহ, মহাদেবপুর।', storyEn: 'Assistant Teacher (Joined 2011), Kumirdaha, Mohadevpur.' },
+      { fileId: '1j9JcPdQtMPu0b_ZtVYgm4XYXensbUZnW', cat: 'teachers', titleBn: 'শ্রদ্ধেয় জাহাঙ্গীর স্যার', titleEn: 'Respected Jahangir Sir', storyBn: 'আমাদের প্রিয় ও শ্রদ্ধেয় জাহাঙ্গীর স্যার, যাঁর আদর্শ আমাদের পথ দেখায়।', storyEn: 'Our beloved and respected Jahangir Sir, whose ideals guide our path.' },
+      { fileId: '1Ijrq0R8u8ZYbeksUXaZgxChJalIu_wG4', cat: 'teachers', titleBn: 'শ্রদ্ধেয় স্যার আব্দুর রউফ', titleEn: 'Respected Sir Abdur Rauf', storyBn: 'রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের প্রাণপ্রিয় শিক্ষক আব্দুর রউফ স্যার।', storyEn: 'Beloved teacher Abdur Rauf Sir of Raigaon Government Primary School.' },
+      { fileId: '1VQBx_sBmPnqTIyQhRSG7Zrp7Z56oip7R', cat: 'teachers', titleBn: 'শ্রদ্ধেয় মুনমুন ম্যাম', titleEn: 'Respected Munmun Madam', storyBn: 'স্নেহময়ী শিক্ষিকা মুনমুন ম্যামের হাসিমুখ।', storyEn: 'The warm smile of affectionate educator Munmun Madam.' },
+      { fileId: '1WU9XmDZfxYgG4NIxx_c3kb1qCQYvYT_E', cat: 'teachers', titleBn: 'শ্রদ্ধেয় মৌসুমি ও মুনমুন ম্যাম', titleEn: 'Respected Mousumi & Munmun Madam', storyBn: 'বিদ্যালয়ের দুই প্রিয় শিক্ষিকার একসাথে তোলা স্মৃতিময় মুহূর্ত।', storyEn: 'Memorable moment captured together of two beloved teachers.' },
+      { fileId: '1zthR6rkxGCRX2i2ni3CjRRZhxfSbgFWN', cat: 'teachers', titleBn: 'শ্রদ্ধেয় শিক্ষিকাগণ একসাথে', titleEn: 'Respected Madams Together', storyBn: 'আমাদের বিদ্যালয়ের সম্মানিত শিক্ষিকাবৃন্দের দলবদ্ধ ছবি।', storyEn: 'Group portrait of the respected female teachers of our school.' },
+      { fileId: '1MD04PvD26aihf3XzS3Z4llJqUyWTijPy', cat: 'teachers', titleBn: 'বক্তৃতায় শ্রদ্ধেয় আব্দুর রউফ স্যার', titleEn: 'Abdur Rauf Sir Delivering Speech', storyBn: 'বিদ্যালয়ের অনুষ্ঠানে শিক্ষার্থীদের উদ্দেশ্যে দিকনির্দেশনামূলক বক্তব্য দিচ্ছেন আব্দুর রউফ স্যার।', storyEn: 'Abdur Rauf Sir delivering an inspiring speech to students at a school event.' },
+
+      // Batch 2017 & Friends
+      { fileId: '1WGk3qHUZ3ZFpr6S0rmO7cP2kygecoSbf', cat: 'batch2017', titleBn: 'প্রিয় বন্ধু সুয়াইব (চিরস্মরণীয়)', titleEn: 'Beloved Friend Suwaib (In Loving Memory)', storyBn: 'আমাদের প্রাণের বন্ধু সুয়াইব—তুমি চিরকাল আমাদের হৃদয়ে বেঁচে থাকবে।', storyEn: 'Our dear friend Suwaib—you will live forever in our hearts.' },
+      { fileId: '11KpsCBU8WJHBx9A_bXhtr5eHAyk-g4T9', cat: 'batch2017', titleBn: 'শেষকাল - ব্যাচ ২০১৭', titleEn: 'Final Days - Batch 2017', storyBn: '২০১৭ ব্যাচের শেষ দিনগুলোর স্মৃতিময় মুহূর্ত।', storyEn: 'Memorable final days of the 2017 batch.' },
+      { fileId: '1_uoTKOnJae-MbLpxcq-DShLEIe0XeE2r', cat: 'batch2017', titleBn: 'PSC ব্যাচ ২০১৭ - ছাত্রীবৃন্দ', titleEn: 'PSC Batch 2017 - Girls', storyBn: '২০১৭ ব্যাচের মেধাবী ছাত্রীদের স্মৃতিময় ছবি।', storyEn: 'Memorable photo of the bright female students of Batch 2017.' },
+      { fileId: '1026CGjW0XLrhlnb0yUYwDC3ydp6n0TTB', cat: 'batch2017', titleBn: 'PSC ব্যাচ ২০১৭ - ছাত্রবৃন্দ', titleEn: 'PSC Batch 2017 - Boys', storyBn: '২০১৭ ব্যাচের বন্ধুদের একসাথে তোলা ছবি।', storyEn: 'Group photo of the boys from Batch 2017.' },
+      { fileId: '1NlaBvcBOBH0MR-nBxyUuaWOpc9feQLGH', cat: 'batch2017', titleBn: 'পার্থ ও আবিদ', titleEn: 'Partho & Abid', storyBn: 'শৈশবের দুই অবিচ্ছেদ্য বন্ধু পার্থ ও আবিদের মধুর মুহূর্ত।', storyEn: 'Sweet childhood moment of inseparable friends Partho and Abid.' },
+      { fileId: '1_R4QdLN-1DSOZWCnTg6GSHX3ycuO-Und', cat: 'batch2017', titleBn: 'ছোট্ট আবিদ', titleEn: 'Little Abid', storyBn: 'প্রাথমিক বিদ্যালয়ের সেই ছোট্ট আবিদ।', storyEn: 'Little Abid during his primary school days.' },
+      { fileId: '1lMfSiDBQMiHKei2Xa3Xdxe1u8J50n_2x', cat: 'batch2017', titleBn: 'আবিদ আল জামী', titleEn: 'Abid Al Jamee', storyBn: 'রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের প্রাক্তন শিক্ষার্থী ও এই আর্কাইভের নির্মাতা আবিদ।', storyEn: 'Alumnus of Raigaon Govt. Primary School and creator of this archive, Abid.' },
+      { fileId: '18OAQtfucUwRMIDLkNGkgsw8zsyOVS50b', cat: 'batch2017', titleBn: 'পুরস্কার নিচ্ছে আবিদ', titleEn: 'Abid Receiving Prize', storyBn: 'বিদ্যালয়ের অনুষ্ঠানে পুরস্কার গ্রহণ করছে আবিদ, যে বড় হয়ে পদার্থবিজ্ঞানে পড়াশোনা করছে।', storyEn: 'Abid receiving an award at school, who later pursued Physics.' },
+      { fileId: '1yfpG7LCQNDuBhIzai7A6DEAkn-jrqzfo', cat: 'batch2017', titleBn: 'ওস্তাদ আবিদ', titleEn: 'Ostad Abid', storyBn: 'বন্ধুদের আড্ডায় ওস্তাদ আবিদের প্রাণবন্ত উপস্থিতি।', storyEn: 'Lively presence of Ostad Abid among friends.' },
+      { fileId: '1e8n5l3SGkK33idpOKWOYjlCEIh3ulR-t', cat: 'batch2017', titleBn: 'আবিদ, শুভ, শামীম ও ইমন', titleEn: 'Abid, Shuvo, Shamim & Emon', storyBn: 'চার বন্ধুর একসাথে হাস্যোজ্জ্বল মুহূর্ত।', storyEn: 'Smiling moment of four close friends together.' },
+      { fileId: '1qnpG7arwFdLloAWYn1vtdI9TeGqAdfW_', cat: 'batch2017', titleBn: 'শামীম ও ইমন', titleEn: 'Shamim & Emon', storyBn: 'দুই প্রিয় বন্ধু শামীম ও ইমনের হাস্যোজ্জ্বল ছবি।', storyEn: 'Smiling snapshot of close friends Shamim and Emon.' },
+      { fileId: '1vfz-DYPnax0ZkpYfj82Ew_I3BtxXP6Xy', cat: 'batch2017', titleBn: 'সিহাব, নাইম ও আবিদ', titleEn: 'Shihab, Naim & Abid', storyBn: 'তিন বন্ধুর শৈশবের অবিস্মরণীয় ফ্রেম।', storyEn: 'Unforgettable childhood frame of three friends.' },
+      { fileId: '128CQh11QIqiTdBpsYwb3A1Ft7btgxMlc', cat: 'batch2017', titleBn: 'আমাদের প্রিয় বন্ধু পার্থ', titleEn: 'Our Dear Friend Partho', storyBn: 'শৈশবের প্রাণবন্ত বন্ধু পার্থের একক ছবি।', storyEn: 'Solo portrait of our lively childhood friend Partho.' },
+      { fileId: '1ycqKFYSB5p7vgQAZ8z_SjYjkr1564_vK', cat: 'batch2017', titleBn: 'রাকিব ও পার্থ', titleEn: 'Rakib & Partho', storyBn: 'রাকিব ও পার্থের বন্ধুত্বের সুন্দর একটি মুহূর্ত।', storyEn: 'A lovely moment of friendship between Rakib and Partho.' },
+      { fileId: '1ZoOCA_M9hiiMpaEvsjiz2MeCg2W6Z1aG', cat: 'batch2017', titleBn: 'পার্থ, মাহি, হাবিবা ও রিয়া', titleEn: 'Partho, Mahi, Habiba & Riya', storyBn: 'সহপাঠীদের সাথে আনন্দঘন মুহূর্ত।', storyEn: 'Joyful moment with classmates.' },
+      { fileId: '1s5jR2PYGkgLrb_ZQsgNUjQZJGyAqkrqr', cat: 'batch2017', titleBn: 'আঁখি, মাহি ও আবিদ', titleEn: 'Akhi, Mahi & Abid', storyBn: 'শৈশবের সহপাঠীদের সাথে সুন্দর স্মৃতি।', storyEn: 'Wonderful memory with childhood classmates.' },
+      { fileId: '1mUCFfUufR3pJmmDzb27yJPT4YtMm66Rw', cat: 'batch2017', titleBn: 'সহপাঠী মাহি', titleEn: 'Classmate Mahi', storyBn: 'আমাদের ব্যাচের প্রিয় সহপাঠী মাহির স্মৃতিময় ছবি।', storyEn: 'Memorable portrait of our classmate Mahi.' },
+      { fileId: '1cOmeWTJST5KUjcWj2GnKXsnTDuJBBB9e', cat: 'batch2017', titleBn: 'নিমু ও জেবা', titleEn: 'Nimu & Zeba', storyBn: 'দুই বান্ধবী নিমু ও জেবার হাসিমুখ।', storyEn: 'Smiling faces of best friends Nimu and Zeba.' },
+      { fileId: '1g1TAed2obmm8UZwEar06baXFPT55xYEf', cat: 'batch2017', titleBn: 'জেবা ও সাজারা', titleEn: 'Zeba & Sajara', storyBn: 'জেবা ও সাজারার স্কুল জীবনের মিষ্টি স্মৃতি।', storyEn: 'Sweet school memory of Zeba and Sajara.' },
+      { fileId: '1FDKwIKWXgwlOQaKnzM4cZeQrXodahr5l', cat: 'batch2017', titleBn: 'জেবুন্নাহার জেবা', titleEn: 'Jebunnahar Zeba', storyBn: 'আমাদের মেধাবী সহপাঠী জেবুন্নাহার জেবা।', storyEn: 'Our bright classmate Jebunnahar Zeba.' },
+      { fileId: '1o2WEHEJ2b1Hs6nqmHk0cieyoO8TSdEAn', cat: 'batch2017', titleBn: 'জেবুন্নাহার জেবা (বিশেষ মুহূর্ত)', titleEn: 'Jebunnahar Zeba (Special Moment)', storyBn: 'বিদ্যালয়ের অনুষ্ঠানের দিন তোলা জেবুন্নাহার জেবার ছবি।', storyEn: 'Portrait of Jebunnahar Zeba taken during a school event.' },
+      { fileId: '1L50z4tl1HN1kHan_5b3Mn5ki7Lswu9P6', cat: 'batch2017', titleBn: 'সহপাঠী জুঁই', titleEn: 'Classmate Jui', storyBn: 'আমাদের ব্যাচের প্রিয় সহপাঠী জুঁইয়ের হাসিমুখ।', storyEn: 'Smiling portrait of our dear classmate Jui.' },
+      { fileId: '1PuEQzWD3bYd-4xL4Xx3twUZanTy5iBS_', cat: 'batch2017', titleBn: 'বন্ধু জাহিন', titleEn: 'Friend Zahin', storyBn: 'আমাদের প্রিয় সহপাঠী জাহিনের স্মৃতিময় ছবি।', storyEn: 'Memorable portrait of our dear classmate Zahin.' },
+      { fileId: '1ieEWyo3nLEeC532C-YhIOYoYrz19uLsu', cat: 'batch2017', titleBn: 'বন্ধু অনিক', titleEn: 'Friend Anik', storyBn: 'শৈশবের প্রিয় বন্ধু অনিকের প্রাণবন্ত মুহূর্ত।', storyEn: 'Lively snapshot of childhood friend Anik.' },
+      { fileId: '1fNNK91KVpaem69OWuWwwezsrrNUy_eUB', cat: 'batch2017', titleBn: 'কচি রত্নরা (শুভ ও বন্ধুরা)', titleEn: 'Young Gems (Shuvo & Friends)', storyBn: 'আমাদের ব্যাচের প্রাণবন্ত বন্ধু শুভ ও সহপাঠীরা।', storyEn: 'Our lively friend Shuvo and classmates.' },
+      { fileId: '1RGgLJNUfOvCsLAjtzPpvhCjKlCesdZ30', cat: 'batch2017', titleBn: 'সালমান ফারসি', titleEn: 'Salman Farsi', storyBn: 'আমাদের প্রিয় বন্ধু সালমান ফারসি।', storyEn: 'Our dear friend Salman Farsi.' },
+      { fileId: '1lXkJCbLwE-zq2pKySApjiBk-CB17UduZ', cat: 'batch2017', titleBn: 'দুই ওস্তাদ: শুভ ও সালমান', titleEn: 'Two Masters: Shuvo & Salman', storyBn: 'শুভ ও সালমানের খুনসুটি আর বন্ধুত্বের ছবি।', storyEn: 'Playful friendship snapshot of Shuvo and Salman.' },
+      { fileId: '1czqDQPpjzFvAN1xi8Ta6qYhI8TvlkDKn', cat: 'batch2017', titleBn: 'সালমান ও নাইম', titleEn: 'Salman & Naim', storyBn: 'সালমান ও নাইমের একসাথে কাটানো সময়।', storyEn: 'Time spent together by Salman and Naim.' },
+      { fileId: '1gUzaaQUBlYPZyqMh7cKQKpTvrml3EAvv', cat: 'batch2017', titleBn: 'সালমান ও মেস্তারুল', titleEn: 'Salman & Mestarul', storyBn: 'দুই বন্ধু সালমান ও মেস্তারুলের স্মৃতিময় ফ্রেম।', storyEn: 'Memorable frame of friends Salman and Mestarul.' },
+      { fileId: '1C5746LHqV5a4FvTqzk6S71dT2UfqmlqF', cat: 'batch2017', titleBn: 'দুই ওস্তাদ ও শৈশবের আড্ডা', titleEn: 'Two Buddies & Childhood Fun', storyBn: 'স্কুলের আঙিনায় দুই বন্ধুর মজার মুহূর্ত।', storyEn: 'Playful moment of two friends in the schoolyard.' },
+      { fileId: '1eAdgY7szM143WJ1ILcShdZZgice6ER3d', cat: 'batch2017', titleBn: 'তিন ওস্তাদ - ফ্রেম ১', titleEn: 'Three Buddies - Frame 1', storyBn: 'তিন বন্ধুর একসাথে কাটানো আনন্দময় মুহূর্ত।', storyEn: 'Joyful moment spent together by three friends.' },
+      { fileId: '1yoYxGP6MZ1kmPuiqLFh1AzTxXhhHaliR', cat: 'batch2017', titleBn: 'তিন ওস্তাদ - ফ্রেম ২', titleEn: 'Three Buddies - Frame 2', storyBn: 'শৈশবের অটুট বন্ধুত্বের আরেকটি চমৎকার চিত্র।', storyEn: 'Another wonderful snapshot of unbreakable childhood friendship.' },
+      { fileId: '1EfXYDCmiHVlZMswecyTuhflal0omcjNP', cat: 'batch2017', titleBn: 'আমাদের সিহাব উদ্দীন', titleEn: 'Our Shihab Uddin', storyBn: 'বন্ধু সিহাব উদ্দীনের প্রাণবন্ত ছবি।', storyEn: 'Lively portrait of friend Shihab Uddin.' },
+      { fileId: '1tH6Xa1wbWpnIAmTaFwk0pk_EwW0DUa4l', cat: 'batch2017', titleBn: 'বন্ধু সিহাব', titleEn: 'Friend Shihab', storyBn: 'স্কুল জীবনের দিনগুলোতে সিহাবের আরেকটি স্মৃতিময় ছবি।', storyEn: 'Another memorable photo of Shihab from school days.' },
+      { fileId: '18WhNd_9V1yfafwAFDQOw4zZ-EJJaK9yF', cat: 'batch2017', titleBn: 'দেবাশিস দাস', titleEn: 'Debashis Das', storyBn: 'আমাদের প্রিয় সহপাঠী দেবাশিস দাস।', storyEn: 'Our dear classmate Debashis Das.' },
+      { fileId: '1IroWBLGM_hBdIWNvYa2R7W8-uDP6VSn7', cat: 'batch2017', titleBn: 'নাইম, রিয়া, শেফাউন ও সামিহা', titleEn: 'Naim, Riya, Shefaun & Samiha', storyBn: 'সহপাঠীদের সাথে স্মৃতিময় একটি দিন।', storyEn: 'A memorable day with classmates.' },
+      { fileId: '1pqhfhhjNj8v4iC0Bis-f3URx2kxRpVBb', cat: 'batch2017', titleBn: 'ভীড়ের মাঝে সামিহা', titleEn: 'Samiha in the Crowd', storyBn: 'বিদ্যালয়ের অনুষ্ঠানে সহপাঠীদের মাঝে সামিহা।', storyEn: 'Samiha among classmates during a school event.' },
+      { fileId: '1DhUAD6ZqPFCG6Rc_Xj-UdN5IXQROGHID', cat: 'batch2017', titleBn: 'আমাদের ব্যাচের বান্ধবীরা', titleEn: 'Girls of Our Batch', storyBn: 'একসাথে হাস্যোজ্জ্বল মুহূর্তে আমাদের সহপাঠী বান্ধবীরা।', storyEn: 'Our female classmates in a joyful group snapshot.' },
+      { fileId: '1vOUIc5ECCmDGa0ICZklBUkCWSr0-tLhM', cat: 'batch2017', titleBn: 'শ্রদ্ধেয় স্যারদের সাথে শিক্ষার্থীরা', titleEn: 'Students with Respected Sirs', storyBn: 'আব্দুর রউফ ও জাহাঙ্গীর স্যারের সাথে শুভ, রিয়া, শেফাউন ও সামিহা।', storyEn: 'Shuvo, Riya, Shefaun & Samiha with Abdur Rauf and Jahangir Sir.' },
+
+      // Sports & Football
+      { fileId: '1iizo0h0nbpQLZMmpiAWPMXHnGOGc5RvF', cat: 'sports', titleBn: 'পুরো ফুটবল টিম', titleEn: 'Complete Football Team', storyBn: 'টুর্নামেন্টের মাঠে আমাদের রাইগাঁ স্কুলের পুরো ফুটবল দল।', storyEn: 'Our complete Raigaon School football team on the tournament ground.' },
+      { fileId: '1MkUQzJzS4i1vwgAB1fh-LK0DxL_L2GjV', cat: 'sports', titleBn: 'আমাদের বীরশ্রেষ্ঠ ফুটবলাররা', titleEn: 'Our Champion Footballers', storyBn: 'মাঠ কাঁপানো আমাদের অদম্য ফুটবলারদের গর্বিত মুহূর্ত।', storyEn: 'Proud moment of our unstoppable footballers who ruled the pitch.' },
+      { fileId: '1lscnjARJcQOzGr08zdGPkpl_1TIG77bL', cat: 'sports', titleBn: 'উত্তেজনাপূর্ণ ফুটবল ম্যাচ ১', titleEn: 'Thrilling Football Match 1', storyBn: 'বল পায়ে আক্রমণের মুহূর্তে আমাদের দলের খেলোয়াড়রা।', storyEn: 'Our players on the attack during a thrilling match.' },
+      { fileId: '1bs9Sm_X7kf3LX6-H625tfncCak12pSlM', cat: 'sports', titleBn: 'উত্তেজনাপূর্ণ ফুটবল ম্যাচ ২', titleEn: 'Thrilling Football Match 2', storyBn: 'মাঠের লড়াইয়ে রাইগাঁ স্কুলের অদম্য কিশোররা।', storyEn: 'Raigaon School players battling fiercely on the pitch.' },
+      { fileId: '1wa745EZBxMDOvFlflNwk2cWNRNKR16ll', cat: 'sports', titleBn: 'ফুটবল ম্যাচে দীপক চন্দ্র', titleEn: 'Deepak Chandra in Football Match', storyBn: 'মাঠে দীপক চন্দ্রের দুর্দান্ত নৈপুণ্য।', storyEn: 'Deepak Chandra showcasing great skill on the field.' },
+      { fileId: '1W-UprWVSEAFKl_ewkIkMhuaPoIoaFnj5', cat: 'sports', titleBn: 'ক্রীড়া দলের একতা', titleEn: 'Sports Team Unity', storyBn: 'খেলা শুরুর আগে পুরো দলের প্রস্তুতি ও একতা।', storyEn: 'Team preparation and unity before kickoff.' },
+      { fileId: '19D9gRmRS4EOEJn_Uco6Q972grYpKfHw-', cat: 'sports', titleBn: 'বিকেলের ফুটবল টিমের কচিরা', titleEn: 'Afternoon Young Footballers', storyBn: 'বিকেলের রোদে প্রাণবন্ত ফুটবল খেলার স্মৃতি।', storyEn: 'Memories of lively afternoon football under the sun.' },
+
+      // Joyful Moments & Archival Captures
+      { fileId: '1PMJSr5uxKxp9WguU9ztD7Dz1b6Cwq0Jf', cat: 'moments', titleBn: 'বিদ্যালয়ের আনন্দ ভ্রমণ', titleEn: 'School Pleasure Trip', storyBn: 'সবাই মিলে শিক্ষা সফরে যাওয়ার অবিস্মরণীয় আনন্দ।', storyEn: 'Unforgettable joy of going on a study tour together.' },
+      { fileId: '17P3u3yFFFEPpZ2spkSPKeNV0NnqmDPjw', cat: 'moments', titleBn: 'হাত ধুই সুস্থ থাকি ক্যাম্পেইন', titleEn: 'Wash Hands Stay Healthy Campaign', storyBn: 'পরিচ্ছন্নতা ও স্বাস্থ্য সচেতনতা কার্যক্রমে শিক্ষার্থীরা।', storyEn: 'Students participating in hygiene and handwashing awareness.' },
+      { fileId: '1-KwjHDw0IBdbG2zpVM0nHsoCU9xrBCbe', cat: 'moments', titleBn: 'ক্লাসের ক্ষুদে পণ্ডিতগণ', titleEn: 'Little Scholars of the Class', storyBn: 'পড়াশোনা আর দুষ্টুমিতে সেরা আমাদের বন্ধুরা।', storyEn: 'Our friends who excelled in both studies and playful fun.' },
+      { fileId: '1KsC-UmyDkNRNyvkfzTBfU18rwCtNYpcz', cat: 'moments', titleBn: 'লিটল পুঁচকেগণ', titleEn: 'Little Cuties', storyBn: 'বিদ্যালয়ের ছোট্ট সোনামণিদের নিষ্পাপ হাসি।', storyEn: 'Innocent smiles of the youngest kids at school.' },
+      { fileId: '1Dsx4ZnqrKMiRZ8jRX15a4lTLebc7eSdB', cat: 'moments', titleBn: 'ছোট্ট সোনামণিদের হাসি', titleEn: 'Smiles of Little Ones', storyBn: 'স্কুল আঙিনায় ছোটদের নির্মল আনন্দের মুহূর্ত।', storyEn: 'Pure joyful moment of the little ones in the schoolyard.' },
+      { fileId: '1RXDyDJRw9U7PEY7KwTG1mtnV1kUY0shV', cat: 'moments', titleBn: 'মাহির মিষ্টি খুনসুটি', titleEn: 'Mahi’s Playful Peek', storyBn: 'ক্যামেরার সামনে মাহির হাস্যোজ্জ্বল খুনসুটির মুহূর্ত।', storyEn: 'Mahi’s cheerful playful moment in front of the camera.' },
+      { fileId: '1niSJjAF-dFEUZkPCCo1HwpP9axQy4hwt', cat: 'moments', titleBn: 'বিদায়ের শেষ দেখা', titleEn: 'Last Goodbye Look', storyBn: 'স্কুল আঙিনায় একসাথে কাটানো শেষ বিকেলের স্মৃতি।', storyEn: 'Memory of the final afternoon spent together on school grounds.' },
+      { fileId: '1SsqG2mWyZICta7cNrWfoxMj_quL2-Qxd', cat: 'moments', titleBn: 'স্মৃতিময় হাসি', titleEn: 'Memorable Smile', storyBn: 'সময়ের পাতায় আটকে থাকা একটি নির্মল হাসি।', storyEn: 'A pure smile frozen in the pages of time.' },
+      { fileId: '1sos3Lp9ue1T3x7ht1VRHAplYvHD_eyuy', cat: 'moments', titleBn: 'চাপা হাসির মাঝে বিদায়ের কষ্ট', titleEn: 'Hidden Sorrow Behind a Smile', storyBn: 'বিদায়ের দিনে মুখে হাসি থাকলেও বুকের ভেতর ছিল প্রিয় স্কুল ছেড়ে যাওয়ার বেদনা।', storyEn: 'Smiling on farewell day while hiding the ache of leaving our beloved school.' },
+
+      // Additional Archival Photos from Google Drive Folder
+      { fileId: '1derkCYh_XeUgP9D9-4_N7Q8nlR47JhfM', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ০১', titleEn: 'School Memory Album - 01', storyBn: 'রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের সংরক্ষিত দুর্লভ মুহূর্ত।', storyEn: 'Preserved rare moment from Raigaon Government Primary School.' },
+      { fileId: '1j_SiSyEmqL7evrevDdqGqvhg2ej4nTaK', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ০২', titleEn: 'School Memory Album - 02', storyBn: 'শৈশবের সোনালী দিনগুলোর আরেকটি স্মৃতিচিত্র।', storyEn: 'Another cherished snapshot from our golden childhood days.' },
+      { fileId: '1zh1ktcz4JsAP-fpFIw-iXob5JqXu2HME', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ০৩', titleEn: 'School Memory Album - 03', storyBn: 'সহপাঠী ও শিক্ষকদের সাথে কাটানো আনন্দঘন সময়।', storyEn: 'Joyful time spent with classmates and teachers.' },
+      { fileId: '1x1WII6AAA8fAyqYdyNdJO6-9EX5hhOp1', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ০৪', titleEn: 'School Memory Album - 04', storyBn: 'আমাদের প্রাণের বিদ্যাপীঠের অমলিন স্মৃতি।', storyEn: 'Unfading memory of our beloved alma mater.' },
+      { fileId: '1CV_XJjRcuHpS-DTDcZanXaOzu7R_QXK1', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ০৫', titleEn: 'School Memory Album - 05', storyBn: 'একসাথে কাটানো মধুর দিনগুলোর প্রতিচ্ছবি।', storyEn: 'Reflection of sweet days spent together.' },
+      { fileId: '1QSTlIpWK80lyy3U15Q15lafhn_HYJGI9', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ০৬', titleEn: 'School Memory Album - 06', storyBn: 'বিদ্যালয় প্রাঙ্গনের স্মৃতিময় একটি মুহূর্ত।', storyEn: 'A memorable moment on the school grounds.' },
+      { fileId: '1y4I830swRr86kj4W_pLbQnjHDQStGtn9', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ০৭', titleEn: 'School Memory Album - 07', storyBn: 'শৈশবের হাসি-আনন্দের চিরন্তন ফ্রেম।', storyEn: 'Eternal frame of childhood laughter and joy.' },
+      { fileId: '1OpOq2WwcdT2i7jXtClg7tjhpNWIQLi4P', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ০৮', titleEn: 'School Memory Album - 08', storyBn: 'বন্ধুদের সাথে কাটানো অবিস্মরণীয় সময়।', storyEn: 'Unforgettable time spent with friends.' },
+      { fileId: '1GHk3Jzfb0pGFVEglRv4OAEaoxixcogQT', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ০৯', titleEn: 'School Memory Album - 09', storyBn: 'আমাদের প্রিয় স্কুলের আর্কাইভ থেকে সংগৃহীত ছবি।', storyEn: 'Photo preserved in our beloved school archive.' },
+      { fileId: '1ppT2geLJq0mYQes7yb9gnXngP5ifbUkr', cat: 'batch2017', titleBn: 'শৈশবের বন্ধুরা - ফ্রেম ০১', titleEn: 'Childhood Friends - Frame 01', storyBn: 'আমাদের ব্যাচের বন্ধুদের মধুর স্মৃতি।', storyEn: 'Sweet memory of our batchmates.' },
+      { fileId: '1LBdIc0xlU-ARoYEsCQzHCpDWXDpUvA2V', cat: 'batch2017', titleBn: 'শৈশবের বন্ধুরা - ফ্রেম ০২', titleEn: 'Childhood Friends - Frame 02', storyBn: 'একই ক্লাসের বন্ধুদের স্মৃতিময় ছবি।', storyEn: 'Memorable snapshot of classmates.' },
+      { fileId: '1l837Me8bqDgBgo7mFMsKbJm-QDkvEPnT', cat: 'batch2017', titleBn: 'শৈশবের বন্ধুরা - ফ্রেম ০৩', titleEn: 'Childhood Friends - Frame 03', storyBn: 'স্কুল জীবনের সোনালী মুহূর্ত।', storyEn: 'Golden moment of school life.' },
+      { fileId: '1Ba1tT-w5oZNaXbubSw2Fh0xovWd_wcWV', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ১০', titleEn: 'School Memory Album - 10', storyBn: 'রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের স্মৃতিচিহ্ন।', storyEn: 'Keepsake from Raigaon Government Primary School.' },
+      { fileId: '1W8R2Yal4CCXwcuotjpwqlWbbX7eAKgLl', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ১১', titleEn: 'School Memory Album - 11', storyBn: 'আনন্দঘন স্কুল দিবসের ছবি।', storyEn: 'Snapshot of a joyful school day.' },
+      { fileId: '1MWirM5Gka5I2L1phXTjysE0nrbH_2tQf', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ১২', titleEn: 'School Memory Album - 12', storyBn: 'আমাদের শৈশবের প্রিয় আঙিনা।', storyEn: 'Our beloved childhood courtyard.' },
+      { fileId: '1vCbKd8R_mb3-wuZlXPs865RW4BCG2uo-', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ১৩', titleEn: 'School Memory Album - 13', storyBn: 'স্মৃতির পাতায় অমলিন এক বিকেল।', storyEn: 'An unforgettable afternoon in memory.' },
+      { fileId: '1QuQt8W8ooUwa6TIZCCXDY3kbx9LwJ1y3', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ১৪', titleEn: 'School Memory Album - 14', storyBn: 'বন্ধুত্ব ও শিক্ষার মেলবন্ধন।', storyEn: 'A blend of friendship and learning.' },
+      { fileId: '1QobOhxmJ4GeYh0LKVfONTDX9nnDqNuzK', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ১৫', titleEn: 'School Memory Album - 15', storyBn: 'রাইগাঁ স্কুলের সোনালী স্মৃতি।', storyEn: 'Golden memories of Raigaon School.' },
+      { fileId: '1y-FrRbkar4GO20VjojRitMC5uOMcRvCu', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ১৬', titleEn: 'School Memory Album - 16', storyBn: 'শৈশবের দিনগুলোর আরেকটি অনন্য ছবি।', storyEn: 'Another unique snapshot of childhood days.' },
+      { fileId: '1vmp3fAq5QU1LndbAlQjZCZZlmVuiPJMi', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ১৭', titleEn: 'School Memory Album - 17', storyBn: 'আমাদের প্রিয় ক্যাম্পাসের স্মৃতিচিত্র।', storyEn: 'Memorable view of our beloved campus.' },
+      { fileId: '1FGEWh5OHtj-GO1Z_LpqTat2hAzOIaws8', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ১৮', titleEn: 'School Memory Album - 18', storyBn: 'শিক্ষার্থী ও শিক্ষকদের প্রিয় মুহূর্ত।', storyEn: 'Cherished moment of students and teachers.' },
+      { fileId: '1dWhkOKS-My0bbVqLnktuHbYy-gGD5jQw', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ১৯', titleEn: 'School Memory Album - 19', storyBn: 'রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের ঐতিহ্য।', storyEn: 'Heritage of Raigaon Government Primary School.' },
+      { fileId: '1JgOU9yT8uk2YJBmxIDkPBAsBMKYUm9Lz', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ২০', titleEn: 'School Memory Album - 20', storyBn: 'স্মৃতিময় স্কুল জীবনের একটি পাতা।', storyEn: 'A page from memorable school life.' },
+      { fileId: '1EUeCc9T7q0GRxBDRT-axz9tDeaBHqHzv', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ২১', titleEn: 'School Memory Album - 21', storyBn: 'আমাদের শৈশবের অমর স্মৃতি।', storyEn: 'Immortal memory of our childhood.' },
+      { fileId: '17pedtBpLJjktYE5AhZHg_1yBuAWU5daq', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ২২', titleEn: 'School Memory Album - 22', storyBn: 'একসাথে কাটানো মধুর সময়।', storyEn: 'Sweet times spent together.' },
+      { fileId: '1M8B5eBd-FVA82vN00vjx5DIfuqxzDz9s', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ২৩', titleEn: 'School Memory Album - 23', storyBn: 'বিদ্যালয়ের আঙিনায় আনন্দময় দিন।', storyEn: 'Joyful day in the school courtyard.' },
+      { fileId: '1pL7s44maThqxUgNzT7Dj2Lse8n-MXlhf', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ২৪', titleEn: 'School Memory Album - 24', storyBn: 'শৈশবের সোনালী স্মৃতির অ্যালবাম।', storyEn: 'Album of golden childhood memories.' },
+      { fileId: '1Hj5ZAvdbLg8u2bNzZjJ4TGsskmuO-nUq', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ২৫', titleEn: 'School Memory Album - 25', storyBn: 'রাইগাঁ স্কুলের প্রিয় মুখগুলো।', storyEn: 'Beloved faces of Raigaon School.' },
+      { fileId: '1nm25_lpnvLrHdtVtBYnHejnPaOHLK060', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ২৬', titleEn: 'School Memory Album - 26', storyBn: 'আমাদের বিদ্যাপীঠের স্মৃতিময় চিত্র।', storyEn: 'Memorable snapshot of our alma mater.' },
+      { fileId: '1osUo10--Y7cxkesOPcxcm2bYaC9NNiUW', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ২৭', titleEn: 'School Memory Album - 27', storyBn: 'বন্ধুত্বের অটুট বন্ধনের ছবি।', storyEn: 'Snapshot of unbreakable friendship.' },
+      { fileId: '1Q0XRlXaW_1tbx7RH2u4pevHisyjZetlN', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ২৮', titleEn: 'School Memory Album - 28', storyBn: 'শৈশবের আনন্দঘন মুহূর্ত।', storyEn: 'Joyful childhood moment.' },
+      { fileId: '1uBujO6YEcV4CQdJ66ejA9kohpsSf8KmA', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ২৯', titleEn: 'School Memory Album - 29', storyBn: 'রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের স্মৃতি।', storyEn: 'Memory of Raigaon Government Primary School.' },
+      { fileId: '11MQhVnBgStMQxfeZEp2IYcDiM5KnQO-A', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৩০', titleEn: 'School Memory Album - 30', storyBn: 'আমাদের প্রিয় বিদ্যালয়ের সোনালী দিন।', storyEn: 'Golden days of our beloved school.' },
+      { fileId: '1zPFNcKAd8ghReuhSBmcS-72YrLmwMtAk', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৩১', titleEn: 'School Memory Album - 31', storyBn: 'স্মৃতিময় একটি বিকেলের ছবি।', storyEn: 'Photo of a memorable afternoon.' },
+      { fileId: '1PwGfJrSFvAFPEIjDOwc8hMH9vKti--b9', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৩২', titleEn: 'School Memory Album - 32', storyBn: 'শৈশবের হাসিমাখা মুখগুলো।', storyEn: 'Smiling childhood faces.' },
+      { fileId: '1Rylj20_9O2SulaMtnEST_kMH4mYLVK5_', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৩৩', titleEn: 'School Memory Album - 33', storyBn: 'আমাদের প্রাণের বিদ্যাপীঠের চিত্র।', storyEn: 'Snapshot of our beloved institution.' },
+      { fileId: '1L1RPqcRAkBFkeh7vaM5yzfrgbFv_RhzP', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৩৪', titleEn: 'School Memory Album - 34', storyBn: 'একসাথে কাটানো মধুর স্মৃতি।', storyEn: 'Sweet memories spent together.' },
+      { fileId: '1Pi4_GF0xcu7yE8QEFLi2S7GNj3PbnX1g', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৩৫', titleEn: 'School Memory Album - 35', storyBn: 'রাইগাঁ স্কুলের স্মৃতি ভাণ্ডার।', storyEn: 'Memory treasure of Raigaon School.' },
+      { fileId: '1YxNhPwju9ji8c2UdK2gzR0ODVYD9TS_1', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৩৬', titleEn: 'School Memory Album - 36', storyBn: 'আমাদের প্রিয় সহপাঠী ও ক্যাম্পাস।', storyEn: 'Our beloved classmates and campus.' },
+      { fileId: '1PUN2XiwH1A9sGBmSvevLqgF2J1C2sE2I', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৩৭', titleEn: 'School Memory Album - 37', storyBn: 'শৈশবের অমর স্মৃতিচিত্র।', storyEn: 'Immortal childhood snapshot.' },
+      { fileId: '1vWA5kY7DuS2zWNQUR8wTHARAd2H_c3oo', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৩৮', titleEn: 'School Memory Album - 38', storyBn: 'বিদ্যালয় প্রাঙ্গনের আনন্দঘন দৃশ্য।', storyEn: 'Joyful scene from the school courtyard.' },
+      { fileId: '1sNShZPQ-D5O-5T0OaKe8TNOf7jB_4eC0', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৩৯', titleEn: 'School Memory Album - 39', storyBn: 'আমাদের প্রিয় স্কুলের স্মৃতি।', storyEn: 'Memory of our beloved school.' },
+      { fileId: '1BYHCDUNDXhIbNA2k4jJjKo6Cju3kOyFR', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৪০', titleEn: 'School Memory Album - 40', storyBn: 'শৈশবের সোনালী অধ্যায়।', storyEn: 'Golden chapter of childhood.' },
+      { fileId: '1HJdPGMr_KXm6kDkKDXe15iAZEPA_Flrs', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৪১', titleEn: 'School Memory Album - 41', storyBn: 'বন্ধুদের সাথে কাটানো দিনগুলো।', storyEn: 'Days spent with friends.' },
+      { fileId: '1FcklID48gJESW2jIT7rDqNXoLllUwSfr', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৪২', titleEn: 'School Memory Album - 42', storyBn: 'রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের আর্কাইভ।', storyEn: 'Raigaon Government Primary School archive.' },
+      { fileId: '1jtaejysINqAQd3n2fRuCVDrFVREvzbTQ', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৪৩', titleEn: 'School Memory Album - 43', storyBn: 'আমাদের শৈশবের প্রিয় মুহূর্ত।', storyEn: 'Our favorite childhood moment.' },
+      { fileId: '1kSz0K8ZYFAG5F7QnhFIZIPOksjVDIeZV', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৪৪', titleEn: 'School Memory Album - 44', storyBn: 'স্মৃতিময় স্কুল জীবনের প্রতিচ্ছবি।', storyEn: 'Reflection of memorable school days.' },
+      { fileId: '1h4QNQMCUPAZvQWwvB9tD_ZIFKVxwOGgI', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৪৫', titleEn: 'School Memory Album - 45', storyBn: 'প্রিয় বিদ্যাপীঠের আঙিনায়।', storyEn: 'In the courtyard of our beloved alma mater.' },
+      { fileId: '1_n2SAIIU1tBVm7VNHTfBgLGCAqiYxPcy', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৪৬', titleEn: 'School Memory Album - 46', storyBn: 'শৈশবের অটুট বন্ধুত্ব।', storyEn: 'Unbreakable childhood friendship.' },
+      { fileId: '1V-CM7HLdN3VuVF2EDAKGOpvUgniakewm', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৪৭', titleEn: 'School Memory Album - 47', storyBn: 'রাইগাঁ স্কুলের ঐতিহ্যবাহী মুহূর্ত।', storyEn: 'Historic moment of Raigaon School.' },
+      { fileId: '1ehdXyWmFllfaAVjUAaZtXgsgsfN1fLtf', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৪৮', titleEn: 'School Memory Album - 48', storyBn: 'আমাদের প্রিয় বিদ্যালয়ের চিরসবুজ স্মৃতি।', storyEn: 'Evergreen memory of our beloved school.' },
+      { fileId: '1JaMw9GoCdnwJZpGWAW6xGzerNjaRmR9K', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৪৯', titleEn: 'School Memory Album - 49', storyBn: 'রাইগাঁ সরকারি প্রাথমিক বিদ্যালয় ডিজিটাল আর্কাইভ।', storyEn: 'Raigaon Government Primary School digital archive.' },
+      { fileId: '1ojNeZ_wY2sFO0GHptuZsF1ttaA6fIdxp', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৫০', titleEn: 'School Memory Album - 50', storyBn: 'শৈশবের সোনালী দিনগুলোর স্মৃতি।', storyEn: 'Memory of golden childhood days.' },
+      { fileId: '1hvyVuBETFhcZnehKEsd4WHXdgQaEA2hU', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৫১', titleEn: 'School Memory Album - 51', storyBn: 'একসাথে কাটানো আনন্দময় মুহূর্ত।', storyEn: 'Joyful moment spent together.' },
+      { fileId: '1jR_RgwynyrzougIeAoTz5Smuug_3EaXj', cat: 'moments', titleBn: 'বিদ্যালয়ের স্মৃতি অ্যালবাম - ৫২', titleEn: 'School Memory Album - 52', storyBn: 'রাইগাঁ স্কুলের চিরন্তন স্মৃতিস্তম্ভ।', storyEn: 'Eternal memory monument of Raigaon School.' }
+    ];
+
+    /* ==========================================================================
+       2. INITIALIZATION & THEME / LANGUAGE ENGINE
+       ========================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+      applyTheme(currentTheme);
+      applyLanguage(currentLang);
+      initSuwaibPhoto();
+      initSlider();
+      renderPersonalMemories();
+      initScrollProgressAndZebra();
+
+      // Smooth Material Skeleton reveal for sections while Google Drive thumbnails load
+      setTimeout(() => {
+        renderTeachers();
+        renderArticles();
+        renderGallery();
+      }, 450);
+
+      // Show One-Time Welcome Card once
+      if (!localStorage.getItem('rgps_welcome_seen')) {
+        setTimeout(() => openWelcomeModal(false), 900);
+      }
+    });
+
+    function initSuwaibPhoto() {
+      const suwaibId = '1WGk3qHUZ3ZFpr6S0rmO7cP2kygecoSbf';
+      const img = document.getElementById('suwaib-photo');
+      img.src = driveImg(suwaibId, 1000);
+      img.onerror = () => handleImgError(img, suwaibId, 'সুয়াইব (In Loving Memory)', 'প্রিয় বন্ধু সুয়াইব');
+      document.getElementById('suwaib-dl-btn').href = driveDownloadUrl(suwaibId);
+    }
+
+    function setTheme(themeName) {
+      currentTheme = themeName;
+      localStorage.setItem('rgps_theme', themeName);
+      applyTheme(themeName);
+      showToast(currentLang === 'bn' ? `থিম পরিবর্তন হয়েছে: ${themeName.toUpperCase()}` : `Theme switched to ${themeName.toUpperCase()}`);
+    }
+
+    function applyTheme(themeName) {
+      document.documentElement.setAttribute('data-theme', themeName);
+    }
+
+    function cycleTheme() {
+      const nextIdx = (themes.indexOf(currentTheme) + 1) % themes.length;
+      setTheme(themes[nextIdx]);
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'bn' ? 'en' : 'bn';
+      localStorage.setItem('rgps_lang', currentLang);
+      applyLanguage(currentLang);
+      updateSliderUI();
+      renderTeachers();
+      renderArticles();
+      renderGallery();
+      renderPersonalMemories();
+      showToast(currentLang === 'bn' ? 'ভাষা: বাংলা নির্বাচিত' : 'Language: English Selected');
+    }
+
+    function applyLanguage(lang) {
+      document.body.classList.remove('lang-bn', 'lang-en');
+      document.body.classList.add(lang === 'bn' ? 'lang-bn' : 'lang-en');
+      document.documentElement.lang = lang;
+      document.getElementById('lang-badge').textContent = lang === 'bn' ? 'EN' : 'বাং';
+
+      document.querySelectorAll('[data-bn][data-en]').forEach(el => {
+        el.textContent = el.getAttribute(lang === 'bn' ? 'data-bn' : 'data-en');
+      });
+    }
+
+    /* ==========================================================================
+       3. DEEPSEEK-INSPIRED COLLAPSIBLE HEADER
+       ========================================================================== */
+    function toggleHeaderExpand() {
+      const wrap = document.getElementById('deepseek-header-wrap');
+      const icon = document.getElementById('header-expand-icon');
+      const isExpanded = wrap.classList.toggle('expanded');
+      icon.style.transform = isExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    function collapseHeader() {
+      const wrap = document.getElementById('deepseek-header-wrap');
+      const icon = document.getElementById('header-expand-icon');
+      wrap.classList.remove('expanded');
+      icon.style.transform = 'rotate(0deg)';
+    }
+
+    /* ==========================================================================
+       4. TOP PROGRESS BAR & ZEBRA-CROSSING PROGRESSIVE SCROLL TRACKER
+       ========================================================================== */
+    function initScrollProgressAndZebra() {
+      const topBar = document.getElementById('top-progress-bar');
+      const zebraFills = document.querySelectorAll('.zebra-crossing-fill');
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const globalPct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        topBar.style.width = globalPct + '%';
+
+        zebraFills.forEach(fill => {
+          const rect = fill.parentElement.getBoundingClientRect();
+          const winH = window.innerHeight;
+          const progress = Math.min(100, Math.max(0, ((winH - rect.top) / (winH * 0.85)) * 100));
+          fill.style.width = progress + '%';
+        });
+      }, { passive: true });
+    }
+
+    /* ==========================================================================
+       5. HERO SLIDER WITH RESIZE CONTROLS & SKELETON LOADING
+       ========================================================================== */
+    let currentSlideIdx = 0;
+    let sliderHeight = window.innerWidth < 640 ? 270 : 410;
+    let sliderTimer = null;
+
+    function initSlider() {
+      const dotsWrap = document.getElementById('slider-dots');
+      dotsWrap.innerHTML = heroSlides.map((_, idx) => `
+        <button onclick="goToSlide(${idx})" class="w-2.5 h-2.5 rounded-full transition-all ${idx === 0 ? 'w-6 bg-white' : 'bg-white/45'}" aria-label="Slide ${idx + 1}"></button>
+      `).join('');
+      updateSliderUI();
+      sliderTimer = setInterval(nextSlide, 5500);
+    }
+
+    function updateSliderUI() {
+      const slide = heroSlides[currentSlideIdx];
+      const stage = document.getElementById('hero-slider-stage');
+      const img = document.getElementById('slider-img');
+      stage.classList.remove('loaded');
+      img.dataset.retriedUc = '';
+      img.dataset.fallbackApplied = '';
+      img.src = driveImg(slide.fileId, 1600);
+      img.onerror = () => handleImgError(img, slide.fileId, slide.titleBn, slide.titleEn);
+
+      document.getElementById('slider-tag').textContent = currentLang === 'bn' ? slide.tagBn : slide.tagEn;
+      document.getElementById('slider-title').textContent = currentLang === 'bn' ? slide.titleBn : slide.titleEn;
+      document.getElementById('slider-desc').textContent = currentLang === 'bn' ? slide.descBn : slide.descEn;
+      document.getElementById('slide-counter').textContent = `${currentSlideIdx + 1} / ${heroSlides.length}`;
+
+      const dots = document.getElementById('slider-dots').children;
+      Array.from(dots).forEach((dot, i) => {
+        dot.className = `h-2.5 rounded-full transition-all ${i === currentSlideIdx ? 'w-6 bg-white' : 'w-2.5 bg-white/45'}`;
+      });
+    }
+
+    function nextSlide() {
+      currentSlideIdx = (currentSlideIdx + 1) % heroSlides.length;
+      updateSliderUI();
+    }
+
+    function prevSlide() {
+      currentSlideIdx = (currentSlideIdx - 1 + heroSlides.length) % heroSlides.length;
+      updateSliderUI();
+    }
+
+    function goToSlide(idx) {
+      currentSlideIdx = idx;
+      updateSliderUI();
+      clearInterval(sliderTimer);
+      sliderTimer = setInterval(nextSlide, 5500);
+    }
+
+    function resizeSlider(delta) {
+      sliderHeight = Math.min(680, Math.max(220, sliderHeight + delta));
+      document.getElementById('hero-slider-stage').style.height = sliderHeight + 'px';
+    }
+
+    function openCurrentSlideModal() {
+      const slide = heroSlides[currentSlideIdx];
+      openLightbox(
+        slide.fileId,
+        currentLang === 'bn' ? slide.titleBn : slide.titleEn,
+        currentLang === 'bn' ? slide.descBn : slide.descEn
+      );
+    }
+
+    /* ==========================================================================
+       6. RESPECTED TEACHERS RENDERING & BIOGRAPHY POP-UP
+       ========================================================================== */
+    function renderTeachers() {
+      document.getElementById('teachers-skeleton').classList.add('hidden');
+      const grid = document.getElementById('teachers-grid');
+      grid.classList.remove('hidden');
+
+      grid.innerHTML = teachersData.map(t => {
+        const name = currentLang === 'bn' ? t.nameBn : t.nameEn;
+        const role = currentLang === 'bn' ? t.roleBn : t.roleEn;
+        const joined = currentLang === 'bn' ? t.joinedBn : t.joinedEn;
+        const bio = currentLang === 'bn' ? t.bioBn : t.bioEn;
+
+        return `
+          <article onclick="openTeacherModal('${t.id}')" class="mui-card cursor-pointer flex flex-col justify-between group">
+            <div>
+              <div class="img-skeleton-wrap relative h-64 w-full overflow-hidden">
+                <img src="${driveImg(t.fileId, 800)}" alt="${name}" loading="lazy"
+                     onload="this.parentElement.classList.add('loaded')"
+                     onerror="handleImgError(this, '${t.fileId}', '${t.nameBn}', '${t.joinedBn}')"
+                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+                <div class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold text-white backdrop-blur-md bg-black/55">
+                  ${joined}
+                </div>
+              </div>
+              <div class="p-5">
+                <h3 class="text-lg sm:text-xl font-bold mb-1" style="color: var(--accent-primary);">${name}</h3>
+                <p class="text-xs font-semibold opacity-75 mb-3">${role}</p>
+                <p class="text-xs sm:text-sm opacity-85 line-clamp-3 leading-relaxed">${bio}</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 pt-2 flex items-center justify-between text-xs font-bold" style="color: var(--accent-secondary);">
+              <span>${currentLang === 'bn' ? 'পূর্ণ পরিচিতি ও তথ্য দেখুন' : 'View Full Biography & Info'}</span>
+              <span class="material-symbols-rounded text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openTeacherModal(id) {
+      const t = teachersData.find(item => item.id === id);
+      if (!t) return;
+      const name = currentLang === 'bn' ? t.nameBn : t.nameEn;
+      const role = currentLang === 'bn' ? t.roleBn : t.roleEn;
+      const joined = currentLang === 'bn' ? t.joinedBn : t.joinedEn;
+      const bio = currentLang === 'bn' ? t.bioBn : t.bioEn;
+
+      const body = document.getElementById('reader-modal-body');
+      body.innerHTML = `
+        <div class="flex flex-col sm:flex-row gap-6 items-center sm:items-start pt-2">
+          <div class="img-skeleton-wrap w-40 h-44 sm:w-48 sm:h-56 rounded-2xl shadow-xl border-2 shrink-0" style="border-color: var(--accent-primary);">
+            <img src="${driveImg(t.fileId, 900)}" alt="${name}"
+                 onload="this.parentElement.classList.add('loaded')"
+                 onerror="handleImgError(this, '${t.fileId}', '${t.nameBn}', '${t.joinedBn}')"
+                 class="w-full h-full object-cover object-top" />
+          </div>
+          <div class="space-y-2 text-center sm:text-left">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold"
+                  style="background: var(--bg-surface-2); color: var(--accent-primary);">
+              ${joined}
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold">${name}</h3>
+            <p class="text-sm font-semibold opacity-80">${role}</p>
+            <p class="text-xs opacity-65">Ref: Roots Of R.G.P School</p>
+          </div>
+        </div>
+        <div class="p-5 rounded-2xl text-sm sm:text-base leading-relaxed border"
+             style="background: var(--bg-surface-2); border-color: var(--border-subtle);">
+          ${bio}
+        </div>
+        <div class="flex justify-end gap-2">
+          <a href="${driveDownloadUrl(t.fileId)}" target="_blank" rel="noopener noreferrer" download="${t.nameEn.replace(/\s+/g, '_')}.jpg" class="mui-btn mui-btn-primary px-5 py-2.5 text-xs sm:text-sm">
+            <span class="material-symbols-rounded text-[18px]">download</span>
+            <span>${currentLang === 'bn' ? 'ছবি ডাউনলোড করুন' : 'Download Portrait'}</span>
+          </a>
+        </div>
+      `;
+      document.getElementById('reader-modal').classList.add('open');
+    }
+
+    /* ==========================================================================
+       7. MEMORIAL ARTICLES RENDERING & POP-UP READER
+       ========================================================================== */
+    function renderArticles() {
+      document.getElementById('articles-skeleton').classList.add('hidden');
+      const grid = document.getElementById('articles-grid');
+      grid.classList.remove('hidden');
+
+      grid.innerHTML = memorialArticles.map(art => {
+        const cat = currentLang === 'bn' ? art.categoryBn : art.categoryEn;
+        const title = currentLang === 'bn' ? art.titleBn : art.titleEn;
+        const excerpt = currentLang === 'bn' ? art.excerptBn : art.excerptEn;
+
+        return `
+          <article onclick="openArticleById('${art.id}')" class="mui-card cursor-pointer flex flex-col justify-between group">
+            <div>
+              <div class="img-skeleton-wrap relative h-48 w-full overflow-hidden">
+                <img src="${driveImg(art.fileId, 800)}" alt="${title}" loading="lazy"
+                     onload="this.parentElement.classList.add('loaded')"
+                     onerror="handleImgError(this, '${art.fileId}', '${art.titleBn}', '${art.categoryBn}')"
+                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold text-white"
+                      style="background: var(--accent-secondary);">
+                  ${cat}
+                </span>
+              </div>
+              <div class="p-5">
+                <h3 class="text-lg font-bold mb-2 leading-snug group-hover:underline">${title}</h3>
+                <p class="text-xs sm:text-sm opacity-80 line-clamp-3 leading-relaxed">${excerpt}</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 pt-2 flex items-center justify-between text-xs font-bold" style="color: var(--accent-primary);">
+              <span>${currentLang === 'bn' ? 'সম্পূর্ণ প্রবন্ধ পড়ুন' : 'Read Full Article'}</span>
+              <span class="material-symbols-rounded text-[18px]">open_in_new</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openArticleById(id) {
+      const art = memorialArticles.find(a => a.id === id);
+      if (!art) return;
+      const cat = currentLang === 'bn' ? art.categoryBn : art.categoryEn;
+      const title = currentLang === 'bn' ? art.titleBn : art.titleEn;
+      const fullText = (currentLang === 'bn' ? art.fullBn : art.fullEn)
+        .split('\n\n')
+        .map(p => `<p class="mb-4">${p}</p>`)
+        .join('');
+
+      const body = document.getElementById('reader-modal-body');
+      body.innerHTML = `
+        <div class="img-skeleton-wrap rounded-2xl overflow-hidden max-h-72 w-full">
+          <img src="${driveImg(art.fileId, 1200)}" alt="${title}"
+               onload="this.parentElement.classList.add('loaded')"
+               onerror="handleImgError(this, '${art.fileId}', '${art.titleBn}', '${art.categoryBn}')"
+               class="w-full h-72 object-cover" />
+        </div>
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 text-white"
+                style="background: var(--accent-secondary);">
+            ${cat}
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold leading-snug">${title}</h3>
+        </div>
+        <div class="text-sm sm:text-base opacity-90 leading-relaxed border-t pt-4" style="border-color: var(--border-subtle);">
+          ${fullText}
+        </div>
+      `;
+      document.getElementById('reader-modal').classList.add('open');
+    }
+
+    function closeReaderModal() {
+      document.getElementById('reader-modal').classList.remove('open');
+    }
+
+    /* ==========================================================================
+       8. PHOTO ARCHIVE GALLERY, SEARCH, FILTER & LIGHTBOX DOWNLOAD
+       ========================================================================== */
+    let activeGalleryCat = 'all';
+    let galleryVisibleLimit = 20;
+
+    function setGalleryCategory(cat) {
+      activeGalleryCat = cat;
+      galleryVisibleLimit = 20;
+
+      document.querySelectorAll('.gallery-tab').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.remove('mui-btn-tonal');
+          btn.classList.add('mui-btn-primary');
+        } else {
+          btn.classList.remove('mui-btn-primary');
+          btn.classList.add('mui-btn-tonal');
+        }
+      });
+
+      document.getElementById('gallery-grid').classList.add('hidden');
+      document.getElementById('gallery-skeleton').classList.remove('hidden');
+      setTimeout(renderGallery, 260);
+    }
+
+    function filterGallery() {
+      galleryVisibleLimit = 32;
+      renderGallery();
+    }
+
+    function loadMoreGallery() {
+      galleryVisibleLimit += 24;
+      renderGallery();
+    }
+
+    function renderGallery() {
+      document.getElementById('gallery-skeleton').classList.add('hidden');
+      const grid = document.getElementById('gallery-grid');
+      grid.classList.remove('hidden');
+
+      const query = (document.getElementById('gallery-search').value || '').trim().toLowerCase();
+      const filtered = galleryPhotos.filter(item => {
+        const matchesCat = activeGalleryCat === 'all' || item.cat === activeGalleryCat;
+        const matchesQuery = !query ||
+          item.titleBn.toLowerCase().includes(query) ||
+          item.titleEn.toLowerCase().includes(query) ||
+          item.storyBn.toLowerCase().includes(query) ||
+          item.storyEn.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      const slice = filtered.slice(0, galleryVisibleLimit);
+      const loadBtn = document.getElementById('load-more-gallery-btn');
+      loadBtn.style.display = slice.length < filtered.length ? 'inline-flex' : 'none';
+
+      if (slice.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 opacity-75">${currentLang === 'bn' ? 'কোনো ছবি পাওয়া যায়নি।' : 'No matching photos found.'}</div>`;
+        return;
+      }
+
+      grid.innerHTML = slice.map(item => {
+        const title = currentLang === 'bn' ? item.titleBn : item.titleEn;
+        const story = currentLang === 'bn' ? item.storyBn : item.storyEn;
+
+        return `
+          <div class="mui-card group flex flex-col justify-between">
+            <div onclick="openPhotoLightboxById('${item.fileId}')" class="img-skeleton-wrap relative h-52 w-full overflow-hidden cursor-pointer">
+              <img src="${driveImg(item.fileId, 700)}" alt="${title}" loading="lazy"
+                   onload="this.parentElement.classList.add('loaded')"
+                   onerror="handleImgError(this, '${item.fileId}', '${item.titleBn}', 'রাইগাঁ স্কুল আর্কাইভ')"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
+                <span class="text-xs text-white font-semibold flex items-center gap-1">
+                  <span class="material-symbols-rounded text-[16px]">visibility</span>
+                  ${currentLang === 'bn' ? 'গল্প ও বড় ছবি দেখুন' : 'View Story & Full Image'}
+                </span>
+              </div>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-2">
+              <div onclick="openPhotoLightboxById('${item.fileId}')" class="min-w-0 cursor-pointer">
+                <h4 class="text-xs sm:text-sm font-bold truncate">${title}</h4>
+                <p class="text-[11px] opacity-70 truncate">${story}</p>
+              </div>
+              <a href="${driveDownloadUrl(item.fileId)}" target="_blank" rel="noopener noreferrer" download="${item.titleEn.replace(/\s+/g, '_')}.jpg"
+                 class="mui-btn mui-btn-tonal p-2 shrink-0" title="Download Photo">
+                <span class="material-symbols-rounded text-[17px]">download</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    let lbScale = 1;
+    function openPhotoLightboxById(fileId) {
+      const found = galleryPhotos.find(p => p.fileId === fileId);
+      if (found) {
+        openLightbox(
+          found.fileId,
+          currentLang === 'bn' ? found.titleBn : found.titleEn,
+          currentLang === 'bn' ? found.storyBn : found.storyEn
+        );
+      } else {
+        openLightbox(fileId, 'রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়', 'আমাদের প্রিয় বিদ্যালয়ের স্মৃতিময় মুহূর্ত।');
+      }
+    }
+
+    function openLightbox(fileId, title, story) {
+      lbScale = 1;
+      const img = document.getElementById('lb-img');
+      img.parentElement.classList.remove('loaded');
+      img.dataset.retriedUc = '';
+      img.dataset.fallbackApplied = '';
+      img.style.transform = 'scale(1)';
+      img.src = driveImg(fileId, 1800);
+      img.onerror = () => handleImgError(img, fileId, title, 'Raigaon Govt. Primary School');
+
+      document.getElementById('lb-title').textContent = title;
+      document.getElementById('lb-story').textContent = story;
+      const dl = document.getElementById('lb-download-btn');
+      dl.href = driveDownloadUrl(fileId);
+      dl.download = (title || 'Raigaon_Memory').replace(/\s+/g, '_') + '.jpg';
+
+      document.getElementById('lightbox-modal').classList.add('open');
+    }
+
+    function zoomLightbox(delta) {
+      lbScale = Math.min(2.2, Math.max(0.6, lbScale + delta));
+      document.getElementById('lb-img').style.transform = `scale(${lbScale})`;
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.remove('open');
+    }
+
+    /* ==========================================================================
+       9. PERSONAL MEMORY SHARE (LOCALSTORAGE)
+       ========================================================================== */
+    const defaultMemories = [
+      {
+        id: 'seed-1',
+        name: 'আবিদ আল জামী (Abid Al Jamee)',
+        batch: 'PSC 2017',
+        mood: '❤️ শৈশবের ভালোবাসা',
+        title: 'রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের সেই সোনালী সকালগুলো',
+        story: 'সকালবেলা স্কুলের মাঠে দাঁড়িয়ে জাতীয় সংগীত গাওয়া, শ্রদ্ধেয় স্যার-ম্যামদের স্নেহ আর বন্ধু সুয়াইব, পার্থ, সালমান, সিহাবদের সাথে কাটানো প্রতিটি মুহূর্ত আমার জীবনের শ্রেষ্ঠ সম্পদ হয়ে থাকবে।',
+        date: '২০১৭ স্মৃতি'
+      }
+    ];
+
+    function getStoredMemories() {
+      try {
+        const raw = localStorage.getItem('rgps_personal_memories');
+        if (!raw) {
+          localStorage.setItem('rgps_personal_memories', JSON.stringify(defaultMemories));
+          return defaultMemories;
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return defaultMemories;
+      }
+    }
+
+    function savePersonalMemory(e) {
+      e.preventDefault();
+      const name = document.getElementById('mem-name').value.trim();
+      const batch = document.getElementById('mem-batch').value.trim() || 'Alumni';
+      const mood = document.getElementById('mem-mood').value;
+      const title = document.getElementById('mem-title').value.trim();
+      const story = document.getElementById('mem-story').value.trim();
+
+      if (!name || !title || !story) return;
+
+      const list = getStoredMemories();
+      list.unshift({
+        id: 'mem-' + Date.now(),
+        name,
+        batch,
+        mood,
+        title,
+        story,
+        date: new Date().toLocaleDateString(currentLang === 'bn' ? 'bn-BD' : 'en-US')
+      });
+
+      localStorage.setItem('rgps_personal_memories', JSON.stringify(list));
+      document.getElementById('personal-memory-form').reset();
+      renderPersonalMemories();
+      showToast(currentLang === 'bn' ? 'আপনার স্মৃতি সফলভাবে সংরক্ষিত হয়েছে!' : 'Your memory has been saved!');
+    }
+
+    function deletePersonalMemory(id) {
+      const updated = getStoredMemories().filter(m => m.id !== id);
+      localStorage.setItem('rgps_personal_memories', JSON.stringify(updated));
+      renderPersonalMemories();
+      showToast(currentLang === 'bn' ? 'স্মৃতিটি মুছে ফেলা হয়েছে' : 'Memory removed');
+    }
+
+    function renderPersonalMemories() {
+      const list = getStoredMemories();
+      document.getElementById('memory-count-badge').textContent = list.length;
+      const container = document.getElementById('personal-memories-list');
+
+      container.innerHTML = list.map(m => `
+        <div class="mui-card p-5 sm:p-6">
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold mb-1.5"
+                    style="background: var(--bg-surface-2); color: var(--accent-primary);">
+                ${m.mood} • ${m.batch}
+              </span>
+              <h4 class="text-base sm:text-lg font-bold">${escapeHtml(m.title)}</h4>
+            </div>
+            ${m.id !== 'seed-1' ? `
+              <button onclick="deletePersonalMemory('${m.id}')" class="mui-btn mui-btn-tonal p-1.5 text-rose-400" title="Delete">
+                <span class="material-symbols-rounded text-[16px]">delete</span>
+              </button>
+            ` : ''}
+          </div>
+          <p class="text-xs sm:text-sm opacity-85 leading-relaxed mb-3">${escapeHtml(m.story)}</p>
+          <div class="flex items-center justify-between text-xs opacity-70 pt-2 border-t" style="border-color: var(--border-subtle);">
+            <span class="font-semibold">— ${escapeHtml(m.name)}</span>
+            <span>${m.date}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    /* ==========================================================================
+       10. WELCOME POP-UP & TOAST HELPERS
+       ========================================================================== */
+    function openWelcomeModal() {
+      document.getElementById('welcome-modal').classList.add('open');
+    }
+
+    function closeWelcomeModal() {
+      localStorage.setItem('rgps_welcome_seen', 'true');
+      document.getElementById('welcome-modal').classList.remove('open');
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast-msg');
+      el.textContent = msg;
+      el.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.add('translate-y-20', 'opacity-0');
+      }, 2600);
+    }
+  </script>
+</body>
+  </html>
