@@ -621,7 +621,7 @@
       <!-- Compact Always-Visible Top Pill Bar -->
       <div class="flex items-center justify-between gap-2">
         <!-- Brand / Logo -->
-        <a href="/" onclick="event.preventDefault(); navigateToPath('/', 'top');" class="flex items-center gap-2.5 min-w-0 group">
+        <a href="#/" onclick="event.preventDefault(); navigateToPath('/', 'top');" class="flex items-center gap-2.5 min-w-0 group">
           <div class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-white font-bold shadow-md"
                style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));">
             <span class="material-symbols-rounded text-[20px]">school</span>
@@ -662,31 +662,31 @@
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
           <!-- Navigation Links (Unique / Paths) -->
           <nav class="md:col-span-7 flex flex-wrap gap-2">
-            <a href="/gallery-slider" onclick="event.preventDefault(); navigateToPath('/gallery-slider', 'slider-section'); collapseHeader();" class="mui-btn mui-btn-tonal px-3.5 py-2 fs-xs">
+            <a href="#/gallery-slider" onclick="event.preventDefault(); navigateToPath('/gallery-slider', 'slider-section'); collapseHeader();" class="mui-btn mui-btn-tonal px-3.5 py-2 fs-xs">
               <span class="material-symbols-rounded text-[16px]">photo_library</span>
               <span data-bn="গ্যালারি স্লাইডার" data-en="Hero Slider">গ্যালারি স্লাইডার</span>
             </a>
-            <a href="/suwaib-memorial" onclick="event.preventDefault(); navigateToPath('/suwaib-memorial', 'suwaib-memorial'); collapseHeader();" class="mui-btn mui-btn-tonal px-3.5 py-2 fs-xs">
+            <a href="#/suwaib-memorial" onclick="event.preventDefault(); navigateToPath('/suwaib-memorial', 'suwaib-memorial'); collapseHeader();" class="mui-btn mui-btn-tonal px-3.5 py-2 fs-xs">
               <span class="material-symbols-rounded text-[16px]">volunteer_activism</span>
               <span data-bn="বন্ধু সুয়াইব স্মরণে" data-en="Beloved Suwaib">বন্ধু সুয়াইব স্মরণে</span>
             </a>
-            <a href="/teachers" onclick="event.preventDefault(); navigateToPath('/teachers', 'teachers-section'); collapseHeader();" class="mui-btn mui-btn-tonal px-3.5 py-2 fs-xs">
+            <a href="#/teachers" onclick="event.preventDefault(); navigateToPath('/teachers', 'teachers-section'); collapseHeader();" class="mui-btn mui-btn-tonal px-3.5 py-2 fs-xs">
               <span class="material-symbols-rounded text-[16px]">groups</span>
               <span data-bn="শ্রদ্ধেয় শিক্ষকমণ্ডলী" data-en="Respected Teachers">শ্রদ্ধেয় শিক্ষকমণ্ডলী</span>
             </a>
-            <a href="/articles" onclick="event.preventDefault(); navigateToPath('/articles', 'articles-section'); collapseHeader();" class="mui-btn mui-btn-tonal px-3.5 py-2 fs-xs">
+            <a href="#/articles" onclick="event.preventDefault(); navigateToPath('/articles', 'articles-section'); collapseHeader();" class="mui-btn mui-btn-tonal px-3.5 py-2 fs-xs">
               <span class="material-symbols-rounded text-[16px]">auto_stories</span>
               <span data-bn="স্মৃতিকথা ও প্রবন্ধ" data-en="Memorial Articles">স্মৃতিকথা ও প্রবন্ধ</span>
             </a>
-            <a href="/pec-2017" onclick="event.preventDefault(); navigateToPath('/pec-2017', 'pec-2017-section'); collapseHeader();" class="mui-btn mui-btn-tonal px-3.5 py-2 fs-xs">
+            <a href="#/pec-2017" onclick="event.preventDefault(); navigateToPath('/pec-2017', 'pec-2017-section'); collapseHeader();" class="mui-btn mui-btn-tonal px-3.5 py-2 fs-xs">
               <span class="material-symbols-rounded text-[16px]">badge</span>
               <span data-bn="সমাপনী ২০১৭ তালিকা" data-en="PEC 2017 Students">সমাপনী ২০১৭ তালিকা</span>
             </a>
-            <a href="/photo-archive" onclick="event.preventDefault(); navigateToPath('/photo-archive', 'archive-section'); collapseHeader();" class="mui-btn mui-btn-tonal px-3.5 py-2 fs-xs">
+            <a href="#/photo-archive" onclick="event.preventDefault(); navigateToPath('/photo-archive', 'archive-section'); collapseHeader();" class="mui-btn mui-btn-tonal px-3.5 py-2 fs-xs">
               <span class="material-symbols-rounded text-[16px]">collections</span>
               <span data-bn="ছবির ভাণ্ডার" data-en="Photo Archive">ছবির ভাণ্ডার</span>
             </a>
-            <a href="/share-memory" onclick="event.preventDefault(); navigateToPath('/share-memory', 'memory-wall-section'); collapseHeader();" class="mui-btn mui-btn-tonal px-3.5 py-2 fs-xs">
+            <a href="#/share-memory" onclick="event.preventDefault(); navigateToPath('/share-memory', 'memory-wall-section'); collapseHeader();" class="mui-btn mui-btn-tonal px-3.5 py-2 fs-xs">
               <span class="material-symbols-rounded text-[16px]">edit_note</span>
               <span data-bn="স্মৃতি লিখুন" data-en="Share Memory">স্মৃতি লিখুন</span>
             </a>
@@ -2410,7 +2410,7 @@
       }
     }
 
-    /* Unique / Path Router (Works on Root Domain, Subfolders, Static HTML, & file://) */
+    /* GitHub Pages & Static-Host Safe Hash Path Router (#/route) */
     const pathRouteMap = {
       '/': 'top',
       '/gallery-slider': 'slider-section',
@@ -2422,41 +2422,13 @@
       '/share-memory': 'memory-wall-section'
     };
 
-    function canUseCleanHistoryPath() {
-      const proto = window.location.protocol;
-      const pathname = window.location.pathname || '';
-      // Use clean /path only on http(s) when not running from an explicit .html file or sandboxed frame
-      return (proto === 'http:' || proto === 'https:') && !pathname.endsWith('.html');
-    }
-
-    const APP_BASE_PATH = (() => {
-      if (!canUseCleanHistoryPath()) return '';
-      let p = window.location.pathname.replace(/\/+$/, '');
-      for (const route of Object.keys(pathRouteMap)) {
-        if (route !== '/' && p.endsWith(route)) {
-          p = p.slice(0, -route.length);
-          break;
-        }
-      }
-      return p;
-    })();
-
     function getActiveRoutePath() {
-      const hash = (window.location.hash || '').replace(/^#/, '');
-      if (hash) {
-        if (hash.startsWith('/')) return hash;
-        // Support plain #section-id links too
-        const matched = Object.entries(pathRouteMap).find(([, id]) => id === hash);
-        if (matched) return matched[0];
-      }
-      if (canUseCleanHistoryPath()) {
-        let p = window.location.pathname.replace(/\/+$/, '') || '/';
-        if (APP_BASE_PATH && p.startsWith(APP_BASE_PATH)) {
-          p = p.slice(APP_BASE_PATH.length) || '/';
-        }
-        return p;
-      }
-      return '/';
+      const rawHash = window.location.hash || '';
+      const clean = rawHash.replace(/^#/, '');
+      if (!clean) return '/';
+      if (clean.startsWith('/')) return clean;
+      const matched = Object.entries(pathRouteMap).find(([, id]) => id === clean);
+      return matched ? matched[0] : '/';
     }
 
     function scrollToSectionId(sectionId) {
@@ -2472,55 +2444,46 @@
 
     function navigateToPath(path, sectionId) {
       const targetId = sectionId || pathRouteMap[path] || 'top';
-      try {
-        if (canUseCleanHistoryPath()) {
-          const fullUrl = (APP_BASE_PATH + path) || '/';
-          history.pushState({ path, sectionId: targetId }, '', fullUrl);
-        } else {
-          if (window.location.hash !== '#' + path) {
-            window.location.hash = '#' + path;
-          }
-        }
-      } catch (err) {
-        window.location.hash = '#' + path;
+      const targetHash = '#' + path;
+      if (window.location.hash !== targetHash) {
+        window.location.hash = targetHash;
+      } else {
+        scrollToSectionId(targetId);
       }
-      scrollToSectionId(targetId);
     }
 
     function applyRoute(routePath) {
-      if (!routePath || routePath === '/') return;
+      if (!routePath || routePath === '/') {
+        scrollToSectionId('top');
+        return;
+      }
       if (routePath.startsWith('/teachers/')) {
         const teacherId = routePath.replace('/teachers/', '');
         scrollToSectionId('teachers-section');
-        setTimeout(() => openTeacherModal(teacherId), 550);
+        setTimeout(() => openTeacherModal(teacherId), 450);
         return;
       }
       if (routePath.startsWith('/articles/')) {
         const artId = routePath.replace('/articles/', '');
         scrollToSectionId('articles-section');
-        setTimeout(() => openArticleById(artId), 550);
+        setTimeout(() => openArticleById(artId), 450);
         return;
       }
       const targetId = pathRouteMap[routePath];
       if (targetId) {
-        setTimeout(() => scrollToSectionId(targetId), 520);
+        scrollToSectionId(targetId);
       }
     }
 
     function handleInitialRoute() {
-      applyRoute(getActiveRoutePath());
+      const routePath = getActiveRoutePath();
+      if (routePath && routePath !== '/') {
+        setTimeout(() => applyRoute(routePath), 520);
+      }
     }
 
-    window.addEventListener('popstate', (e) => {
-      const routePath = (e.state && e.state.path) || getActiveRoutePath();
-      const targetId = (e.state && e.state.sectionId) || pathRouteMap[routePath] || 'top';
-      scrollToSectionId(targetId);
-    });
-
     window.addEventListener('hashchange', () => {
-      const routePath = getActiveRoutePath();
-      const targetId = pathRouteMap[routePath];
-      if (targetId) scrollToSectionId(targetId);
+      applyRoute(getActiveRoutePath());
     });
 
     /* Google Drive JSON Sync (via Apps Script) + LocalStorage Save */
