@@ -543,8 +543,27 @@
       }
     }
 
-    .suwaib-tribute-pulse {
-      animation: suwaibFadeInOut 3s infinite ease-in-out;
+    .suwaib-tribute-title {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 12px;
+      background: linear-gradient(125deg, var(--accent-primary) 0%, var(--accent-secondary) 55%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 18px rgba(15, 118, 110, 0.16));
+      letter-spacing: -0.015em;
+    }
+
+    .suwaib-tribute-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 96px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), transparent);
     }
 
     /* ==========================================================================
@@ -604,6 +623,63 @@
     ::-webkit-scrollbar-thumb:hover {
       background: var(--accent-primary);
     }
+
+    /* ==========================================================================
+       8. GEMINI AI ASSISTANT WIDGET
+       ========================================================================== */
+    #gemini-fab {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 1600;
+      box-shadow: 0 12px 30px -6px var(--accent-glow), 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    #gemini-panel {
+      position: fixed;
+      bottom: 84px;
+      right: 20px;
+      z-index: 1650;
+      width: min(94vw, 410px);
+      max-height: min(76dvh, 580px);
+      display: none;
+      flex-direction: column;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+    #gemini-panel.open {
+      display: flex;
+      animation: geminiPopIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes geminiPopIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .gemini-msg-user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #ffffff;
+      border-radius: 18px 18px 4px 18px;
+      padding: 9px 14px;
+      max-width: 85%;
+      font-size: var(--fs-sm);
+      line-height: 1.5;
+    }
+    .gemini-msg-bot {
+      align-self: flex-start;
+      background: var(--bg-surface-2);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px 18px 18px 4px;
+      padding: 10px 14px;
+      max-width: 90%;
+      font-size: var(--fs-sm);
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
   </style>
 </head>
 <body class="lang-bn">
@@ -630,7 +706,7 @@
             <h1 class="text-sm sm:text-base font-bold leading-tight truncate" data-bn="রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়" data-en="Raigaon Govt. Primary School">
               রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়
             </h1>
-            <p class="text-[11px] opacity-75 truncate" data-bn="স্মৃতি, ঐতিহ্য ও শেকড়ের আর্কাইভ" data-en="Archive of Memories, Heritage & Roots">
+            <p class="hidden xs:block sm:block text-[11px] opacity-75 truncate" data-bn="স্মৃতি, ঐতিহ্য ও শেকড়ের আর্কাইভ" data-en="Archive of Memories, Heritage & Roots">
               স্মৃতি, ঐতিহ্য ও শেকড়ের আর্কাইভ
             </p>
           </div>
@@ -846,12 +922,11 @@
               <span data-bn="চিরন্তন শ্রদ্ধাঞ্জলি" data-en="Eternal Tribute">চিরন্তন শ্রদ্ধাঞ্জলি</span>
             </div>
 
-            <!-- 3-Second Fade In-Out Animated Title -->
-            <h2 class="suwaib-tribute-pulse text-2xl sm:text-4xl font-extrabold leading-snug"
-                style="color: var(--accent-primary);"
+            <!-- Dignified Gradient Memorial Title -->
+            <h2 class="suwaib-tribute-title fs-3xl font-extrabold leading-snug"
                 data-bn="প্রিয় বন্ধু সুয়াইব (চিরস্মরণীয় ভালোবাসায়)"
                 data-en="Beloved Friend Suwaib (In Loving Memory)">
-              Beloved Friend Suwaib (In Loving Memory)
+              প্রিয় বন্ধু সুয়াইব (চিরস্মরণীয় ভালোবাসায়)
             </h2>
 
             <p class="text-sm sm:text-base opacity-90 leading-relaxed"
@@ -890,16 +965,27 @@
     <section id="teachers-section" class="my-12">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent-primary);"
-                data-bn="শেকড়ের কারিগর • Roots Of R.G.P School"
-                data-en="Architects of Our Roots • Roots Of R.G.P School">
-            শেকড়ের কারিগর • Roots Of R.G.P School
+          <span class="fs-xs font-bold uppercase tracking-widest" style="color: var(--accent-primary);"
+                data-bn="শেকড়ের কারিগর • Ref: Roots Of R.G.P School"
+                data-en="Architects of Our Roots • Ref: Roots Of R.G.P School">
+            শেকড়ের কারিগর • Ref: Roots Of R.G.P School
           </span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold mt-1"
+          <h2 class="fs-2xl font-extrabold mt-1"
               data-bn="শ্রদ্ধেয় শিক্ষকমণ্ডলী ও শিক্ষিকাগণ"
               data-en="Respected Teachers & Madams">
             শ্রদ্ধেয় শিক্ষকমণ্ডলী ও শিক্ষিকাগণ
           </h2>
+          <div class="flex flex-wrap items-center gap-2 mt-2.5">
+            <span id="teacher-log-count" class="px-3 py-1 rounded-full fs-xs font-bold"
+                  style="background: var(--bg-surface-2); color: var(--accent-primary);">
+              তথ্য লগ: ৯ জন শিক্ষক-শিক্ষিকা
+            </span>
+            <span class="px-3 py-1 rounded-full fs-xs font-semibold border"
+                  style="background: var(--bg-surface); border-color: var(--border-subtle);"
+                  data-bn="তথ্যসূত্র: Roots Of R.G.P School" data-en="Source: Roots Of R.G.P School">
+              তথ্যসূত্র: Roots Of R.G.P School
+            </span>
+          </div>
         </div>
         <p class="text-xs sm:text-sm opacity-75 max-w-md"
            data-bn="যাঁদের আদর্শ, শাসন ও ভালোবাসায় গড়ে উঠেছে আমাদের জীবনের প্রথম ভিত্তি। যেকোনো শিক্ষকের কার্ডে ক্লিক করে বিস্তারিত জীবনী জানুন।"
@@ -1035,16 +1121,30 @@
     <section id="archive-section" class="my-12">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
         <div>
-          <span class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent-primary);"
+          <span class="fs-xs font-bold uppercase tracking-widest" style="color: var(--accent-primary);"
                 data-bn="দৃশ্যমান স্মৃতির অ্যালবাম • Google Drive Cloud"
                 data-en="Visual Memory Album • Google Drive Cloud">
             দৃশ্যমান স্মৃতির অ্যালবাম • Google Drive Cloud
           </span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold mt-1"
+          <h2 class="fs-2xl font-extrabold mt-1"
               data-bn="সম্পূর্ণ ছবির আর্কাইভ ও গল্প"
               data-en="Complete Photo Archive & Stories">
             সম্পূর্ণ ছবির আর্কাইভ ও গল্প
           </h2>
+          <div class="flex flex-wrap items-center gap-2 mt-2.5">
+            <span id="total-pic-badge" class="px-3.5 py-1 rounded-full fs-xs font-bold text-white shadow-sm"
+                  style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));">
+              মোট ছবি: ১০৫টি
+            </span>
+            <span id="showing-pic-badge" class="px-3 py-1 rounded-full fs-xs font-semibold border"
+                  style="background: var(--bg-surface-2); border-color: var(--border-subtle);">
+              প্রদর্শিত: ২০টি
+            </span>
+            <button onclick="fetchDriveFolderPhotos(true)" class="mui-btn mui-btn-tonal px-3 py-1 fs-xs" title="Check Google Drive Folder for New Photos">
+              <span id="drive-sync-icon" class="material-symbols-rounded text-[15px]">cloud_sync</span>
+              <span data-bn="Drive ফোল্ডার চেক করুন" data-en="Check Drive Folder">Drive ফোল্ডার চেক করুন</span>
+            </button>
+          </div>
         </div>
 
         <!-- Search Input -->
@@ -1096,11 +1196,13 @@
       <!-- Rendered Photo Grid -->
       <div id="gallery-grid" class="hidden fluid-grid-gallery"></div>
 
-      <!-- Load More Button for Smooth Performance -->
-      <div class="mt-8 text-center">
-        <button id="load-more-gallery-btn" onclick="loadMoreGallery()" class="mui-btn mui-btn-tonal px-6 py-3 text-sm">
-          <span class="material-symbols-rounded text-[18px]">expand_more</span>
-          <span data-bn="আরও ছবি দেখুন" data-en="Load More Photos">আরও ছবি দেখুন</span>
+      <!-- Highlighted Load More Button -->
+      <div class="mt-9 text-center">
+        <button id="load-more-gallery-btn" onclick="loadMoreGallery()"
+                class="mui-btn mui-btn-primary px-8 py-3.5 fs-sm shadow-xl ring-4 ring-sky-500/20 hover:scale-[1.03]">
+          <span class="material-symbols-rounded text-[20px]">add_photo_alternate</span>
+          <span id="load-more-gallery-label" data-bn="আরও ছবি দেখুন" data-en="Load More Photos">আরও ছবি দেখুন</span>
+          <span class="material-symbols-rounded text-[20px]">expand_more</span>
         </button>
       </div>
     </section>
@@ -1118,7 +1220,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <!-- Memory Submission Form -->
         <div class="lg:col-span-5">
-          <div class="mui-card p-6 sm:p-8 sticky top-24">
+          <div class="mui-card p-5 sm:p-8 lg:sticky lg:top-24">
             <div class="flex items-center gap-2.5 mb-4">
               <div class="w-10 h-10 rounded-full flex items-center justify-center text-white"
                    style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));">
@@ -1169,7 +1271,15 @@
               </div>
 
               <div>
-                <label class="block text-xs font-semibold mb-1.5 opacity-85" data-bn="আপনার স্মৃতিকথা লিখুন *" data-en="Write Your Story *">আপনার স্মৃতিকথা লিখুন *</label>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                  <label class="block text-xs font-semibold opacity-85" data-bn="আপনার স্মৃতিকথা লিখুন *" data-en="Write Your Story *">আপনার স্মৃতিকথা লিখুন *</label>
+                  <button type="button" onclick="polishMemoryWithGemini()" id="gemini-polish-btn"
+                          class="mui-btn mui-btn-tonal px-3 py-1 fs-2xs"
+                          style="color: var(--accent-primary);">
+                    <span class="material-symbols-rounded text-[14px]">auto_awesome</span>
+                    <span data-bn="Abid Ai দিয়ে লিখুন / গুছিয়ে নিন" data-en="Write / Polish with Abid Ai">Abid Ai দিয়ে লিখুন / গুছিয়ে নিন</span>
+                  </button>
+                </div>
                 <textarea id="mem-story" rows="4" required placeholder="রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের সেই দিনগুলোর কথা লিখুন..." data-placeholder-bn="রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের সেই দিনগুলোর কথা লিখুন..." data-placeholder-en="Write about your cherished days at Raigaon Govt. Primary School..."
                           class="w-full px-4 py-2.5 rounded-xl text-sm border outline-none"
                           style="background: var(--bg-surface-2); border-color: var(--border-subtle); color: var(--text-primary);"></textarea>
@@ -1306,7 +1416,7 @@
        MODAL 2: TEACHER PROFILE & MEMORIAL ARTICLE READER POP-UP
        ========================================================================== -->
   <div id="reader-modal" class="modal-backdrop" onclick="if(event.target===this) closeReaderModal()" role="dialog" aria-modal="true">
-    <div class="modal-panel w-full max-w-3xl p-6 sm:p-8 relative">
+    <div class="modal-panel w-[min(95vw,48rem)] p-5 sm:p-8 relative">
       <button onclick="closeReaderModal()" class="mui-btn mui-btn-tonal p-2 absolute top-4 right-4" aria-label="Close">
         <span class="material-symbols-rounded">close</span>
       </button>
@@ -1319,7 +1429,7 @@
        MODAL 3: LIGHTBOX PHOTO VIEWER WITH SIZE CONTROLS & DOWNLOAD
        ========================================================================== -->
   <div id="lightbox-modal" class="modal-backdrop" onclick="if(event.target===this) closeLightbox()" role="dialog" aria-modal="true">
-    <div class="modal-panel w-full max-w-4xl p-4 sm:p-6 relative">
+    <div class="modal-panel w-[min(95vw,56rem)] p-4 sm:p-6 relative">
       <!-- Top Controls -->
       <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b" style="border-color: var(--border-subtle);">
         <h4 id="lb-title" class="text-base sm:text-lg font-bold truncate max-w-md">ছবির শিরোনাম</h4>
@@ -1357,10 +1467,98 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast-msg" class="fixed bottom-6 right-6 z-[3000] px-5 py-3 rounded-full text-xs sm:text-sm font-semibold text-white shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300"
+  <div id="toast-msg" class="pointer-events-none fixed bottom-24 right-5 z-[3000] px-5 py-3 rounded-full text-xs sm:text-sm font-semibold text-white shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300"
        style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));">
     Notification
   </div>
+
+
+  <!-- ==========================================================================
+       GEMINI AI ASSISTANT FAB & CHAT PANEL
+       ========================================================================== -->
+  <button id="gemini-fab" type="button" onclick="toggleGeminiChat()"
+          class="mui-btn mui-btn-primary px-4 py-3 fs-sm cursor-pointer"
+          aria-label="Open Abid Ai Assistant">
+    <span class="material-symbols-rounded text-[20px]">auto_awesome</span>
+    <span data-bn="Abid Ai" data-en="Abid Ai">Abid Ai</span>
+  </button>
+
+  <aside id="gemini-panel" role="dialog" aria-label="Abid Ai Assistant">
+    <!-- Header -->
+    <div class="px-4 py-3 flex items-center justify-between border-b"
+         style="background: var(--bg-surface-2); border-color: var(--border-subtle);">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center text-white shrink-0"
+             style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));">
+          <span class="material-symbols-rounded text-[18px]">auto_awesome</span>
+        </div>
+        <div class="truncate">
+          <h4 class="fs-sm font-bold leading-tight truncate" data-bn="Abid Ai — রাইগাঁ স্কুল সহায়ক" data-en="Abid Ai — Raigaon School Assistant">
+            Abid Ai — রাইগাঁ স্কুল সহায়ক
+          </h4>
+          <p class="fs-2xs opacity-75 truncate" data-bn="তথ্য খোঁজা, স্মৃতি লেখা ও নেভিগেশন" data-en="Search info, write memories & navigate">
+            তথ্য খোঁজা, স্মৃতি লেখা ও নেভিগেশন
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button onclick="toggleGeminiSettings()" class="mui-btn mui-btn-tonal p-1.5" title="Abid Ai API Key Settings">
+          <span class="material-symbols-rounded text-[17px]">key</span>
+        </button>
+        <button onclick="toggleGeminiChat()" class="mui-btn mui-btn-tonal p-1.5" aria-label="Close">
+          <span class="material-symbols-rounded text-[17px]">close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible API Key Bar -->
+    <div id="gemini-settings-bar" class="hidden p-3 border-b space-y-2"
+         style="background: var(--bg-base); border-color: var(--border-subtle);">
+      <div class="flex gap-1.5">
+        <input id="gemini-api-key-input" type="password" placeholder="AIzaSy..."
+               class="flex-1 px-3 py-1.5 rounded-xl fs-xs border outline-none"
+               style="background: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);" />
+        <button onclick="saveGeminiKey()" class="mui-btn mui-btn-primary px-3 py-1.5 fs-xs">
+          <span data-bn="সেভ" data-en="Save">সেভ</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Task Chips -->
+    <div class="px-3 py-2 flex gap-1.5 overflow-x-auto border-b shrink-0" style="border-color: var(--border-subtle);">
+      <button onclick="runGeminiQuickPrompt('রোল ১৯৫১ কার?')" class="mui-btn mui-btn-tonal px-2.5 py-1 fs-2xs shrink-0"
+              data-bn="রোল ১৯৫১ কার?" data-en="Who is Roll 1951?">রোল ১৯৫১ কার?</button>
+      <button onclick="runGeminiQuickPrompt('শিক্ষকদের তালিকা দেখাও')" class="mui-btn mui-btn-tonal px-2.5 py-1 fs-2xs shrink-0"
+              data-bn="শিক্ষক তথ্য" data-en="Teachers Info">শিক্ষক তথ্য</button>
+      <button onclick="runGeminiQuickPrompt('স্কুল নিয়ে একটি ছোট স্মৃতিকথা লিখে দাও')" class="mui-btn mui-btn-tonal px-2.5 py-1 fs-2xs shrink-0"
+              data-bn="স্মৃতি লিখে দাও" data-en="Write a memory">স্মৃতি লিখে দাও</button>
+      <button onclick="runGeminiQuickPrompt('শীতের থিম চালু করো')" class="mui-btn mui-btn-tonal px-2.5 py-1 fs-2xs shrink-0"
+              data-bn="শীত থিম" data-en="Winter Theme">শীত থিম</button>
+    </div>
+
+    <!-- Chat Messages -->
+    <div id="gemini-messages" class="flex-1 p-3.5 overflow-y-auto flex flex-col gap-2.5 min-h-[210px]">
+      <div class="gemini-msg-bot"
+           data-bn="স্বাগতম! আমি Abid Ai — রাইগাঁ সরকারি প্রাথমিক বিদ্যালয় আর্কাইভের সহায়ক। শিক্ষক পরিচিতি, ২০১৭ ব্যাচের রোল নম্বর খোঁজা, স্মৃতিকথা লেখা বা ওয়েবসাইট নেভিগেশনে আমাকে প্রশ্ন করতে পারেন।"
+           data-en="Welcome! I am Abid Ai — the assistant for Raigaon Govt. Primary School Archive. Ask me about teachers, PEC 2017 student rolls, writing memories, or navigating the site.">
+        স্বাগতম! আমি Abid Ai — রাইগাঁ সরকারি প্রাথমিক বিদ্যালয় আর্কাইভের সহায়ক। শিক্ষক পরিচিতি, ২০১৭ ব্যাচের রোল নম্বর খোঁজা, স্মৃতিকথা লেখা বা ওয়েবসাইট নেভিগেশনে আমাকে প্রশ্ন করতে পারেন।
+      </div>
+    </div>
+
+    <!-- Input Area -->
+    <form onsubmit="handleGeminiSubmit(event)" class="p-3 border-t flex items-center gap-2"
+          style="background: var(--bg-surface-2); border-color: var(--border-subtle);">
+      <input id="gemini-input" type="text" required
+             placeholder="যেকোনো প্রশ্ন বা কাজ লিখুন..."
+             data-placeholder-bn="যেকোনো প্রশ্ন বা কাজ লিখুন..."
+             data-placeholder-en="Ask anything or request a task..."
+             class="flex-1 px-3.5 py-2 rounded-full fs-xs border outline-none"
+             style="background: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);" />
+      <button type="submit" id="gemini-send-btn" class="mui-btn mui-btn-primary p-2 shrink-0" aria-label="Send">
+        <span class="material-symbols-rounded text-[18px]">send</span>
+      </button>
+    </form>
+  </aside>
 
   <script>
     /* ==========================================================================
@@ -1373,6 +1571,8 @@
     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzsteNNdcBaYG0IHoMP5LhTyUL0sbpDkkaw4xCjXk1Rdg6MONB-fNztDMGGyN_jmg/exec';
     // Google Drive JSON file ID (psc_2017_comments.json)
     const DRIVE_COMMENTS_FILE_ID = '102I0SorMK4inu6vKcszc-A731rDFCs0S';
+    // Google Drive Folder ID ('image_for_rgps_web' — paste folder ID to auto-discover new photos)
+    const DRIVE_PHOTOS_FOLDER_ID = '1YtGccfOLCek5npsqXX0YPP8A1kSDOyCM';
 
     // Fast, reliable Google Drive image URL builder (high-res thumbnail + fallback)
     function driveImg(fileId, width = 1200) {
@@ -1384,10 +1584,15 @@
     }
 
     function handleImgError(imgEl, fileId, titleBn, subtitle) {
-      // First retry with standard uc?export=view if thumbnail endpoint fails
+      // Retry with uc?export=view, then usercontent download before SVG fallback
       if (!imgEl.dataset.retriedUc && fileId) {
         imgEl.dataset.retriedUc = 'true';
         imgEl.src = `https://drive.google.com/uc?export=view&id=${fileId}`;
+        return;
+      }
+      if (!imgEl.dataset.retriedDl && fileId) {
+        imgEl.dataset.retriedDl = 'true';
+        imgEl.src = `https://drive.usercontent.google.com/download?id=${fileId}&export=download`;
         return;
       }
       if (imgEl.dataset.fallbackApplied) return;
@@ -1509,7 +1714,7 @@
       {
         id: 'madam-3',
         refNo: '3',
-        fileId: '1zthR6rkxGCRX2i2ni3CjRRZhxfSbgFWN',
+        fileId: '1vPO3vat5Pt4rg3NFJryOXRYhxnNZPiim',
         nameBn: 'তাইনা রাজপুত',
         nameEn: 'Taina Rajput',
         roleBn: 'সহকারী শিক্ষক • রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়',
@@ -1734,6 +1939,7 @@
       // Teachers
       { fileId: '1pW8Mv_bgqZsAxWKp1SUkBjvJ8q7ITxrY', cat: 'teachers', titleBn: 'শ্রদ্ধেয় ম্যাম মোসাঃ শামীমা নাসরিন', titleEn: 'Respected Madam Mst. Shamima Nasrin', storyBn: 'সহকারী শিক্ষক (যোগদান: ২০০৯), রাজশাহী কলেজ হতে প্রাণীবিজ্ঞানে অনার্স।', storyEn: 'Assistant Teacher (Joined 2009), Honours in Zoology from Rajshahi College.' },
       { fileId: '1ngtAyEsh3cg--jaP8NQ3LQHaUKvq6-LR', cat: 'teachers', titleBn: 'শ্রদ্ধেয় ম্যাম মোসাঃ মিনা আক্তার', titleEn: 'Respected Madam Mst. Mina Akter', storyBn: 'সহকারী শিক্ষক (যোগদান: ২০০৬), এই বিদ্যালয়েরই প্রাক্তন ছাত্রী ও বীর মুক্তিযোদ্ধা ইনছর আলীর কন্যা।', storyEn: 'Assistant Teacher (Joined 2006), alumna of this school and daughter of Freedom Fighter Insor Ali.' },
+      { fileId: '1vPO3vat5Pt4rg3NFJryOXRYhxnNZPiim', cat: 'teachers', titleBn: 'শ্রদ্ধেয় ম্যাম তাইনা রাজপুত', titleEn: 'Respected Madam Taina Rajput', storyBn: 'সহকারী শিক্ষক, রাইগাঁ সরকারি প্রাথমিক বিদ্যালয় (যোগদান ২০১৪)।', storyEn: 'Assistant Teacher at Raigaon Govt. Primary School (Joined 2014).' },
       { fileId: '1G3np-jloyrphrAk16Zn6-d_NVUNgblck', cat: 'teachers', titleBn: 'শ্রদ্ধেয় ম্যাম মোসাঃ নারগিস পারভিন বানু', titleEn: 'Respected Madam Mst. Nargis Parvin Banu', storyBn: 'সহকারী শিক্ষক (যোগদান: ২০০৯), রাজশাহী কলেজ হতে সমাজবিজ্ঞানে অনার্স।', storyEn: 'Assistant Teacher (Joined 2009), Honours in Sociology from Rajshahi College.' },
       { fileId: '1xj03TANe8MsGUAphjhDY17fvBf_zsUkm', cat: 'teachers', titleBn: 'শ্রদ্ধেয় ম্যাম মোসাঃ আফরোজা বেগম', titleEn: 'Respected Madam Mst. Afroza Begum', storyBn: 'সহকারী শিক্ষক (যোগদান: ২০০৮), সিলেট এম.সি কলেজ হতে এম.এ।', storyEn: 'Assistant Teacher (Joined 2008), M.A. from Sylhet M.C. College.' },
       { fileId: '1gQ31p22bHT2yRFUHSuZuZ43pivEYDUeL', cat: 'teachers', titleBn: 'শ্রদ্ধেয় ম্যাম মোসাঃ মতিজা খাতুন', titleEn: 'Respected Madam Mst. Motija Khatun', storyBn: 'সহকারী শিক্ষক (যোগদান: ২০১১), কুমিরদহ, মহাদেবপুর।', storyEn: 'Assistant Teacher (Joined 2011), Kumirdaha, Mohadevpur.' },
@@ -1874,6 +2080,7 @@
       initSlider();
       renderPersonalMemories();
       fetchCloudMemories();
+      fetchDriveFolderPhotos(false);
       renderPecStudents();
       initScrollProgressAndZebra();
       handleInitialRoute();
@@ -2077,6 +2284,12 @@
       document.getElementById('teachers-skeleton').classList.add('hidden');
       const grid = document.getElementById('teachers-grid');
       grid.classList.remove('hidden');
+      const logCountEl = document.getElementById('teacher-log-count');
+      if (logCountEl) {
+        logCountEl.textContent = currentLang === 'bn'
+          ? `তথ্য লগ: ${toBnDigits(teachersData.length)} জন শিক্ষক-শিক্ষিকা`
+          : `Info Log: ${teachersData.length} Teachers`;
+      }
 
       grid.innerHTML = teachersData.map(t => {
         const name = currentLang === 'bn' ? t.nameBn : t.nameEn;
@@ -2094,7 +2307,7 @@
                 <img src="${driveImg(t.fileId, 800)}" alt="${name}" loading="lazy"
                      onload="this.parentElement.classList.add('loaded')"
                      onerror="handleImgError(this, '${t.fileId}', '${t.nameBn}', '${t.joinedBn}')"
-                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+                     class="w-full h-full ${t.imgClass || 'object-cover object-top'} group-hover:scale-105 transition-transform duration-500" />
                 <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                   <span class="px-3 py-1 rounded-full fs-2xs font-bold text-white backdrop-blur-md bg-black/55">
                     ${joined}
@@ -2144,7 +2357,7 @@
             <img src="${driveImg(t.fileId, 900)}" alt="${name}"
                  onload="this.parentElement.classList.add('loaded')"
                  onerror="handleImgError(this, '${t.fileId}', '${t.nameBn}', '${t.joinedBn}')"
-                 class="w-full h-full object-cover object-top" />
+                 class="w-full h-full ${t.imgClass || 'object-cover object-top'}" />
           </div>
           <div class="space-y-2 text-center sm:text-left">
             <span class="inline-block px-3 py-1 rounded-full text-xs font-bold"
@@ -2298,8 +2511,30 @@
       });
 
       const slice = filtered.slice(0, galleryVisibleLimit);
+      const totalAll = galleryPhotos.length;
+      const remaining = Math.max(0, filtered.length - slice.length);
+
+      const totalBadge = document.getElementById('total-pic-badge');
+      if (totalBadge) {
+        totalBadge.textContent = currentLang === 'bn'
+          ? `মোট ছবি: ${toBnDigits(totalAll)}টি`
+          : `Total Photos: ${totalAll}`;
+      }
+      const showingBadge = document.getElementById('showing-pic-badge');
+      if (showingBadge) {
+        showingBadge.textContent = currentLang === 'bn'
+          ? `প্রদর্শিত: ${toBnDigits(slice.length)} / ${toBnDigits(filtered.length)}টি`
+          : `Showing: ${slice.length} / ${filtered.length}`;
+      }
+
       const loadBtn = document.getElementById('load-more-gallery-btn');
-      loadBtn.style.display = slice.length < filtered.length ? 'inline-flex' : 'none';
+      const loadLabel = document.getElementById('load-more-gallery-label');
+      loadBtn.style.display = remaining > 0 ? 'inline-flex' : 'none';
+      if (loadLabel && remaining > 0) {
+        loadLabel.textContent = currentLang === 'bn'
+          ? `আরও ছবি দেখুন (${toBnDigits(remaining)}টি বাকি)`
+          : `Load More Photos (${remaining} left)`;
+      }
 
       if (slice.length === 0) {
         grid.innerHTML = `<div class="col-span-full text-center py-12 opacity-75">${currentLang === 'bn' ? 'কোনো ছবি পাওয়া যায়নি।' : 'No matching photos found.'}</div>`;
@@ -2486,7 +2721,103 @@
       applyRoute(getActiveRoutePath());
     });
 
-    /* Google Drive JSON Sync (via Apps Script) + LocalStorage Save */
+    /* Auto-check Google Drive Folder for New Photos (via Apps Script) */
+    async function fetchDriveFolderPhotos(isManual = false) {
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('YOUR_GOOGLE_APPS_SCRIPT')) return;
+      if (!DRIVE_PHOTOS_FOLDER_ID || DRIVE_PHOTOS_FOLDER_ID.includes('YOUR_GOOGLE_DRIVE_FOLDER_ID')) {
+        if (isManual) {
+          showToast(currentLang === 'bn'
+            ? `মোট ${toBnDigits(galleryPhotos.length)}টি ছবি লোড আছে (ফোল্ডার আইডি দিলে অটো-সিঙ্ক হবে)`
+            : `${galleryPhotos.length} photos loaded (add Folder ID for auto-sync)`);
+        }
+        return;
+      }
+
+      const icon = document.getElementById('drive-sync-icon');
+      if (icon) icon.classList.add('spin-anim');
+
+      try {
+        const res = await fetch(`${GOOGLE_SCRIPT_URL}?mode=photos&folderId=${encodeURIComponent(DRIVE_PHOTOS_FOLDER_ID)}&t=${Date.now()}`);
+        const data = await res.json();
+        if (data && data.status === 'success' && Array.isArray(data.photos)) {
+          const existingIds = new Set(galleryPhotos.map(p => p.fileId));
+          let addedCount = 0;
+          let updatedTeacherPic = false;
+          data.photos.forEach(p => {
+            if (p && p.fileId && p.name && (p.name.includes('তাইনা') || p.name.toLowerCase().includes('taina'))) {
+              const taina = teachersData.find(t => t.id === 'madam-3');
+              if (taina && taina.fileId !== p.fileId) {
+                taina.fileId = p.fileId;
+                taina.imgClass = 'object-cover object-top';
+                updatedTeacherPic = true;
+              }
+            }
+            if (p && p.fileId && !existingIds.has(p.fileId)) {
+              const cleanName = (p.name || 'School Memory').replace(/\.[^/.]+$/, '');
+              galleryPhotos.unshift({
+                fileId: p.fileId,
+                cat: 'moments',
+                titleBn: cleanName,
+                titleEn: cleanName,
+                storyBn: 'Google Drive ফোল্ডার থেকে স্বয়ংক্রিয়ভাবে যুক্ত ছবি।',
+                storyEn: 'Automatically synced from the Google Drive archive folder.'
+              });
+              existingIds.add(p.fileId);
+              addedCount++;
+            }
+          });
+          if (updatedTeacherPic) renderTeachers();
+          renderGallery();
+          if (isManual) {
+            showToast(currentLang === 'bn'
+              ? (addedCount > 0 ? `${toBnDigits(addedCount)}টি নতুন ছবি পাওয়া গেছে!` : `Drive ফোল্ডার চেক সম্পন্ন • মোট ${toBnDigits(galleryPhotos.length)}টি ছবি`)
+              : (addedCount > 0 ? `Found ${addedCount} new photos!` : `Drive folder checked • ${galleryPhotos.length} total photos`));
+          }
+        }
+      } catch (err) {
+        console.warn('Drive folder photo check skipped:', err);
+        if (isManual) {
+          showToast(currentLang === 'bn' ? 'Drive ফোল্ডার চেক করা যায়নি' : 'Could not check Drive folder');
+        }
+      } finally {
+        if (icon) icon.classList.remove('spin-anim');
+      }
+    }
+
+    /* Google Drive JSON Sync (Soft-Delete with 'now' & 'delete' status) */
+    function getDeletedMemoryIds() {
+      try {
+        return new Set(JSON.parse(localStorage.getItem('rgps_deleted_memory_ids') || '[]'));
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function addDeletedMemoryId(id) {
+      const set = getDeletedMemoryIds();
+      set.add(id);
+      localStorage.setItem('rgps_deleted_memory_ids', JSON.stringify(Array.from(set)));
+    }
+
+    function filterActiveMemories(items) {
+      const deletedIds = getDeletedMemoryIds();
+      items.forEach(item => {
+        if (item && item.id && (item.status === 'delete' || item.action === 'delete')) {
+          deletedIds.add(item.id);
+        }
+      });
+      localStorage.setItem('rgps_deleted_memory_ids', JSON.stringify(Array.from(deletedIds)));
+
+      const activeMap = new Map();
+      items.forEach(item => {
+        if (!item || !item.id) return;
+        if (item.status === 'delete' || item.action === 'delete') return;
+        if (deletedIds.has(item.id)) return;
+        if (!activeMap.has(item.id)) activeMap.set(item.id, item);
+      });
+      return Array.from(activeMap.values());
+    }
+
     async function fetchCloudMemories(isManual = false) {
       if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('YOUR_GOOGLE_APPS_SCRIPT')) return;
       const btn = document.getElementById('refresh-memories-btn');
@@ -2503,15 +2834,9 @@
           : (data && Array.isArray(data.memories) ? data.memories : null);
 
         if (cloudList !== null) {
-          const mergedMap = new Map();
-          cloudList.forEach(item => {
-            if (item && item.id) mergedMap.set(item.id, item);
-          });
-          defaultMemories.forEach(seed => {
-            if (!mergedMap.has(seed.id)) mergedMap.set(seed.id, seed);
-          });
-          const merged = Array.from(mergedMap.values());
-          localStorage.setItem('rgps_personal_memories', JSON.stringify(merged));
+          const combined = [...cloudList, ...defaultMemories];
+          const activeList = filterActiveMemories(combined);
+          localStorage.setItem('rgps_personal_memories', JSON.stringify(activeList));
           renderPersonalMemories();
           if (isManual) {
             showToast(currentLang === 'bn' ? 'নতুন স্মৃতি সফলভাবে লোড হয়েছে!' : 'Memories refreshed from cloud!');
@@ -2539,6 +2864,7 @@
       if (!name || !title || !story) return;
 
       const memoryObj = {
+        status: 'now',
         id: 'mem-' + Date.now(),
         timestamp: new Date().toISOString(),
         name,
@@ -2549,8 +2875,7 @@
         date: new Date().toLocaleDateString(currentLang === 'bn' ? 'bn-BD' : 'en-US')
       };
 
-      const list = getStoredMemories();
-      list.unshift(memoryObj);
+      const list = filterActiveMemories([memoryObj, ...getStoredMemories()]);
       localStorage.setItem('rgps_personal_memories', JSON.stringify(list));
       document.getElementById('personal-memory-form').reset();
       renderPersonalMemories();
@@ -2573,7 +2898,8 @@
     }
 
     async function deletePersonalMemory(id) {
-      const updated = getStoredMemories().filter(m => m.id !== id);
+      addDeletedMemoryId(id);
+      const updated = filterActiveMemories(getStoredMemories());
       localStorage.setItem('rgps_personal_memories', JSON.stringify(updated));
       renderPersonalMemories();
 
@@ -2584,12 +2910,13 @@
             mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify({
-              action: 'delete',
+              status: 'delete',
               id: id,
+              timestamp: new Date().toISOString(),
               fileId: DRIVE_COMMENTS_FILE_ID
             })
           });
-          showToast(currentLang === 'bn' ? 'স্মৃতিটি Google Drive JSON ও ব্রাউজার থেকে মুছে ফেলা হয়েছে' : 'Memory deleted from Google Drive JSON & browser');
+          showToast(currentLang === 'bn' ? 'স্মৃতিটি মুছে ফেলা হয়েছে (JSON-এ delete লগ সংরক্ষিত)' : 'Memory hidden (delete marker saved in JSON)');
         } catch (err) {
           showToast(currentLang === 'bn' ? 'ব্রাউজার থেকে মুছে ফেলা হয়েছে (অফলাইন)' : 'Removed locally (offline)');
         }
@@ -2599,7 +2926,7 @@
     }
 
     function renderPersonalMemories() {
-      const list = getStoredMemories();
+      const list = filterActiveMemories(getStoredMemories());
       document.getElementById('memory-count-badge').textContent = list.length;
       const container = document.getElementById('personal-memories-list');
 
@@ -2735,6 +3062,334 @@
         el.classList.add('translate-y-20', 'opacity-0');
       }, 2600);
     }
+
+    /* ==========================================================================
+       11. GEMINI AI ASSISTANT ENGINE (LOCAL SMART HANDLER + GEMINI API)
+       ========================================================================== */
+    const DEFAULT_GEMINI_API_KEY = 'AQ.Ab8RN6Jnimzn5Im6XPj0dzuM53Um_N6vlrq_LvZBxe5JRKEo4g';
+
+    function getGeminiKey() {
+      return localStorage.getItem('rgps_gemini_api_key') || DEFAULT_GEMINI_API_KEY;
+    }
+
+    function toggleGeminiChat() {
+      const panel = document.getElementById('gemini-panel');
+      panel.classList.toggle('open');
+      if (panel.classList.contains('open')) {
+        const keyInput = document.getElementById('gemini-api-key-input');
+        if (keyInput) {
+          keyInput.value = localStorage.getItem('rgps_gemini_api_key') || '';
+          keyInput.placeholder = currentLang === 'bn' ? 'ডিফল্ট কী সক্রিয় (অথবা নতুন কী দিন)' : 'Default key active (or enter custom key)';
+        }
+      }
+    }
+
+    function toggleGeminiSettings() {
+      document.getElementById('gemini-settings-bar').classList.toggle('hidden');
+    }
+
+    function saveGeminiKey() {
+      const val = (document.getElementById('gemini-api-key-input').value || '').trim();
+      if (val) {
+        localStorage.setItem('rgps_gemini_api_key', val);
+        showToast(currentLang === 'bn' ? 'Abid Ai API Key সংরক্ষিত হয়েছে!' : 'Abid Ai API Key saved!');
+      } else {
+        localStorage.removeItem('rgps_gemini_api_key');
+        showToast(currentLang === 'bn' ? 'API Key মুছে ফেলা হয়েছে' : 'API Key removed');
+      }
+      document.getElementById('gemini-settings-bar').classList.add('hidden');
+    }
+
+    function appendGeminiMsg(text, isUser = false) {
+      const box = document.getElementById('gemini-messages');
+      const div = document.createElement('div');
+      div.className = isUser ? 'gemini-msg-user' : 'gemini-msg-bot';
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+
+    function handleLocalSiteTasks(promptText) {
+      const q = promptText.toLowerCase();
+      const normQ = toEnDigits(q);
+
+      // Theme commands
+      if (q.includes('শীত') || q.includes('winter')) {
+        setTheme('winter');
+        return currentLang === 'bn' ? 'হালকা শীত (Winter) থিম চালু করা হয়েছে।' : 'Mild Winter theme activated.';
+      }
+      if (q.includes('ডার্ক') || q.includes('রাত') || q.includes('dark')) {
+        setTheme('dark');
+        return currentLang === 'bn' ? 'ডার্ক (Midnight) থিম চালু করা হয়েছে।' : 'Midnight Dark theme activated.';
+      }
+      if (q.includes('লাইট') || q.includes('হালকা') || q.includes('light')) {
+        setTheme('light');
+        return currentLang === 'bn' ? 'লাইট (Daylight) থিম চালু করা হয়েছে।' : 'Daylight Light theme activated.';
+      }
+
+      // Roll number lookup (1924 - 1992)
+      const rollMatch = normQ.match(/19[2-9]\d/);
+      if (rollMatch) {
+        const rollNum = Number(rollMatch[0]);
+        const st = pec2017Students.find(s => s['রোল'] === rollNum);
+        if (st) {
+          navigateToPath('/pec-2017', 'pec-2017-section');
+          return currentLang === 'bn'
+            ? `রোল ${toBnDigits(st['রোল'])} (ক্রম ${toBnDigits(st['ক্রম'])}): ${st['ছাত্র/ছাত্রীর নাম']} — ২০১৭ ব্যাচের পরীক্ষার্থী।`
+            : `Roll ${st['রোল']} (Serial ${st['ক্রম']}): ${st['ছাত্র/ছাত্রীর নাম']} — PEC Batch 2017.`;
+        }
+      }
+
+      // Navigation shortcuts
+      if (q.includes('শিক্ষক') || q.includes('teacher') || q.includes('ম্যাম') || q.includes('স্যার')) {
+        if (!getGeminiKey()) {
+          navigateToPath('/teachers', 'teachers-section');
+          const names = teachersData.map(t => currentLang === 'bn' ? t.nameBn : t.nameEn).join(', ');
+          return currentLang === 'bn'
+            ? `আমাদের শ্রদ্ধেয় শিক্ষক-শিক্ষিকাবৃন্দ (${toBnDigits(teachersData.length)} জন): ${names}। বিস্তারিত দেখতে কার্ডে ক্লিক করুন।`
+            : `Our respected teachers (${teachersData.length}): ${names}. Click any card for details.`;
+        }
+      }
+      if (q.includes('সুয়াইব') || q.includes('suwaib')) {
+        if (!getGeminiKey()) {
+          navigateToPath('/suwaib-memorial', 'suwaib-memorial');
+          return currentLang === 'bn' ? 'প্রিয় বন্ধু সুয়াইবের স্মৃতিচারণ সেকশনে নিয়ে যাওয়া হয়েছে।' : 'Navigated to Beloved Friend Suwaib memorial section.';
+        }
+      }
+      if (q.includes('ছবি') || q.includes('গ্যালারি') || q.includes('photo') || q.includes('gallery')) {
+        if (!getGeminiKey()) {
+          navigateToPath('/photo-archive', 'archive-section');
+          return currentLang === 'bn'
+            ? `ছবির আর্কাইভে মোট ${toBnDigits(galleryPhotos.length)}টি ছবি রয়েছে।`
+            : `There are ${galleryPhotos.length} photos in the archive.`;
+        }
+      }
+
+      return null;
+    }
+
+    function buildSchoolContextPrompt() {
+      const teachersSummary = teachersData.map(t =>
+        `- ${t.nameBn} (${t.nameEn}): ${t.joinedBn}; ${t.eduBn}; ${t.homeBn}.`
+      ).join('\n');
+      const studentsSample = pec2017Students.map(s => `${s['ক্রম']}. ${s['ছাত্র/ছাত্রীর নাম']} (Roll ${s['রোল']})`).join(', ');
+      return `You are Abid Ai, the helpful, warm AI assistant for "49 No. Raigaon Government Primary School (রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়), Est. 1931, Raigaon, Mohadevpur, Naogaon, Bangladesh".
+Language preference: ${currentLang === 'bn' ? 'Bengali (বাংলা)' : 'English'}.
+Teachers (${teachersData.length}):
+${teachersSummary}
+PEC 2017 Batch (${pec2017Students.length} students): ${studentsSample}.
+Photo Archive: ${galleryPhotos.length} photos. Beloved friend in loving memory: Suwaib.
+Keep answers concise, warm, accurate, and grounded in this school data.`;
+    }
+
+    async function callGeminiApi(userPrompt) {
+      const customKey = (localStorage.getItem('rgps_gemini_api_key') || '').trim();
+      const keysToTry = customKey && customKey !== DEFAULT_GEMINI_API_KEY
+        ? [customKey, DEFAULT_GEMINI_API_KEY]
+        : [DEFAULT_GEMINI_API_KEY];
+
+      const modelsToTry = [
+        'gemini-3.5-flash-lite',
+        'gemini-3-flash',
+        'gemini-2.5-flash-lite',
+        'gemini-2.0-flash'
+      ];
+
+      let lastError = null;
+
+      for (const apiKey of keysToTry) {
+        if (!apiKey) continue;
+
+        // 1) Try standard generateContent across supported models
+        for (const model of modelsToTry) {
+          try {
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const res = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                systemInstruction: { parts: [{ text: buildSchoolContextPrompt() }] },
+                contents: [{ role: 'user', parts: [{ text: userPrompt }] }]
+              })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+              if (text.trim()) return text.trim();
+            } else {
+              const errData = await res.json().catch(() => ({}));
+              lastError = new Error((errData.error && errData.error.message) || `HTTP ${res.status}`);
+            }
+          } catch (e) {
+            lastError = e;
+          }
+        }
+
+        // 2) Try Interactions API endpoint
+        try {
+          const interEndpoint = `https://generativelanguage.googleapis.com/v1beta/interactions?key=${encodeURIComponent(apiKey)}`;
+          const res = await fetch(interEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              model: 'gemini-3.5-flash-lite',
+              input: `${buildSchoolContextPrompt()}\n\nUser: ${userPrompt}`
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const outputs = data?.outputs || [];
+            for (let i = outputs.length - 1; i >= 0; i--) {
+              if (outputs[i]?.text) return outputs[i].text.trim();
+            }
+          }
+        } catch (e) {
+          lastError = e;
+        }
+      }
+
+      throw lastError || new Error('API unavailable');
+    }
+
+    function smartAbidAiFallback(promptText) {
+      const q = (promptText || '').toLowerCase();
+      const normQ = toEnDigits(q);
+
+      // Check teacher match
+      const matchedTeacher = teachersData.find(t =>
+        q.includes(t.nameBn.toLowerCase()) ||
+        q.includes(t.nameEn.toLowerCase()) ||
+        t.nameBn.split(' ').some(w => w.length > 2 && q.includes(w.toLowerCase())) ||
+        t.nameEn.split(' ').some(w => w.length > 2 && q.includes(w.toLowerCase()))
+      );
+      if (matchedTeacher) {
+        navigateToPath('/teachers', 'teachers-section');
+        return currentLang === 'bn'
+          ? `${matchedTeacher.nameBn} (${matchedTeacher.joinedBn}): ${matchedTeacher.bioBn}`
+          : `${matchedTeacher.nameEn} (${matchedTeacher.joinedEn}): ${matchedTeacher.bioEn}`;
+      }
+
+      if (q.includes('শিক্ষক') || q.includes('teacher') || q.includes('ম্যাম') || q.includes('স্যার')) {
+        navigateToPath('/teachers', 'teachers-section');
+        const names = teachersData.map(t => currentLang === 'bn' ? t.nameBn : t.nameEn).join(', ');
+        return currentLang === 'bn'
+          ? `আমাদের শ্রদ্ধেয় শিক্ষক-শিক্ষিকাবৃন্দ (${toBnDigits(teachersData.length)} জন): ${names}। যেকোনো কার্ডে ক্লিক করলে পূর্ণ তথ্য দেখতে পাবেন।`
+          : `Our respected teachers (${teachersData.length}): ${names}. Click any card for full details.`;
+      }
+
+      // Check student by roll or name
+      const rollMatch = normQ.match(/19[2-9]\d/);
+      if (rollMatch) {
+        const st = pec2017Students.find(s => s['রোল'] === Number(rollMatch[0]));
+        if (st) {
+          navigateToPath('/pec-2017', 'pec-2017-section');
+          return currentLang === 'bn'
+            ? `রোল ${toBnDigits(st['রোল'])} (ক্রম ${toBnDigits(st['ক্রম'])}): ${st['ছাত্র/ছাত্রীর নাম']} — ২০১৭ ব্যাচের পরীক্ষার্থী।`
+            : `Roll ${st['রোল']} (Serial ${st['ক্রম']}): ${st['ছাত্র/ছাত্রীর নাম']} — PEC Batch 2017.`;
+        }
+      }
+
+      const matchedStudents = pec2017Students.filter(s =>
+        q.length >= 2 && s['ছাত্র/ছাত্রীর নাম'].toLowerCase().includes(q)
+      );
+      if (matchedStudents.length > 0 && matchedStudents.length <= 5) {
+        navigateToPath('/pec-2017', 'pec-2017-section');
+        return matchedStudents.map(st =>
+          currentLang === 'bn'
+            ? `• ${st['ছাত্র/ছাত্রীর নাম']} — রোল ${toBnDigits(st['রোল'])} (ক্রম ${toBnDigits(st['ক্রম'])})`
+            : `• ${st['ছাত্র/ছাত্রীর নাম']} — Roll ${st['রোল']} (Serial ${st['ক্রম']})`
+        ).join('\n');
+      }
+
+      if (q.includes('সুয়াইব') || q.includes('সুয়াইব') || q.includes('suwaib')) {
+        navigateToPath('/suwaib-memorial', 'suwaib-memorial');
+        return currentLang === 'bn'
+          ? 'প্রিয় বন্ধু সুয়াইব আমাদের ২০১৭ ব্যাচের এক উজ্জ্বল নক্ষত্র ছিল। তার অমলিন হাসি ও বন্ধুত্ব রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের প্রতিটি ধূলিকণায় চিরস্মরণীয় হয়ে আছে।'
+          : 'Beloved friend Suwaib was a bright star of our 2017 batch, forever remembered in the heart of Raigaon Govt. Primary School.';
+      }
+
+      if (q.includes('স্মৃতি') || q.includes('লিখে') || q.includes('memory') || q.includes('write')) {
+        return currentLang === 'bn'
+          ? 'রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের সকালবেলার জাতীয় সংগীত, টিফিনের ঘণ্টার পর মাঠে দৌড়ে যাওয়া আর শ্রদ্ধেয় স্যার-ম্যামদের স্নেহমাখা শাসন—শৈশবের সেই দিনগুলো আজও জীবনের সবচেয়ে সুন্দর অধ্যায় হয়ে আছে।'
+          : 'Morning assembly at Raigaon Govt. Primary School, running to the playground at tiffin break, and the warm guidance of our respected teachers remain the brightest chapter of our childhood.';
+      }
+
+      if (q.includes('ছবি') || q.includes('গ্যালারি') || q.includes('photo') || q.includes('gallery')) {
+        navigateToPath('/photo-archive', 'archive-section');
+        return currentLang === 'bn'
+          ? `ছবির আর্কাইভে বর্তমানে মোট ${toBnDigits(galleryPhotos.length)}টি ছবি সংরক্ষিত আছে।`
+          : `There are currently ${galleryPhotos.length} photos preserved in the archive.`;
+      }
+
+      return currentLang === 'bn'
+        ? `৪৯নং রাইগাঁ সরকারি প্রাথমিক বিদ্যালয় (স্থাপিত ১৯৩১, মহাদেবপুর, নওগাঁ) আর্কাইভে রয়েছে ${toBnDigits(teachersData.length)} জন শিক্ষকের তথ্য, ২০১৭ ব্যাচের ${toBnDigits(pec2017Students.length)} জন পরীক্ষার্থীর তালিকা এবং ${toBnDigits(galleryPhotos.length)}টি ছবি। আপনি নির্দিষ্ট রোল নম্বর, শিক্ষকের নাম বা "শীতের থিম চালু করো" লিখে চেষ্টা করতে পারেন!`
+        : `49 No. Raigaon Govt. Primary School (Est. 1931) archive features ${teachersData.length} teachers, ${pec2017Students.length} PEC 2017 students, and ${galleryPhotos.length} photos. Try asking about a roll number, teacher name, or theme!`;
+    }
+
+    function runGeminiQuickPrompt(text) {
+      document.getElementById('gemini-input').value = text;
+      handleGeminiSubmit(new Event('submit'));
+    }
+
+    async function handleGeminiSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('gemini-input');
+      const prompt = input.value.trim();
+      if (!prompt) return;
+
+      input.value = '';
+      appendGeminiMsg(prompt, true);
+
+      // First check instant local actions (theme switch, roll lookup)
+      const localReply = handleLocalSiteTasks(prompt);
+      if (localReply) {
+        appendGeminiMsg(localReply, false);
+        return;
+      }
+
+      const thinkingEl = appendGeminiMsg(currentLang === 'bn' ? 'Abid Ai চিন্তা করছে...' : 'Abid Ai is thinking...', false);
+      try {
+        const reply = await callGeminiApi(prompt);
+        thinkingEl.textContent = reply || smartAbidAiFallback(prompt);
+      } catch (err) {
+        console.warn('Abid Ai API fallback used:', err.message);
+        thinkingEl.textContent = smartAbidAiFallback(prompt);
+      }
+    }
+
+    async function polishMemoryWithGemini() {
+      const title = document.getElementById('mem-title').value.trim();
+      const storyEl = document.getElementById('mem-story');
+      const currentText = storyEl.value.trim();
+
+      const btn = document.getElementById('gemini-polish-btn');
+      btn.disabled = true;
+      showToast(currentLang === 'bn' ? 'Abid Ai আপনার স্মৃতি গুছিয়ে লিখছে...' : 'Abid Ai is writing your memory...');
+
+      const prompt = currentText
+        ? `Rewrite and warmly polish this school childhood memory for Raigaon Govt. Primary School in ${currentLang === 'bn' ? 'natural emotional Bengali' : 'warm English'} (2-4 sentences, ready to publish): Title: "${title}". Draft: "${currentText}"`
+        : `Write a heartfelt 3-sentence childhood memory about Raigaon Government Primary School in ${currentLang === 'bn' ? 'Bengali' : 'English'} based on the title: "${title || 'শৈশবের সোনালী দিন'}".`;
+
+      try {
+        const polished = await callGeminiApi(prompt);
+        if (polished) {
+          storyEl.value = polished.trim();
+          showToast(currentLang === 'bn' ? 'Abid Ai স্মৃতিটি সুন্দরভাবে লিখে দিয়েছে!' : 'Memory polished by Abid Ai!');
+        }
+      } catch (err) {
+        console.warn('Abid Ai polish fallback used:', err.message);
+        storyEl.value = currentText
+          ? `${currentText} রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের সেই সোনালী দিনগুলো ও বন্ধুদের সাথে কাটানো মুহূর্তগুলো আজও হৃদয়ে অম্লান হয়ে আছে।`
+          : (currentLang === 'bn'
+              ? `৪৯নং রাইগাঁ সরকারি প্রাথমিক বিদ্যালয়ের আঙিনায় কাটানো আমাদের শৈশব ছিল জীবনের সবচেয়ে মধুর সময়। সকালের সমাবেশ, টিফিনের আড্ডা আর শ্রদ্ধেয় শিক্ষক-শিক্ষিকাদের স্নেহ আজও মনে পড়ে।`
+              : `Our childhood days at 49 No. Raigaon Government Primary School were the sweetest chapter of life, filled with morning assemblies, tiffin-break laughter, and caring teachers.`);
+        showToast(currentLang === 'bn' ? 'Abid Ai স্মৃতিটি গুছিয়ে দিয়েছে!' : 'Memory drafted by Abid Ai!');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
   </script>
 </body>
   </html>
