@@ -190,6 +190,39 @@
     .fs-2xl { font-size: var(--fs-2xl); }
     .fs-3xl { font-size: var(--fs-3xl); }
 
+
+    /* Flexible Fluid Layout System */
+    .fluid-container {
+      width: 100%;
+      max-width: min(94vw, 1440px);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: clamp(0.85rem, 2.5vw, 2.5rem);
+      padding-right: clamp(0.85rem, 2.5vw, 2.5rem);
+    }
+    .fluid-grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+      gap: clamp(1rem, 2vw, 1.5rem);
+    }
+    .fluid-grid-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: clamp(0.85rem, 1.8vw, 1.35rem);
+    }
+    .fluid-grid-pec {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+      gap: clamp(0.65rem, 1.2vw, 0.9rem);
+    }
+    @keyframes spinIcon {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-anim {
+      animation: spinIcon 0.9s linear infinite;
+    }
+
     /* Gentle Winter Snow/Mist Overlay (Active only in Mild Winter Theme) */
     #winter-frost-layer {
       display: none;
@@ -233,6 +266,10 @@
       background-color: var(--bg-base);
       color: var(--text-primary);
       transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    section[id], #top {
+      scroll-margin-top: 96px;
     }
 
     body {
@@ -346,12 +383,12 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 1000;
-      width: min(95%, 640px);
+      width: min(95vw, 680px);
       transition: all 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .deepseek-header-wrapper.expanded {
-      width: min(96%, 1180px);
+      width: min(96vw, 1320px);
     }
 
     .deepseek-header {
@@ -514,14 +551,8 @@
        7. SLIDER RESIZABLE CONTAINER & MODAL BACKDROPS
        ========================================================================== */
     #hero-slider-stage {
-      height: 390px;
+      height: clamp(240px, 42vw, 520px);
       transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @media (max-width: 640px) {
-      #hero-slider-stage {
-        height: 270px;
-      }
     }
 
     .modal-backdrop {
@@ -548,7 +579,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: 26px;
       box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.75);
-      max-height: 90vh;
+      max-height: 90dvh;
       overflow-y: auto;
       transform: translateY(16px) scale(0.97);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -682,7 +713,7 @@
   </header>
 
   <!-- Main Content Container -->
-  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-16">
+  <main id="top" class="fluid-container pt-24 sm:pt-28 pb-16">
 
     <!-- ========================================================================
          HERO BANNER & INTERACTIVE RESIZABLE IMAGE SLIDER
@@ -878,14 +909,14 @@
       </div>
 
       <!-- Skeleton Container for Teachers -->
-      <div id="teachers-skeleton" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div id="teachers-skeleton" class="fluid-grid-cards">
         <div class="mui-card p-5 space-y-4"><div class="skeleton-box h-56 w-full"></div><div class="skeleton-box h-6 w-2/3"></div><div class="skeleton-box h-16 w-full"></div></div>
         <div class="mui-card p-5 space-y-4"><div class="skeleton-box h-56 w-full"></div><div class="skeleton-box h-6 w-2/3"></div><div class="skeleton-box h-16 w-full"></div></div>
         <div class="mui-card p-5 space-y-4"><div class="skeleton-box h-56 w-full"></div><div class="skeleton-box h-6 w-2/3"></div><div class="skeleton-box h-16 w-full"></div></div>
       </div>
 
       <!-- Rendered Teachers Grid -->
-      <div id="teachers-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="teachers-grid" class="hidden fluid-grid-cards"></div>
     </section>
 
     <!-- Zebra-Crossing Progressive Divider 3 -->
@@ -920,14 +951,14 @@
       </div>
 
       <!-- Skeleton Container for Articles -->
-      <div id="articles-skeleton" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div id="articles-skeleton" class="fluid-grid-cards">
         <div class="mui-card p-5 space-y-3"><div class="skeleton-box h-44 w-full"></div><div class="skeleton-box h-6 w-3/4"></div><div class="skeleton-box h-20 w-full"></div></div>
         <div class="mui-card p-5 space-y-3"><div class="skeleton-box h-44 w-full"></div><div class="skeleton-box h-6 w-3/4"></div><div class="skeleton-box h-20 w-full"></div></div>
         <div class="mui-card p-5 space-y-3"><div class="skeleton-box h-44 w-full"></div><div class="skeleton-box h-6 w-3/4"></div><div class="skeleton-box h-20 w-full"></div></div>
       </div>
 
       <!-- Rendered Articles Grid -->
-      <div id="articles-grid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="articles-grid" class="hidden fluid-grid-cards"></div>
     </section>
 
     <!-- Zebra-Crossing Progressive Divider 4 -->
@@ -980,7 +1011,7 @@
         </div>
 
         <!-- Students Table / Grid -->
-        <div id="pec-students-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        <div id="pec-students-grid" class="fluid-grid-pec"></div>
 
         <!-- Toggle Show All / Collapse -->
         <div class="mt-6 text-center">
@@ -1051,7 +1082,7 @@
       </div>
 
       <!-- Gallery Skeleton -->
-      <div id="gallery-skeleton" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div id="gallery-skeleton" class="fluid-grid-gallery">
         <div class="skeleton-box h-52 w-full"></div>
         <div class="skeleton-box h-52 w-full"></div>
         <div class="skeleton-box h-52 w-full"></div>
@@ -1063,7 +1094,7 @@
       </div>
 
       <!-- Rendered Photo Grid -->
-      <div id="gallery-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
+      <div id="gallery-grid" class="hidden fluid-grid-gallery"></div>
 
       <!-- Load More Button for Smooth Performance -->
       <div class="mt-8 text-center">
@@ -1097,7 +1128,7 @@
                 <h3 class="text-xl font-bold" data-bn="আপনার ব্যক্তিগত স্মৃতি শেয়ার করুন" data-en="Share Your Personal Memory">
                   আপনার ব্যক্তিগত স্মৃতি শেয়ার করুন
                 </h3>
-                <p class="text-xs opacity-75" data-bn="আপনার ব্রাউজার ও Google Sheet-এ JSON আকারে সংরক্ষিত হবে" data-en="Saved locally & synced as JSON to Google Sheets">
+                <p class="text-xs opacity-75" data-bn="আপনার ব্রাউজার ও Google Drive JSON ফাইলে সংরক্ষিত হবে" data-en="Saved locally & synced to Google Drive JSON">
                   আপনার ব্রাউজারে স্থায়ীভাবে সংরক্ষিত থাকবে
                 </p>
               </div>
@@ -1154,14 +1185,20 @@
 
         <!-- Saved Personal Memories Wall -->
         <div class="lg:col-span-7">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="text-xl sm:text-2xl font-bold" data-bn="প্রাক্তন শিক্ষার্থীদের স্মৃতি দেয়াল" data-en="Alumni & Personal Memory Wall">
-              প্রাক্তন শিক্ষার্থীদের স্মৃতি দেয়াল
-            </h3>
-            <span id="memory-count-badge" class="px-3 py-1 rounded-full text-xs font-bold"
-                  style="background: var(--bg-surface-2); color: var(--accent-primary);">
-              0
-            </span>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-2.5">
+              <h3 class="fs-xl font-bold" data-bn="প্রাক্তন শিক্ষার্থীদের স্মৃতি দেয়াল" data-en="Alumni & Personal Memory Wall">
+                প্রাক্তন শিক্ষার্থীদের স্মৃতি দেয়াল
+              </h3>
+              <span id="memory-count-badge" class="px-3 py-1 rounded-full fs-xs font-bold"
+                    style="background: var(--bg-surface-2); color: var(--accent-primary);">
+                0
+              </span>
+            </div>
+            <button id="refresh-memories-btn" onclick="fetchCloudMemories(true)" class="mui-btn mui-btn-tonal px-3.5 py-2 fs-xs">
+              <span id="refresh-memories-icon" class="material-symbols-rounded text-[17px]">refresh</span>
+              <span data-bn="নতুন স্মৃতি লোড করুন" data-en="Load New Memories">নতুন স্মৃতি লোড করুন</span>
+            </button>
           </div>
 
           <div id="personal-memories-list" class="space-y-4"></div>
@@ -1175,7 +1212,7 @@
        FOOTER & CREATOR CREDITS (ABID AL JAMEE)
        ========================================================================== -->
   <footer class="border-t py-12 px-4 sm:px-6" style="background: var(--bg-surface); border-color: var(--border-subtle);">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+    <div class="fluid-container grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
       <!-- School Info -->
       <div>
         <div class="flex items-center gap-2.5 mb-2">
@@ -1333,7 +1370,9 @@
     let currentTheme = localStorage.getItem('rgps_theme') || 'light';
     const themes = ['light', 'winter', 'dark', 'emerald', 'sunset'];
     // Google Apps Script Web App URL (Deploy Code.gs as Web App & paste URL here)
-    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwvvgEfUFpbVNe0lM_K9gTtC81pfGSfOMjUTweboI8hx_CDNUXY4WHzmy7CxvJUw4M/exec';
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzsteNNdcBaYG0IHoMP5LhTyUL0sbpDkkaw4xCjXk1Rdg6MONB-fNztDMGGyN_jmg/exec';
+    // Google Drive JSON file ID (psc_2017_comments.json)
+    const DRIVE_COMMENTS_FILE_ID = '102I0SorMK4inu6vKcszc-A731rDFCs0S';
 
     // Fast, reliable Google Drive image URL builder (high-res thumbnail + fallback)
     function driveImg(fileId, width = 1200) {
@@ -1966,7 +2005,7 @@
        5. HERO SLIDER WITH RESIZE CONTROLS & SKELETON LOADING
        ========================================================================== */
     let currentSlideIdx = 0;
-    let sliderHeight = window.innerWidth < 640 ? 270 : 410;
+    let sliderHeight = Math.round(Math.min(520, Math.max(240, window.innerWidth * 0.42)));
     let sliderTimer = null;
 
     function initSlider() {
@@ -2371,7 +2410,7 @@
       }
     }
 
-    /* Unique / Path Router */
+    /* Unique / Path Router (Works on Root Domain, Subfolders, Static HTML, & file://) */
     const pathRouteMap = {
       '/': 'top',
       '/gallery-slider': 'slider-section',
@@ -2383,57 +2422,146 @@
       '/share-memory': 'memory-wall-section'
     };
 
-    function navigateToPath(path, sectionId) {
-      try {
-        if (window.location.protocol !== 'file:') {
-          history.pushState({ sectionId }, '', path);
-        } else {
-          window.location.hash = path;
+    function canUseCleanHistoryPath() {
+      const proto = window.location.protocol;
+      const pathname = window.location.pathname || '';
+      // Use clean /path only on http(s) when not running from an explicit .html file or sandboxed frame
+      return (proto === 'http:' || proto === 'https:') && !pathname.endsWith('.html');
+    }
+
+    const APP_BASE_PATH = (() => {
+      if (!canUseCleanHistoryPath()) return '';
+      let p = window.location.pathname.replace(/\/+$/, '');
+      for (const route of Object.keys(pathRouteMap)) {
+        if (route !== '/' && p.endsWith(route)) {
+          p = p.slice(0, -route.length);
+          break;
         }
-      } catch (err) {
-        window.location.hash = path;
+      }
+      return p;
+    })();
+
+    function getActiveRoutePath() {
+      const hash = (window.location.hash || '').replace(/^#/, '');
+      if (hash) {
+        if (hash.startsWith('/')) return hash;
+        // Support plain #section-id links too
+        const matched = Object.entries(pathRouteMap).find(([, id]) => id === hash);
+        if (matched) return matched[0];
+      }
+      if (canUseCleanHistoryPath()) {
+        let p = window.location.pathname.replace(/\/+$/, '') || '/';
+        if (APP_BASE_PATH && p.startsWith(APP_BASE_PATH)) {
+          p = p.slice(APP_BASE_PATH.length) || '/';
+        }
+        return p;
+      }
+      return '/';
+    }
+
+    function scrollToSectionId(sectionId) {
+      if (!sectionId || sectionId === 'top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
       }
       const target = document.getElementById(sectionId);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function navigateToPath(path, sectionId) {
+      const targetId = sectionId || pathRouteMap[path] || 'top';
+      try {
+        if (canUseCleanHistoryPath()) {
+          const fullUrl = (APP_BASE_PATH + path) || '/';
+          history.pushState({ path, sectionId: targetId }, '', fullUrl);
+        } else {
+          if (window.location.hash !== '#' + path) {
+            window.location.hash = '#' + path;
+          }
+        }
+      } catch (err) {
+        window.location.hash = '#' + path;
+      }
+      scrollToSectionId(targetId);
+    }
+
+    function applyRoute(routePath) {
+      if (!routePath || routePath === '/') return;
+      if (routePath.startsWith('/teachers/')) {
+        const teacherId = routePath.replace('/teachers/', '');
+        scrollToSectionId('teachers-section');
+        setTimeout(() => openTeacherModal(teacherId), 550);
+        return;
+      }
+      if (routePath.startsWith('/articles/')) {
+        const artId = routePath.replace('/articles/', '');
+        scrollToSectionId('articles-section');
+        setTimeout(() => openArticleById(artId), 550);
+        return;
+      }
+      const targetId = pathRouteMap[routePath];
+      if (targetId) {
+        setTimeout(() => scrollToSectionId(targetId), 520);
+      }
     }
 
     function handleInitialRoute() {
-      const cleanPath = window.location.pathname.replace(/\/+$/, '') || '/';
-      const hashPath = (window.location.hash || '').replace(/^#/, '');
-      const targetId = pathRouteMap[cleanPath] || pathRouteMap[hashPath];
-      if (targetId && targetId !== 'top') {
-        setTimeout(() => {
-          const el = document.getElementById(targetId);
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 550);
-      }
+      applyRoute(getActiveRoutePath());
     }
 
     window.addEventListener('popstate', (e) => {
-      const cleanPath = window.location.pathname.replace(/\/+$/, '') || '/';
-      const sectionId = (e.state && e.state.sectionId) || pathRouteMap[cleanPath] || 'top';
-      const target = document.getElementById(sectionId);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const routePath = (e.state && e.state.path) || getActiveRoutePath();
+      const targetId = (e.state && e.state.sectionId) || pathRouteMap[routePath] || 'top';
+      scrollToSectionId(targetId);
     });
 
-    /* Google Sheet JSON Sync + LocalStorage Save */
-    async function fetchCloudMemories() {
+    window.addEventListener('hashchange', () => {
+      const routePath = getActiveRoutePath();
+      const targetId = pathRouteMap[routePath];
+      if (targetId) scrollToSectionId(targetId);
+    });
+
+    /* Google Drive JSON Sync (via Apps Script) + LocalStorage Save */
+    async function fetchCloudMemories(isManual = false) {
       if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('YOUR_GOOGLE_APPS_SCRIPT')) return;
+      const btn = document.getElementById('refresh-memories-btn');
+      const icon = document.getElementById('refresh-memories-icon');
+      if (isManual && icon) icon.classList.add('spin-anim');
+      if (isManual && btn) btn.disabled = true;
+
       try {
-        const res = await fetch(GOOGLE_SCRIPT_URL);
+        const cacheBust = Date.now();
+        const res = await fetch(`${GOOGLE_SCRIPT_URL}?fileId=${encodeURIComponent(DRIVE_COMMENTS_FILE_ID)}&t=${cacheBust}`);
         const data = await res.json();
-        if (data && data.status === 'success' && Array.isArray(data.memories) && data.memories.length > 0) {
-          const localList = getStoredMemories();
+        const cloudList = Array.isArray(data)
+          ? data
+          : (data && Array.isArray(data.memories) ? data.memories : null);
+
+        if (cloudList !== null) {
           const mergedMap = new Map();
-          [...data.memories, ...localList].forEach(item => {
+          cloudList.forEach(item => {
             if (item && item.id) mergedMap.set(item.id, item);
+          });
+          defaultMemories.forEach(seed => {
+            if (!mergedMap.has(seed.id)) mergedMap.set(seed.id, seed);
           });
           const merged = Array.from(mergedMap.values());
           localStorage.setItem('rgps_personal_memories', JSON.stringify(merged));
           renderPersonalMemories();
+          if (isManual) {
+            showToast(currentLang === 'bn' ? 'নতুন স্মৃতি সফলভাবে লোড হয়েছে!' : 'Memories refreshed from cloud!');
+          }
         }
       } catch (err) {
-        console.warn('Google Sheet sync skipped:', err);
+        console.warn('Google Drive JSON sync skipped:', err);
+        if (isManual) {
+          showToast(currentLang === 'bn' ? 'ক্লাউড থেকে লোড করা যায়নি, ইন্টারনেট চেক করুন' : 'Could not refresh from cloud');
+        }
+      } finally {
+        if (icon) icon.classList.remove('spin-anim');
+        if (btn) btn.disabled = false;
       }
     }
 
@@ -2470,9 +2598,9 @@
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(memoryObj)
+            body: JSON.stringify({ ...memoryObj, fileId: DRIVE_COMMENTS_FILE_ID })
           });
-          showToast(currentLang === 'bn' ? 'আপনার স্মৃতি Google Sheet ও ব্রাউজারে সংরক্ষিত হয়েছে!' : 'Memory saved to Google Sheets & browser!');
+          showToast(currentLang === 'bn' ? 'আপনার স্মৃতি Google Drive JSON ও ব্রাউজারে সংরক্ষিত হয়েছে!' : 'Memory saved to Google Drive JSON & browser!');
         } catch (err) {
           showToast(currentLang === 'bn' ? 'ব্রাউজারে সংরক্ষিত হয়েছে (অফলাইন মোড)' : 'Saved locally (offline mode)');
         }
@@ -2481,11 +2609,30 @@
       }
     }
 
-    function deletePersonalMemory(id) {
+    async function deletePersonalMemory(id) {
       const updated = getStoredMemories().filter(m => m.id !== id);
       localStorage.setItem('rgps_personal_memories', JSON.stringify(updated));
       renderPersonalMemories();
-      showToast(currentLang === 'bn' ? 'স্মৃতিটি মুছে ফেলা হয়েছে' : 'Memory removed');
+
+      if (GOOGLE_SCRIPT_URL && !GOOGLE_SCRIPT_URL.includes('YOUR_GOOGLE_APPS_SCRIPT')) {
+        try {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'delete',
+              id: id,
+              fileId: DRIVE_COMMENTS_FILE_ID
+            })
+          });
+          showToast(currentLang === 'bn' ? 'স্মৃতিটি Google Drive JSON ও ব্রাউজার থেকে মুছে ফেলা হয়েছে' : 'Memory deleted from Google Drive JSON & browser');
+        } catch (err) {
+          showToast(currentLang === 'bn' ? 'ব্রাউজার থেকে মুছে ফেলা হয়েছে (অফলাইন)' : 'Removed locally (offline)');
+        }
+      } else {
+        showToast(currentLang === 'bn' ? 'স্মৃতিটি মুছে ফেলা হয়েছে' : 'Memory removed');
+      }
     }
 
     function renderPersonalMemories() {
